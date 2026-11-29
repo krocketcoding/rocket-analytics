@@ -1,0 +1,101 @@
+{
+  "name": "Nova",
+  "company": "Stoke Space",
+  "slug": "nova",
+  "ll2_id": 533,
+  "status": "In development",
+  "status_kind": "development",
+  "order": 4,
+  "updated": "2026-11-29",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/stoke_space_nov_image_20251115203820.jpeg",
+  "payloads_kg": {
+    "leo": {
+      "value": 2500,
+      "ll2": 3000,
+      "source_url": "https://www.stokespace.com/pathfinder",
+      "note": "Nova Pathfinder, reusable, the configuration Stoke is flying first. Nova Block 2 is a later vehicle and is not this figure."
+    },
+    "gto": {
+      "value": null,
+      "ll2": 2500,
+      "source_url": null,
+      "note": "Not on Stoke's Pathfinder page. The number shown is Launch Library configuration 533."
+    },
+    "geo": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published."
+    }
+  },
+  "next_launch": {
+    "when": "Early 2027",
+    "payload": "AstroForge Autonomy-1, including NASA Goddard's COMPASS payload, and Celestis Infinite Flight",
+    "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
+    "note": "Stoke's 24 November 2026 update still says the first part of 2027 and does not give a day. The payloads are the Flight 1 manifest from 22 September 2026."
+  },
+  "updates": [
+    {
+      "date": "2026-11-24",
+      "text": "Stoke said Nova Pathfinder's first stage arrived at Space Launch Complex 14 on 22 November, the first Nova stage at the pad and the first rocket at SLC-14 in 60 years. Stage two had completed a cryogenic proof at Moses Lake in early November, taken to 110 percent of maximum design pressure with no structural anomalies. The post still targets first flight in the first part of 2027 and does not add a day.",
+      "source_url": "https://www.stokespace.com/news/pathfinder-arrives-at-launch-site"
+    },
+    {
+      "date": "2026-11-06",
+      "text": "Space Launch Delta 45 granted Stoke a right of entry to property north of SLC-14 for engineering studies toward a second launch site, for both Nova Pathfinder and Nova Block 2. Stoke said Pathfinder remains on track for a first orbital launch in the first part of 2027, and that Block 2 is scheduled for 2029.",
+      "source_url": "https://www.stokespace.com/news/stoke-space-expanding-cape-canaveral-launch-complex-to-support-high-cadence-fully-reusable"
+    },
+    {
+      "date": "2026-10-26",
+      "text": "The Department of War's Office of Strategic Capital announced a $150 million conditional loan commitment for Stoke's second launch pad at Cape Canaveral. The release says the existing pad supports Nova Pathfinder and the new pad would support Nova Block 2. It is conditional on further due diligence. It is not a launch order.",
+      "source_url": "https://www.war.gov/News/Releases/Release/Article/4633729/department-of-wars-office-of-strategic-capital-signs-150-million-conditional-lo/"
+    },
+    {
+      "date": "2026-09-22",
+      "text": "Stoke published the Flight 1 manifest. AstroForge's Autonomy-1 will fly its Solo autonomy demonstration and support NASA Goddard's COMPASS heliophysics payload. Celestis will fly an Infinite Flight payload. The mission is targeted for early 2027 from SLC-14. Stoke said it plans multiple Pathfinder missions in 2027 and 2028 and did not say how many.",
+      "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+    },
+    {
+      "date": "2026-09-08",
+      "text": "Stoke described Nova Block 2 for the first time: 15 metric tons to LEO in a fully reusable configuration, with a first launch the company places in 2029. Pathfinder stays the first orbital vehicle and was still described as on track for the first part of 2027. The 15-ton figure is Block 2, not Pathfinder.",
+      "source_url": "https://www.stokespace.com/news/scaling-nova"
+    },
+    {
+      "date": "2026-09-08",
+      "text": "Reuters reported a $1 billion funding round and quoted chief executive Lapsa that the money would speed Pathfinder, planned to debut in 2027, and fund Block 2. Lapsa said Pathfinder's manifest is fully booked for the next couple of years and declined to give a number of launches. He said Block 2 customer talks were early and that its first launch is expected in 2029.",
+      "source_url": "https://www.reuters.com/business/media-telecom/stoke-space-plans-more-powerful-rocket-raises-1-billion-2026-09-08/"
+    }
+  ],
+  "demand": [
+    {
+      "text": "The part of the book Stoke has actually itemized is Flight 1. On 22 September 2026 the company named AstroForge's Autonomy-1, which is to operate NASA Goddard's COMPASS payload without ground commanding, and a Celestis Infinite Flight payload. The date is early 2027 from SLC-14. Stoke said further Pathfinder missions are planned in 2027 and 2028 and did not give a count, a price, or another customer's name.",
+      "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+    },
+    {
+      "text": "The size of the rest of the book is a sentence, not a manifest. Reuters quoted chief executive Lapsa on 8 September 2026 saying Pathfinder is fully booked for the next couple of years, and that he would not give the number of launches. He put Block 2's first launch in 2029 and described those customer discussions as early. The round was $1 billion. \"Fully booked\" with no count cannot be checked against a list, and it is not a substitute for one.",
+      "source_url": "https://www.reuters.com/business/media-telecom/stoke-space-plans-more-powerful-rocket-raises-1-billion-2026-09-08/"
+    },
+    {
+      "text": "On 8 September 2026 Stoke described a second vehicle, Nova Block 2: 15 metric tons to LEO, fully reusable, with a first launch the company places in 2029. Pathfinder remains the first orbital configuration and was still described as on track for the first part of 2027. The 15-ton figure is Block 2. It is not the Pathfinder capacity in the table above.",
+      "source_url": "https://www.stokespace.com/news/scaling-nova"
+    },
+    {
+      "text": "Flight 1's date has not tightened as hardware has moved. On 24 November Stoke said the first stage reached SLC-14 on 22 November and that stage two had passed a cryogenic proof, and it still said the first part of 2027. The named payloads and the arrival of the stage are real. A day on the range is not.",
+      "source_url": "https://www.stokespace.com/news/pathfinder-arrives-at-launch-site"
+    },
+    {
+      "text": "The pad expansion is infrastructure for the later vehicle. The 6 November right of entry covers studies for a second site north of SLC-14, for Pathfinder and Block 2. Stoke again said Pathfinder's first orbital launch is the first part of 2027 and Block 2 is scheduled for 2029. No additional customer was named.",
+      "source_url": "https://www.stokespace.com/news/stoke-space-expanding-cape-canaveral-launch-complex-to-support-high-cadence-fully-reusable"
+    },
+    {
+      "text": "The $150 million Office of Strategic Capital commitment announced 26 October is a conditional loan for the second pad, which the department said would support Block 2, with Pathfinder on the pad Stoke already has. It is not a purchase of launches, and it is not closed.",
+      "source_url": "https://www.war.gov/News/Releases/Release/Article/4633729/department-of-wars-office-of-strategic-capital-signs-150-million-conditional-lo/"
+    }
+  ]
+}

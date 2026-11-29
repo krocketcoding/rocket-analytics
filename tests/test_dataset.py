@@ -183,3 +183,15 @@ class OfflineDatasetTest(unittest.TestCase):
                 self.assertNotIn(key, URL_FIELDS, f"{key} survived the offline scrub")
         # The online dataset is untouched: its images table still holds URLs.
         self.assertTrue(all(u.startswith("http") for u in self.data["images"]))
+
+
+class EmptyLaunchListTest(unittest.TestCase):
+    def test_missing_cache_still_ships_both_launch_arrays(self):
+        # No launch-cache.json means no upcoming rows. drop_empty would
+        # remove that key; the page maps the arrays unconditionally.
+        data = build_dataset([], [], None)
+        self.assertEqual(data["upcoming"], [])
+        self.assertEqual(data["previous"], [])
+        core, updates = split_updates(data)
+        self.assertEqual(core["upcoming"], [])
+        self.assertEqual(updates["upcoming"], [])

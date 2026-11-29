@@ -1,0 +1,92 @@
+{
+  "name": "Neutron",
+  "company": "Rocket Lab",
+  "slug": "neutron",
+  "ll2_id": 476,
+  "status": "In development",
+  "status_kind": "development",
+  "order": 3,
+  "updated": "2026-11-29",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/neutron_image_20230727171443.jpeg",
+  "payloads_kg": {
+    "leo": {
+      "value": 13000,
+      "ll2": 15000,
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+      "note": "Up to 13,000 kg, reusable, from Rocket Lab's 9 November 2026 release."
+    },
+    "gto": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published. Launch Library also has no GTO figure."
+    },
+    "geo": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published."
+    }
+  },
+  "next_launch": {
+    "when": "2027",
+    "payload": null,
+    "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+    "note": "The 9 November 2026 release says the debut is scheduled for 2027 and does not name a payload. Rocket Lab had already moved the inaugural launch to 2027 on 14 October 2026."
+  },
+  "updates": [
+    {
+      "date": "2026-11-10",
+      "text": "Via Satellite reported Peter Beck telling investors that Neutron's first 16 launches are booked, that the next available slots are not until the 2030s, and that Rocket Lab is holding capacity for its own future space-services missions. The same piece notes the debut had already moved to 2027 after a first-stage tank issue.",
+      "source_url": "https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/"
+    },
+    {
+      "date": "2026-11-09",
+      "text": "Rocket Lab said Neutron's backlog had grown to 16 missions. Third-quarter bookings were eight missions across five constellation operators, more than $515 million, with several sold at a base price of $70 million, up from $55 million. Named: ICEYE, three dedicated launches from late 2028; Muon Space, one in 2029 and one in 2030; Starcloud, one in 2029; Kepler Communications, one dedicated launch; and one dedicated U.S. Space Force launch under the Space-Based Airborne Moving Target Indicator program. The other eight missions are not named. The next open slots were described as the 2030s. The release also says Neutron delivers up to 13,000 kg to LEO and that debut is scheduled for 2027.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "date": "2026-11-09",
+      "text": "On the third-quarter call Beck said \"50% of Neutron is for everybody else and 50% is for us,\" and that the company has to retain enough capacity for its own aspirations. He was describing that split as the standing plan, not reading out a list of internal missions.",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/11/10/rocket-lab-rklb-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "date": "2026-10-14",
+      "text": "Rocket Lab said Neutron's inaugural launch is now expected in 2027, adjusting the previous target. The release points to an investor presentation for the detail and does not name a payload.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts"
+    },
+    {
+      "date": "2026-10-14",
+      "text": "Ars Technica reported the cause Beck gave: voids in the carbon-composite forward dome of the first-stage tank, in thicker sections added after a tank ruptured during a hydrostatic test earlier in 2026. An aft dome built with a revised cure had passed inspection. Beck said building a replacement forward dome, on top of the investigation, pushed the first launch into 2027.",
+      "source_url": "https://arstechnica.com/space/2026/10/rocket-lab-announces-another-delay-for-its-medium-lift-neutron-rocket/"
+    }
+  ],
+  "demand": [
+    {
+      "text": "Rocket Lab's 9 November 2026 release is the order book: 16 missions in the backlog, of which eight were added in the quarter across five customers for more than $515 million. The named flights are ICEYE (three, from late 2028), Muon Space (2029 and 2030), Starcloud (2029), Kepler Communications (one), and one U.S. Space Force SB-AMTI launch. That is eight named missions. The other eight of the 16 are not identified in the release. The company said the next seats it still had open were in the 2030s, and that the base price had moved from $55 million to $70 million. Debut is scheduled for 2027, with no payload named. ICEYE, the earliest named customer window, starts in late 2028, so those announced constellation flights are not the first launch. The same release gives the company LEO figure used in the table: up to 13,000 kg.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "text": "Via Satellite's account of the same results adds the internal hold: Beck said the first 16 launches are booked, the next available slots are in the 2030s, and Rocket Lab is holding capacity aside for its own future space-services missions. The commercial book and the company's own future missions are sharing one unflown rocket. No internal mission is named.",
+      "source_url": "https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/"
+    },
+    {
+      "text": "On the earnings call Beck put a number on that hold, as a long-term plan rather than a near-term manifest: \"50% of Neutron is for everybody else and 50% is for us.\" He said the company has to keep capacity for its own aspirations. He did not name the missions that half would fly, and he did not say the first 16 include them.",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/11/10/rocket-lab-rklb-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "text": "On 14 October 2026 Rocket Lab said Neutron's inaugural launch is now expected in 2027. The release points to an investor presentation for the detail and does not name a payload.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts"
+    },
+    {
+      "text": "Ars Technica reported that the October slip followed voids in a newly cured carbon-composite forward tank dome. Peter Beck traced the voids to thicker sections added after a tank ruptured during a hydrostatic test earlier in 2026. He said an aft dome built with a revised cure had passed inspection, and that making a new forward dome pushed the first launch into 2027.",
+      "source_url": "https://arstechnica.com/space/2026/10/rocket-lab-announces-another-delay-for-its-medium-lift-neutron-rocket/"
+    }
+  ]
+}

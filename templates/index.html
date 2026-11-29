@@ -33,6 +33,7 @@
          workspace.js; the accent button resets the pane layout. The
          stamp leads the actions so the group right-aligns as one —
          it hides on phones, leaving just the buttons. #}
+      <a class="hdr-btn hdr-watch" href="#/one-pagers">Watchlist</a>
       <span class="hdr-updated">Updated <span class="data-updated"></span></span>
       <button id="reset-layout" class="hdr-btn hdr-accent" type="button" aria-label="Reset layout" title="Reset layout">⟲</button>
       {% if not offline %}<a class="hdr-btn" href="{{ offline_href }}" download aria-label="Download offline copy" title="Download offline copy">↓</a>{% endif %}
@@ -58,6 +59,18 @@
        Tables, modals, and charts all render in JS from the dataset
        below; this template is just the page shell. #}
     <div id="workspace"></div>
+    {# Watchlist one-pagers render here when the hash is #/one-pagers
+       or #/one-pagers/<slug>. Hidden while the two panes are showing.
+       It scrolls inside main; the body stays overflow-hidden. #}
+    <div id="one-pager" hidden></div>
+    {# Runs as the divs are parsed, before deferred scripts, so a
+       watchlist URL does not flash the two-pane workspace. #}
+    <script>
+      if (/^#\/one-pagers(?:\/|$)/.test(location.hash)) {
+        document.getElementById('workspace').hidden = true;
+        document.getElementById('one-pager').hidden = false;
+      }
+    </script>
 
 
   </main>

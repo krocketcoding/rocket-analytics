@@ -1,0 +1,83 @@
+{
+  "name": "New Glenn",
+  "company": "Blue Origin",
+  "slug": "new-glenn",
+  "ll2_id": 138,
+  "status": "Initial operations",
+  "status_kind": "limited",
+  "order": 1,
+  "updated": "2026-11-29",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
+  "payloads_kg": {
+    "leo": {
+      "value": 45000,
+      "ll2": 45000,
+      "source_url": "https://www.blueorigin.com/new-glenn",
+      "note": "Blue Origin: 45 metric tons to LEO."
+    },
+    "gto": {
+      "value": null,
+      "ll2": 13000,
+      "source_url": null,
+      "note": "Blue Origin says more than 13 metric tons to GTO, not an exact kilogram figure. The cell is Launch Library's number."
+    },
+    "geo": {
+      "value": 8000,
+      "ll2": null,
+      "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3",
+      "note": "7×2 with the GS3 third stage. The same announcement lists 14,000 kg to GEO for 9×4 with GS3. Not a two-stage figure."
+    },
+    "tli": {
+      "value": 10000,
+      "ll2": null,
+      "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3",
+      "note": "7×2 with GS3. The same announcement lists 20,000 kg to TLI for 9×4 with GS3."
+    }
+  },
+  "next_launch": {
+    "when": "January 2027",
+    "payload": null,
+    "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
+    "note": "Reported from a Dave Limp employee memo, not a launch window Blue Origin has posted. The memo, as reported, does not name the payload. CNBC says the May hot-fire explosion stopped a flight that was days from launching 48 Amazon Leo satellites, and does not say those satellites are the January payload."
+  },
+  "updates": [
+    {
+      "date": "2026-11-05",
+      "text": "CNBC reported that chief executive Dave Limp told employees New Glenn's return to flight had moved from the end of 2026 to January 2027, after pad repairs from a May hot-fire explosion ran long, including weather delays. The reported memo does not name the payload. CNBC wrote that the destroyed vehicle had been days from launching 48 Amazon Leo satellites. Limp told CNBC his first estimate after the explosion was mid-2028, and that Jeff Bezos had still expected a December flight as of the previous month.",
+      "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html"
+    },
+    {
+      "date": "2026-11-05",
+      "text": "Blue Origin announced Glenn Stage 3 (GS3), a third stage for high-energy missions. The company said it can deliver up to 8 metric tons to GEO and 10 metric tons to TLI on the 7×2 vehicle, and up to 14 metric tons to GEO and 20 metric tons to TLI on the 9×4. GS3 is under contract for a cislunar mission with an unnamed government customer in 2028. Blue Origin said GS3 is not required for its lunar lander.",
+      "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3"
+    },
+    {
+      "date": "2026-04-19",
+      "text": "Ars Technica reported New Glenn's third flight. The booster Never Tell Me the Odds flew for a second time and landed. The upper stage then released AST SpaceMobile's BlueBird 7 into an orbit the operator said was too low to sustain operations, and AST said the satellite would be deorbited. Blue Origin confirmed the off-nominal orbit.",
+      "source_url": "https://arstechnica.com/space/2026/04/errant-upper-stage-spoils-blue-origins-success-in-reusing-new-glenn-booster/"
+    },
+    {
+      "date": "2025-11-13",
+      "text": "Blue Origin's mission list says NG-2 deployed NASA's ESCAPADE twin spacecraft to the planned loiter orbit and landed the first stage on the Jacklyn platform in the Atlantic.",
+      "source_url": "https://www.blueorigin.com/missions"
+    }
+  ],
+  "demand": [
+    {
+      "text": "Blue Origin's New Glenn page names three partners: Amazon Leo, NASA's ESCAPADE mission, and AST SpaceMobile. It states 45 metric tons to LEO and more than 13 metric tons to GTO, and says the first stage is designed for a minimum of 25 flights. The page does not give a flight count for Amazon or AST.",
+      "source_url": "https://www.blueorigin.com/new-glenn"
+    },
+    {
+      "text": "The only high-energy order Blue Origin has described in public is the GS3 contract: a cislunar mission for an unnamed government customer in 2028. The GEO and TLI figures in the table are that announcement's 7×2 numbers; 9×4 is higher, and neither is a capacity for the two-stage rocket. Blue Origin said GS3 is not required for its own lunar lander.",
+      "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3"
+    },
+    {
+      "text": "The near-term commercial flight that is actually described was interrupted. CNBC reported that a May hot-fire explosion destroyed a vehicle days before it was to launch 48 Amazon Leo satellites and damaged the only operational pad. The January 2027 return-to-flight target comes from Limp's memo to employees. CNBC does not say the January payload is those 48 satellites, and Blue Origin has not posted a date. CNBC also reported that Amazon has used other launch providers while New Glenn is grounded. Limp told CNBC the company has a first lunar customer flying in 2028; the article does not say whether that is the same mission as the unnamed GS3 government flight.",
+      "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html"
+    },
+    {
+      "text": "On NG-3 the reused booster landed, and AST SpaceMobile's BlueBird 7 was left in an orbit AST said it could not operate from and would deorbit. That is the commercial delivery on the record in this account: a landed booster, and a satellite that did not reach the orbit it was launched toward.",
+      "source_url": "https://arstechnica.com/space/2026/04/errant-upper-stage-spoils-blue-origins-success-in-reusing-new-glenn-booster/"
+    }
+  ]
+}

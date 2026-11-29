@@ -51,6 +51,10 @@ LL2 API ──fetch──┤                                         ├─ merg
 The dataset is the key idea: launch records reference shared entity tables by id and image URLs by index, so
 nothing is duplicated. Aggregation and rendering all happen in JavaScript off that one block.
 
+Analyst one-pagers live in `one-pagers/` as one JSON file per rocket. The build copies them into that same
+dataset; it does not emit separate HTML. The dashboard opens the watchlist at `#/one-pagers` and a rocket at
+`#/one-pagers/<slug>`. The field guide is `one-pagers/README.md`.
+
 - `main.py`: `build` and `update-archive` commands.
 - `pipeline/config.py`: All tunables and file locations in one place. Start here to change what or where things are.
 - `pipeline/api.py`: LL2 requests with retries; page iterators pace themselves against the reported API quota.
@@ -59,11 +63,12 @@ nothing is duplicated. Aggregation and rendering all happen in JavaScript off th
 - `pipeline/details.py`: Which API fields the site keeps.
 - `pipeline/dataset.py`: Normalize launches into the shipped dataset.
 - `pipeline/build.py` + `pipeline/offline_bundle.py`: Render `index.html` and the inlined offline build.
+- `pipeline/one_pagers.py`: Load `one-pagers/*.json` onto the dataset for the watchlist.
 - `templates/index.html`: Jinja page shell; all view markup is built in JavaScript.
 - `static/`: Front-end JavaScript (load order in `config.py`'s `JS_FILES`) and `style.css`:
   `app.js` (dataset parsing, modals), `stats.js` (chart aggregations), `chart-defs.js`/`chart-factories.js`/
   `charts.js` (chart registry, factories, controls), `tables.js` (tables + CSV export), `workspace.js` (two-pane
-  layout + persistence), `chart-library.min.js` (vendored Chart.js).
+  layout + persistence), `one-pagers.js` (watchlist routes), `chart-library.min.js` (vendored Chart.js).
 - `tests/`: Python unit tests (`test_*.py`: helpers, archive store, dataset invariants) and Node tests
   (`*.test.js`: stats, charts, UI helpers, plus `fixtures.js`).
 

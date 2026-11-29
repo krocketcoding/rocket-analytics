@@ -1,0 +1,233 @@
+// Watchlist: analyst one-pagers for a few rockets, opened inside this
+// page at #/one-pagers and #/one-pagers/<slug>. The records ride in
+// DATA.one_pagers (pipeline/one_pagers.py). This file only renders
+// them. It loads before workspace.js, which calls syncOnePager from
+// boot and hashchange — a one-pager hash is not a two-pane layout,
+// and letting saveState rewrite it drops the reader back on the charts.
+
+const LIFT_ROWS = [
+  ['leo', 'LEO', 'leo_capacity'],
+  ['gto', 'GTO', 'gto_capacity'],
+  ['geo', 'GEO', null],
+  ['tli', 'TLI', null],
+];
+
+const STATUS_KIND = {development: 'development', limited: 'limited', operational: 'operational'};
+
+// '#/one-pagers' -> {slug: null}; '#/one-pagers/neutron' -> {slug}.
+// Anything else, including the workspace hash (#by-rocket|upcoming),
+// is null so the two-pane shell keeps the URL. The leading slash is
+// what keeps the two grammars apart: a pane spec never starts with one.
+function onePagerRoute(hash) {
+  const path = (hash == null ? location.hash : hash).replace(/^#/, '').replace(/\/+$/, '');
+  if (path === '/one-pagers') return {slug: null};
+  const m = /^\/one-pagers\/([a-z0-9-]+)$/.exec(path);
+  return m ? {slug: m[1]} : null;
+}
+
+// Company figure wins when the content file has one. Launch Library is
+// the live rocket row when this id is in the dataset, else the ll2
+// snapshot on the content file (vehicles that have not flown yet).
+// A differing Launch Library number is reported beside the company
+// figure; it does not replace it. Null on both sides stays null so the
+// table can render an em dash.
+function liftCell(cited, live) {
+  const company = cited && cited.value != null ? cited.value : null;
+  const snap = cited && cited.ll2 != null ? cited.ll2 : null;
+  const ll2 = live != null ? live : snap;
+  const fromCompany = company != null;
+  const value = fromCompany ? company : (ll2 != null ? ll2 : null);
+  const differs = fromCompany && ll2 != null && Number(company) !== Number(ll2);
+  return {
+    value,
+    fromCompany,
+    differs,
+    ll2: differs ? ll2 : null,
+    sourceUrl: fromCompany ? (cited.source_url || null) : null,
+    note: (cited && cited.note) || null,
+  };
+}
+
+function pageList() {
+  return Array.isArray(DATA.one_pagers) ? DATA.one_pagers : [];
+}
+
+function pageBySlug(slug) {
+  return pageList().find(p => p.slug === slug) || null;
+}
+
+// Dataset rockets are keyed by the launcher configuration id. A vehicle
+// with no launches yet is simply absent; the page still renders.
+function pageRocket(page) {
+  if (!page || page.ll2_id == null || !DATA.rockets) return null;
+  return DATA.rockets[page.ll2_id] || DATA.rockets[String(page.ll2_id)] || null;
+}
+
+// Prefer the rocket row's photo once the vehicle is in the dataset, so
+// a later fetch can replace the snapshot URL in the content file.
+// Index 0 is a real image — test the resolved URL, not the index.
+function pagePhoto(page) {
+  const rocket = pageRocket(page);
+  const fromRocket = rocket && rocket.image != null ? imgSrc(rocket.image) : null;
+  if (fromRocket) return fromRocket;
+  return page.image != null ? imgSrc(page.image) : null;
+}
+
+function ll2ConfigUrl(id) {
+  return id == null ? null : `https://ll.thespacedevs.com/2.2.0/config/launcher/${id}/`;
+}
+
+// Offline bundle sets meta.offline and strips source_url. Either way,
+// do not emit an href: the label still shows so the citation is visible.
+function cite(label, url) {
+  if (DATA.meta && DATA.meta.offline) return esc(label);
+  if (!isWebUrl(url)) return esc(label);
+  return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+}
+
+// Date-only strings are UTC midnight if handed to new Date(), which
+// moves the calendar day west of Greenwich. Format Y-M-D as a UTC date
+// so 2026-11-05 stays 5 November for every reader.
+function fmtDay(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return iso ? esc(iso) : '';
+  const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return esc(new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeZone: 'UTC'}).format(t));
+}
+
+function statusPill(page) {
+  const kind = STATUS_KIND[page.status_kind] || '';
+  const cls = kind ? ` status-${kind}` : '';
+  return `<span class="status${cls}">${esc(page.status || '')}</span>`;
+}
+
+function dashboardLink() {
+  return `<a href="#" data-dashboard>Dashboard</a>`;
+}
+
+function renderLift(page) {
+  const rocket = pageRocket(page);
+  const rows = LIFT_ROWS.map(([key, label, field]) => {
+    const cell = liftCell(page.payloads_kg && page.payloads_kg[key], field && rocket ? rocket[field] : null);
+    const kg = cell.value == null ? '—' : esc(num(cell.value, 'kg'));
+    const note = cell.note ? `<div class="op-note">${esc(cell.note)}</div>` : '';
+    const diff = cell.differs
+      ? `<div class="op-note">${cite('Launch Library', ll2ConfigUrl(page.ll2_id))}` +
+        ` lists ${esc(num(cell.ll2, 'kg'))}.</div>`
+      : '';
+    let source = '—';
+    if (cell.fromCompany) source = cite('Source', cell.sourceUrl);
+    else if (cell.value != null) source = cite('Launch Library', ll2ConfigUrl(page.ll2_id));
+    return `<tr><th scope="row">${label}</th><td>${kg}${note}${diff}</td><td>${source}</td></tr>`;
+  }).join('');
+  return `<table class="op-lift">
+    <thead><tr><th>Orbit</th><th>Capacity</th><th>Source</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function renderNext(page) {
+  const n = page.next_launch || {};
+  const when = n.when || 'Date not published';
+  const payload = n.payload || 'Payload not published';
+  const note = n.note ? `<p class="op-note">${esc(n.note)}</p>` : '';
+  const src = n.source_url ? `<p class="update-meta">${cite('Source', n.source_url)}</p>` : '';
+  return `<div class="update op-next">
+    <p class="update-meta">Next launch</p>
+    <p><strong>${esc(when)}</strong> · ${esc(payload)}</p>
+    ${note}${src}
+  </div>`;
+}
+
+function renderUpdates(page) {
+  const items = (page.updates || []).map(u => `<div class="update">
+    <p class="update-meta">${fmtDay(u.date)} · ${cite('Source', u.source_url)}</p>
+    <p>${esc(u.text || '')}</p>
+  </div>`).join('');
+  return `<h3>Recent updates</h3>${renderNext(page)}${items}`;
+}
+
+function renderDemand(page) {
+  const paras = (page.demand || []).map(p => `<p>${esc(p.text || '')} ${cite('Source', p.source_url)}</p>`).join('');
+  return `<h3>Demand and order book</h3><div class="op-prose">${paras}</div>`;
+}
+
+function renderPage(page) {
+  const photo = pagePhoto(page);
+  const img = photo
+    ? `<img class="op-photo" alt="${esc(page.name || 'Rocket')}" src="${esc(photo)}">`
+    : `<div class="op-photo op-photo-missing">No photo in the dataset.</div>`;
+  const updated = page.updated ? `<p class="update-meta">Page updated ${fmtDay(page.updated)}</p>` : '';
+  return `<article class="op">
+    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Watchlist</a></p>
+    ${img}
+    <h2>${esc(page.name || '')}</h2>
+    <p class="op-company">${esc(page.company || '')} ${statusPill(page)}</p>
+    ${updated}
+    <h3>Lift mass</h3>
+    ${renderLift(page)}
+    ${renderUpdates(page)}
+    ${renderDemand(page)}
+  </article>`;
+}
+
+function renderIndex() {
+  const cards = pageList().map(p => `<li>
+    <a href="#/one-pagers/${esc(p.slug)}">${esc(p.name || '')}</a>
+    <span class="op-company">${esc(p.company || '')}</span>
+    ${statusPill(p)}
+  </li>`).join('');
+  const empty = cards ? '' : `<p class="muted">No rockets on the watchlist.</p>`;
+  return `<article class="op">
+    <p class="op-nav">${dashboardLink()}</p>
+    <h2>Watchlist</h2>
+    <p class="op-lead">Short analyst pages for rockets being watched. Lift mass is the company figure when one is
+    published, with Launch Library noted when it differs. An orbit with no published number is left blank.
+    The order book is a written summary, not a flight table.</p>
+    <ul class="op-index">${cards}</ul>
+    ${empty}
+  </article>`;
+}
+
+function renderMissing(slug) {
+  return `<article class="op">
+    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Watchlist</a></p>
+    <h2>Not on the watchlist</h2>
+    <p class="muted">No one-pager for ${esc(slug)}.</p>
+  </article>`;
+}
+
+// workspace.js owns STORAGE_KEY and calls this after both scripts have
+// loaded. Reading the key here is safe; reading it at parse time is not.
+function goDashboard(event) {
+  event.preventDefault();
+  let stored = '';
+  try { stored = localStorage.getItem(STORAGE_KEY) || ''; } catch {}
+  location.hash = stored || DEFAULT_VIEWS.join('|');
+}
+
+function syncOnePager() {
+  const panel = $('one-pager');
+  if (!panel) return;
+  const route = onePagerRoute();
+  if (!route) {
+    panel.hidden = true;
+    panel.innerHTML = '';
+    if (typeof workspaceEl !== 'undefined') workspaceEl.hidden = false;
+    document.title = 'Rocket Analytics';
+    return;
+  }
+  if (typeof workspaceEl !== 'undefined') workspaceEl.hidden = true;
+  panel.hidden = false;
+  if (!route.slug) {
+    panel.innerHTML = renderIndex();
+    document.title = 'Watchlist — Rocket Analytics';
+  } else {
+    const page = pageBySlug(route.slug);
+    panel.innerHTML = page ? renderPage(page) : renderMissing(route.slug);
+    document.title = page ? `${page.name} — Rocket Analytics` : 'Rocket Analytics';
+  }
+  panel.querySelectorAll('[data-dashboard]').forEach(a => {
+    a.addEventListener('click', goDashboard);
+  });
+}

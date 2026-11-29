@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from .config import CSS_FILE, JS_FILES, OFFLINE_FILE, SITE_DIR, STATIC_DIR, TEMPLATES_DIR
 from .dataset import build_dataset, split_updates
 from .offline_bundle import build_offline_bundle
+from .one_pagers import attach_one_pagers
 
 OFFLINE_HREF = OFFLINE_FILE.name
 
@@ -51,6 +52,10 @@ def build_site(upcoming, previous, data_updated, complete=True):
     (SITE_DIR / ".nojekyll").touch()
 
     dataset = build_dataset(upcoming, previous, data_updated, complete)
+    # Watchlist copy rides in the same blob as the launches. Attached
+    # after normalization so a content-file image can join the images
+    # table without the dataset's orphan check seeing it as a launch photo.
+    attach_one_pagers(dataset)
     # Update text is ~half the gzipped dataset but only the modal's
     # Updates tab reads it — online it ships as launch-updates.js and
     # loads lazily. The offline build keeps the full dataset inline, so

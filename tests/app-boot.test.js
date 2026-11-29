@@ -1,5 +1,5 @@
 // Boots nearly the whole front end in a vm sandbox — app.js, stats.js,
-// chart-factories.js, chart-defs.js, charts.js, workspace.js
+// chart-factories.js, chart-defs.js, charts.js, one-pagers.js, workspace.js
 // concatenated in real load order over a stub DOM — then exercises the
 // pure helpers and the URL-hash persistence (serialize/parseState). The
 // boot itself is the smoke test: any top-level ReferenceError or
@@ -94,13 +94,14 @@ function loadApp(data) {
   };
   vm.createContext(sandbox);
   const src = ['app.js', 'stats.js', 'chart-factories.js',
-               'chart-defs.js', 'charts.js', 'tables.js', 'workspace.js']
+               'chart-defs.js', 'charts.js', 'tables.js', 'one-pagers.js',
+               'workspace.js']
     .map(read).join('\n');
   vm.runInContext(src + `
 this.__x = {
   get panes() { return panes; },
   parseState, serialize, applyState, setFocus, loadState, defaultState,
-  makeScopeSelect,
+  makeScopeSelect, onePagerRoute, liftCell,
   esc, fmtDuration, isWebUrl, imgSrc, num, yesNo,
   DATA, STATS, CHART_DEFS, VIEW_DEFS, LAUNCH_SCOPES, freshFilters, FILTER_BUILDERS,
 };`, sandbox);
@@ -110,6 +111,21 @@ this.__x = {
 const norm = v => JSON.parse(JSON.stringify(v));
 
 // --- helpers -----------------------------------------------------------
+
+test('one-pager hashes are routes, not two-pane layouts', () => {
+  const {onePagerRoute, parseState} = loadApp(makeData());
+  // Objects returned from the vm have that realm's prototype, so
+  // compare the fields rather than the object identity.
+  const index = onePagerRoute('#/one-pagers');
+  assert.ok(index);
+  assert.equal(index.slug, null);
+  assert.equal(onePagerRoute('#/one-pagers/neutron').slug, 'neutron');
+  assert.equal(onePagerRoute('#/one-pagers/neutron/').slug, 'neutron');
+  assert.equal(onePagerRoute('#by-rocket|upcoming'), null);
+  // A watchlist path does not satisfy the two-pane grammar, so the
+  // workspace parser leaves it alone instead of inventing a layout.
+  assert.equal(parseState('/one-pagers/neutron'), null);
+});
 
 test('esc escapes all five HTML-significant characters', () => {
   const {esc} = loadApp(makeData());

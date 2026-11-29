@@ -1,0 +1,87 @@
+{
+  "name": "Terran R",
+  "company": "Relativity Space",
+  "slug": "terran-r",
+  "ll2_id": 482,
+  "status": "In development",
+  "status_kind": "development",
+  "order": 2,
+  "updated": "2026-11-29",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/terran_r_image_20220912002151.png",
+  "payloads_kg": {
+    "leo": {
+      "value": 23500,
+      "ll2": 20000,
+      "source_url": "https://www.relativityspace.com/terran-r",
+      "note": "Downrange landing. The same page lists 33,500 kg to LEO expended."
+    },
+    "gto": {
+      "value": 5500,
+      "ll2": null,
+      "source_url": "https://www.relativityspace.com/terran-r",
+      "note": "Downrange landing. Launch Library does not list a GTO figure."
+    },
+    "geo": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "ll2": null,
+      "source_url": null,
+      "note": "Not published."
+    }
+  },
+  "next_launch": {
+    "when": "Late 2026",
+    "payload": null,
+    "source_url": "https://www.relativityspace.com/terran-r",
+    "note": "The product page still says launches from Launch Complex 16 start in late 2026. No payload has been named. The 16 November 2026 company update still describes flight hardware in integration and does not give a day."
+  },
+  "updates": [
+    {
+      "date": "2026-11-16",
+      "text": "Relativity's October update, posted 16 November, said Terran R's second stage completed a 10-second hot fire on the A-2 stand at NASA Stennis, and that stage-one mating was underway in Long Beach after the thrust structure was broken over. Structural testing of the flight-one primary structures was described as complete. At LC-16 the launch-table steel and a transporter-erector lift cylinder were in work. The post does not name a payload or a launch day.",
+      "source_url": "https://www.relativityspace.com/press-release/2026/11/16/october-2026-company-update"
+    },
+    {
+      "date": "2026-09-09",
+      "text": "NASA added Terran R to the NASA Launch Services II contract under the on-ramp provision. The vehicle becomes available for NASA to order for future missions. The release does not award a flight.",
+      "source_url": "https://www.nasa.gov/news-release/nasa-adds-relativity-spaces-terran-r-to-launch-services-contract/"
+    },
+    {
+      "date": "2026-08-11",
+      "text": "Relativity's July update said stage-one structural qualification was complete, the second stage was in cryoproof testing at Stennis, and LC-16's horizontal integration facility had been energized. It also said U.S. Space Force Space Systems Command had on-ramped Relativity into National Security Space Launch Phase 3 Lane 1 in July, which positions the company to compete for later missions. That is eligibility, not a manifested launch.",
+      "source_url": "https://www.relativityspace.com/press-release/2026/8/11/july-2026-company-update"
+    },
+    {
+      "date": "2025-11-12",
+      "text": "SES and Relativity announced an expanded multi-year, multi-launch agreement for Terran R covering selected SES satellites to GEO or MEO, including previously unannounced launches. The release does not say how many flights or which satellite flies first. It repeated a late-2026 first launch from Cape Canaveral.",
+      "source_url": "https://www.ses.com/press-release/ses-relativity-space-expand-multi-launch-agreement-terran-r"
+    }
+  ],
+  "demand": [
+    {
+      "text": "Relativity's Terran R page says the company has secured more than $3 billion in launch service agreements across government, commercial, and telecommunications customers. It does not name those customers or the number of flights. The same page gives 23,500 kg to LEO and 5,500 kg to GTO with a downrange landing, and 33,500 kg to LEO expended. It still says launches from LC-16 start in late 2026. GEO and TLI are not stated.",
+      "source_url": "https://www.relativityspace.com/terran-r"
+    },
+    {
+      "text": "The named commercial book is SES. On 12 November 2025 the companies announced an expanded multi-launch agreement to place selected SES satellites in GEO or MEO, including launches that had not been announced before. No flight count and no first payload were disclosed. The agreement is for a vehicle aimed at GEO and MEO customers, which is a different job from the 23,500 kg LEO constellation figure on the product page, and it depends on the 5,500 kg reusable GTO number actually being available.",
+      "source_url": "https://www.ses.com/press-release/ses-relativity-space-expand-multi-launch-agreement-terran-r"
+    },
+    {
+      "text": "The government items public in 2026 are on-ramps, not orders. NASA's 9 September release adds Terran R to NLS II so the agency can buy launches later. It does not assign a mission.",
+      "source_url": "https://www.nasa.gov/news-release/nasa-adds-relativity-spaces-terran-r-to-launch-services-contract/"
+    },
+    {
+      "text": "Relativity's July update says Space Systems Command on-ramped the company into NSSL Phase 3 Lane 1, the vehicle for competing for national-security launches. The post presents that as confidence in the rocket, not as a booked flight.",
+      "source_url": "https://www.relativityspace.com/press-release/2026/8/11/july-2026-company-update"
+    },
+    {
+      "text": "Hardware status and the late-2026 date are out of step. The 16 November update still has stage one being mated and stage two fresh off a 10-second firing, with a longer mission-duty-cycle fire still ahead, and it names no customer for flight one. The late-2026 target remains the sentence on the product page. It is not yet a scheduled launch with a published payload.",
+      "source_url": "https://www.relativityspace.com/press-release/2026/11/16/october-2026-company-update"
+    }
+  ]
+}

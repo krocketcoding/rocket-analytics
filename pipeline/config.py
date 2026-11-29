@@ -21,6 +21,10 @@ LAUNCH_CACHE_FILE = ROOT / "launch-cache.json"
 # Committed archive of deduplicated raw LL2 records; launch-archive/ is
 # generated data but tracked so clones have a complete initial dataset.
 ARCHIVE_DIR = ROOT / "launch-archive"
+# Committed analyst one-pagers, one JSON file per watched rocket.
+# The build embeds them in the dataset; it does not write site/ pages
+# for them. The dashboard opens #/one-pagers/<slug>.
+ONE_PAGERS_DIR = ROOT / "one-pagers"
 # Fallback seconds-between-requests for crawls when the api-throttle
 # probe fails — the real pacing adapts to the quota it reports, so this
 # just needs to be safely conservative (15/hr is the anonymous limit).
@@ -33,11 +37,12 @@ CSS_FILE = STATIC_DIR / "style.css"
 # Script files in load order: everything shares top-level bindings, so
 # the vendored library and app.js come first and each chart file gets
 # the globals its predecessors defined. stats.js computes STATS from the
-# dataset before the chart code reads it, and workspace.js does the
-# wiring, so it loads last.
+# dataset before the chart code reads it. one-pagers.js defines the
+# watchlist route before workspace.js, which calls it from boot and
+# hashchange. workspace.js does the wiring, so it loads last.
 JS_FILES = [STATIC_DIR / name for name in (
     "chart-library.min.js", "app.js", "stats.js", "chart-factories.js",
-    "chart-defs.js", "charts.js", "tables.js", "workspace.js")]
+    "chart-defs.js", "charts.js", "tables.js", "one-pagers.js", "workspace.js")]
 
 # Images embedded in the offline build are downscaled to display size.
 PATCH_IMAGE_PX = 128   # mission patches render at 72px

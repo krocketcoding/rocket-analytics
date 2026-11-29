@@ -1,0 +1,131 @@
+"""Load analyst one-pagers and attach them to the shipped dataset.
+
+``one-pagers/<slug>.json`` is the file an editor changes. The build does
+not render a separate HTML page for it. ``attach_one_pagers`` copies the
+records onto the dataset the dashboard already ships, and interns
+``image_url`` into the shared ``images`` list so the offline bundle can
+embed the photo the same way it embeds rocket pictures.
+
+Launch Library LEO/GTO on the rocket row, when that launcher id is in
+the dataset, is joined in the browser. ``payloads_kg.<orbit>.ll2`` is
+only the fallback snapshot for a vehicle that has not flown into the
+archive yet (Terran R, Neutron, Nova as of the first pages). GEO and
+TLI are not Launch Library fields; they stay in ``value``.
+
+A company ``value`` of null means "no exact kilogram figure was
+published". Combined with a null ``ll2`` and no live rocket row, the
+page shows an em dash. A number without a ``source_url`` is rejected:
+non-LL2 figures have to name the page they came from.
+"""
+
+import json
+
+from .config import ONE_PAGERS_DIR
+
+ORBITS = ("leo", "gto", "geo", "tli")
+STATUS_KINDS = {"development", "limited", "operational"}
+
+
+def _require(page, key, path):
+    if page.get(key) in (None, ""):
+        raise ValueError(f"{path.name}: missing {key}")
+
+
+def _https(url, path, where):
+    if not isinstance(url, str) or not url.startswith("https://"):
+        raise ValueError(f"{path.name}: {where} needs an https URL")
+
+
+def _validate(page, path):
+    for key in ("name", "company", "slug", "status", "status_kind", "updated"):
+        _require(page, key, path)
+    if page["slug"] != path.stem:
+        raise ValueError(f"{path.name}: slug {page['slug']!r} does not match the filename")
+    if not isinstance(page.get("ll2_id"), int):
+        raise ValueError(f"{path.name}: ll2_id must be an integer launcher configuration id")
+    if page["status_kind"] not in STATUS_KINDS:
+        raise ValueError(f"{path.name}: status_kind must be one of {sorted(STATUS_KINDS)}")
+    payloads = page.get("payloads_kg")
+    if not isinstance(payloads, dict) or set(payloads) != set(ORBITS):
+        raise ValueError(f"{path.name}: payloads_kg must have exactly {', '.join(ORBITS)}")
+    for orbit, cell in payloads.items():
+        if not isinstance(cell, dict):
+            raise ValueError(f"{path.name}: payloads_kg.{orbit} must be an object")
+        for num_key in ("value", "ll2"):
+            if cell.get(num_key) is not None and not isinstance(cell.get(num_key), int):
+                raise ValueError(f"{path.name}: payloads_kg.{orbit}.{num_key} must be an integer kg or null")
+        # A company figure has to carry the page it came from. A null
+        # value is the em dash (or a Launch Library fallback) and needs
+        # a note so the blank is explained rather than looked up.
+        if cell.get("value") is not None:
+            _https(cell.get("source_url"), path, f"payloads_kg.{orbit}.source_url")
+        elif not cell.get("note"):
+            raise ValueError(f"{path.name}: payloads_kg.{orbit} is blank and needs a note")
+    nxt = page.get("next_launch")
+    if not isinstance(nxt, dict):
+        raise ValueError(f"{path.name}: next_launch object is required")
+    _https(nxt.get("source_url"), path, "next_launch.source_url")
+    updates = page.get("updates")
+    if not isinstance(updates, list) or not updates:
+        raise ValueError(f"{path.name}: updates must be a non-empty list")
+    for i, update in enumerate(updates):
+        if not isinstance(update, dict) or not update.get("date") or not update.get("text"):
+            raise ValueError(f"{path.name}: updates[{i}] needs date and text")
+        _https(update.get("source_url"), path, f"updates[{i}].source_url")
+    demand = page.get("demand")
+    if not isinstance(demand, list) or not demand:
+        raise ValueError(f"{path.name}: demand must be a non-empty list of sourced paragraphs")
+    for i, para in enumerate(demand):
+        if not isinstance(para, dict) or not para.get("text"):
+            raise ValueError(f"{path.name}: demand[{i}] needs text")
+        _https(para.get("source_url"), path, f"demand[{i}].source_url")
+
+
+def load_pages():
+    """Validated one-pager records, updates newest-first, index order applied."""
+    if not ONE_PAGERS_DIR.is_dir():
+        return []
+    pages = []
+    for path in sorted(ONE_PAGERS_DIR.glob("*.json")):
+        try:
+            page = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{path.name}: {e}") from e
+        if not isinstance(page, dict):
+            raise ValueError(f"{path.name}: expected an object")
+        _validate(page, path)
+        # YYYY-MM-DD sorts chronologically. Stable, so two notes on the
+        # same day keep the order the editor wrote.
+        page["updates"] = sorted(page["updates"], key=lambda u: u.get("date") or "", reverse=True)
+        pages.append(page)
+    pages.sort(key=lambda p: (p.get("order") if isinstance(p.get("order"), int) else 1000, p.get("name") or ""))
+    return pages
+
+
+def attach_one_pagers(dataset):
+    """Copy one-pagers onto ``dataset`` and intern each ``image_url``.
+
+    The content files keep ``image_url`` because that is what an editor
+    pastes. The shipped record stores ``image`` as an index into
+    ``dataset['images']``, matching every other photo on the site, and
+    drops the raw URL so the offline scrub does not have a second copy
+    to miss. Rockets already in the dataset still prefer the rocket
+    row's image at render time; this index is the fallback for vehicles
+    that have no launches yet.
+    """
+    images = dataset.setdefault("images", [])
+    index = {url: i for i, url in enumerate(images) if url}
+    pages = []
+    for src in load_pages():
+        page = dict(src)
+        url = page.pop("image_url", None)
+        if url:
+            if url not in index:
+                index[url] = len(images)
+                images.append(url)
+            page["image"] = index[url]
+        pages.append(page)
+    # Always present, even when the directory is empty, so the front
+    # end can tell "no watchlist" from "this build forgot the key".
+    dataset["one_pagers"] = pages
+    return dataset

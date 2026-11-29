@@ -1,0 +1,131 @@
+// Watchlist rendering: company lift-mass figures stay put when Launch
+// Library disagrees, blank orbits stay blank, and the page is a photo,
+// that table, updates (next launch first), and sourced prose — not a
+// second flight table.
+// Run from the repo root with: node --test
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const SRC = fs.readFileSync(path.join(__dirname, '..', 'static', 'one-pagers.js'), 'utf8');
+
+function load(data) {
+  const sandbox = {
+    DATA: data,
+    esc: s => String(s).replace(/[&<>"']/g,
+      c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])),
+    num: (v, unit) => Number(v).toLocaleString('en-US') + (unit ? ' ' + unit : ''),
+    isWebUrl: url => /^https?:\/\//i.test(url || ''),
+    imgSrc: i => (data.images || [])[i] ?? null,
+    location: {hash: ''},
+    document: {title: ''},
+    localStorage: {getItem: () => null},
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(SRC + `
+    this.__x = {onePagerRoute, liftCell, renderPage, pagePhoto};
+  `, sandbox);
+  return sandbox.__x;
+}
+
+const neutron = {
+  name: 'Neutron', company: 'Rocket Lab', slug: 'neutron', ll2_id: 476,
+  status: 'In development', status_kind: 'development', updated: '2026-11-29',
+  image: 0,
+  payloads_kg: {
+    leo: {value: 13000, ll2: 15000, source_url: 'https://example.com/n', note: 'Up to 13,000 kg.'},
+    gto: {value: null, ll2: null, note: 'Not published.'},
+    geo: {value: null, ll2: null, note: 'Not published.'},
+    tli: {value: null, ll2: null, note: 'Not published.'},
+  },
+  next_launch: {when: '2027', payload: null, source_url: 'https://example.com/n', note: 'No payload named.'},
+  updates: [{date: '2026-11-09', text: 'Backlog grew.', source_url: 'https://example.com/n'}],
+  demand: [{text: 'Sixteen missions, eight of them named.', source_url: 'https://example.com/n'}],
+};
+
+test('a company figure is kept when Launch Library disagrees', () => {
+  const {liftCell} = load({images: [], meta: {}});
+  const cell = liftCell({value: 13000, ll2: 15000, source_url: 'https://ex', note: 'up to'}, null);
+  assert.equal(cell.value, 13000);
+  assert.equal(cell.fromCompany, true);
+  assert.equal(cell.differs, true);
+  assert.equal(cell.ll2, 15000);
+});
+
+test('the live rocket row replaces the content-file snapshot', () => {
+  const {liftCell} = load({images: [], meta: {}});
+  // Dataset caught up to the company figure: no difference note.
+  const same = liftCell({value: 13000, ll2: 15000}, 13000);
+  assert.equal(same.value, 13000);
+  assert.equal(same.differs, false);
+  // No company figure: show Launch Library, snapshot when the row is absent.
+  const fallback = liftCell({value: null, ll2: 2500, note: 'not on the company page'}, null);
+  assert.equal(fallback.value, 2500);
+  assert.equal(fallback.fromCompany, false);
+  assert.equal(fallback.differs, false);
+});
+
+test('a missing figure stays missing', () => {
+  const {liftCell} = load({images: [], meta: {}});
+  const blank = liftCell({value: null, ll2: null, note: 'Not published.'}, null);
+  assert.equal(blank.value, null);
+  // A live null does not invent a number from nowhere.
+  const also = liftCell({value: null, ll2: null, note: 'Not published.'}, null);
+  assert.equal(also.value, null);
+});
+
+test('the dataset rocket photo wins over the content snapshot', () => {
+  const data = {
+    meta: {},
+    images: ['https://img/content.jpg', 'https://img/live.jpg'],
+    rockets: {476: {image: 1, leo_capacity: 15000}},
+  };
+  const {pagePhoto} = load(data);
+  assert.equal(pagePhoto({ll2_id: 476, image: 0}), 'https://img/live.jpg');
+  // No rocket row: the content image still shows.
+  const {pagePhoto: fallback} = load({meta: {}, images: ['https://img/content.jpg'], rockets: {}});
+  assert.equal(fallback({ll2_id: 476, image: 0}), 'https://img/content.jpg');
+});
+
+test('a rocket page is a photo, lift table, next launch, and prose', () => {
+  const {renderPage} = load({
+    meta: {offline: false},
+    images: ['https://img/neutron.jpg'],
+    rockets: {},
+    one_pagers: [neutron],
+  });
+  const html = renderPage(neutron);
+  assert.match(html, /class="op-photo"/);
+  assert.match(html, /src="https:\/\/img\/neutron\.jpg"/);
+  assert.equal((html.match(/<table/g) || []).length, 1);
+  for (const orbit of ['LEO', 'GTO', 'GEO', 'TLI']) assert.match(html, new RegExp(`>${orbit}<`));
+  assert.match(html, /13,000 kg/);
+  assert.match(html, /Launch Library/);
+  assert.match(html, /15,000 kg/);
+  assert.match(html, /Not published/);
+  // Next launch is the first update block, ahead of the dated notes.
+  const nextAt = html.indexOf('Next launch');
+  const noteAt = html.indexOf('Backlog grew.');
+  assert.ok(nextAt !== -1 && nextAt < noteAt);
+  assert.match(html, /2027/);
+  assert.match(html, /Payload not published/);
+  assert.match(html, /Demand and order book/);
+  assert.match(html, /Sixteen missions, eight of them named/);
+  assert.doesNotMatch(html, /<th[^>]*>Customer/);
+});
+
+test('the offline page keeps the words and drops citation links', () => {
+  const {renderPage} = load({
+    meta: {offline: true},
+    images: ['https://img/neutron.jpg'],
+    rockets: {},
+  });
+  const html = renderPage(neutron);
+  assert.match(html, /Backlog grew/);
+  assert.match(html, /Source/);
+  // In-page links (dashboard, watchlist) stay. Citation hrefs do not.
+  assert.doesNotMatch(html, /href="https?:/);
+});

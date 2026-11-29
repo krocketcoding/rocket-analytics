@@ -1360,3 +1360,142 @@ tbody tr[data-set]:focus-visible {
     margin-bottom: 0.4rem;
   }
 }
+
+/* Watchlist one-pagers. The body stays height-locked and overflow
+   hidden so the two panes can scroll internally; this panel is the
+   scroller while a #/one-pagers route is showing. #workspace's
+   display:flex would otherwise beat the hidden attribute. */
+
+#workspace[hidden],
+#one-pager[hidden] {
+  display: none;
+}
+
+#one-pager {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25rem 0.5rem 2.5rem;
+}
+
+.hdr-watch {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.op {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding-bottom: 2rem;
+}
+
+.op h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.op h3 {
+  border-bottom: 1px solid var(--border);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+}
+
+.op-nav {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.op-nav a,
+.op-prose a,
+.op-index a {
+  color: var(--accent);
+}
+
+.op-company {
+  color: var(--text-soft);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.op-lead,
+.op-prose p {
+  color: var(--text-soft);
+}
+
+.op-lead {
+  margin: 0.5rem 0 1rem;
+}
+
+.op-prose p {
+  margin: 0 0 0.9rem;
+}
+
+.op-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-top: 0.2rem;
+}
+
+.op-photo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: block;
+  margin: 0.75rem auto 1rem;
+  max-height: 420px;
+  object-fit: contain;
+  width: 100%;
+}
+
+.op-photo-missing {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  justify-content: center;
+  min-height: 12rem;
+}
+
+.update.op-next {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.op-index {
+  list-style: none;
+  padding: 0;
+}
+
+.op-index li {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.op-index a {
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.op-index .op-company {
+  margin: 0;
+}
+
+.status-development { background: #1e3a5f; color: #93c5fd; }
+.status-limited { background: #431407; color: #fb923c; }
+.status-operational { background: #14532d; color: #4ade80; }
+
+@media (max-width: 800px) {
+  .op-photo {
+    max-height: 240px;
+  }
+}
