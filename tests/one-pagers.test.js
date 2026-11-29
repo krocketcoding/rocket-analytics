@@ -43,7 +43,8 @@ const neutron = {
   },
   next_launch: {when: '2027', payload: null, source_url: 'https://example.com/n', note: 'No payload named.'},
   updates: [{date: '2026-11-09', text: 'Backlog grew.', source_url: 'https://example.com/n'}],
-  demand: [{text: 'Sixteen missions, eight of them named.', source_url: 'https://example.com/n'}],
+  demand_analysis: ['Sixteen missions, eight of them named.'],
+  manifest: [{customer: 'DoNotRender', mission: 'hidden', source_url: 'https://example.com/m'}],
 };
 
 test('a company figure is kept when Launch Library disagrees', () => {
@@ -55,26 +56,25 @@ test('a company figure is kept when Launch Library disagrees', () => {
   assert.equal(cell.ll2, 15000);
 });
 
-test('the live rocket row replaces the content-file snapshot', () => {
+test('the live Launch Library number is only a footnote', () => {
   const {liftCell} = load({images: [], meta: {}});
-  // Dataset caught up to the company figure: no difference note.
+  // Dataset matches the company figure: no difference note.
   const same = liftCell({value: 13000, ll2: 15000}, 13000);
   assert.equal(same.value, 13000);
   assert.equal(same.differs, false);
-  // No company figure: show Launch Library, snapshot when the row is absent.
-  const fallback = liftCell({value: null, ll2: 2500, note: 'not on the company page'}, null);
-  assert.equal(fallback.value, 2500);
-  assert.equal(fallback.fromCompany, false);
-  assert.equal(fallback.differs, false);
+  // Dataset still disagrees: footnote the live number, keep the company figure.
+  const live = liftCell({value: 13000, ll2: 12000}, 15000);
+  assert.equal(live.value, 13000);
+  assert.equal(live.ll2, 15000);
+  assert.equal(live.differs, true);
 });
 
-test('a missing figure stays missing', () => {
+test('an unpublished figure stays blank even when Launch Library has one', () => {
   const {liftCell} = load({images: [], meta: {}});
-  const blank = liftCell({value: null, ll2: null, note: 'Not published.'}, null);
+  // Nova GTO: Stoke publishes nothing, LL2 lists 2,500. The cell stays blank.
+  const blank = liftCell({value: null, ll2: 2500, note: 'unsupported'}, 2500);
   assert.equal(blank.value, null);
-  // A live null does not invent a number from nowhere.
-  const also = liftCell({value: null, ll2: null, note: 'Not published.'}, null);
-  assert.equal(also.value, null);
+  assert.equal(blank.differs, false);
 });
 
 test('the dataset rocket photo wins over the content snapshot', () => {
@@ -112,9 +112,10 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.ok(nextAt !== -1 && nextAt < noteAt);
   assert.match(html, /2027/);
   assert.match(html, /Payload not published/);
-  assert.match(html, /Demand and order book/);
+  assert.match(html, /Market demand/);
   assert.match(html, /Sixteen missions, eight of them named/);
   assert.doesNotMatch(html, /<th[^>]*>Customer/);
+  assert.doesNotMatch(html, /DoNotRender/);
 });
 
 test('the offline page keeps the words and drops citation links', () => {

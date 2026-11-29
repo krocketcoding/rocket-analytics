@@ -28,17 +28,27 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertNotIn(180, {p["ll2_id"] for p in self.pages.values()})
 
     def test_neutron_order_book_names_the_published_subset(self):
-        text = " ".join(p["text"] for p in self.pages["neutron"]["demand"])
+        text = " ".join(self.pages["neutron"]["demand_analysis"])
         for needle in ("16 missions", "ICEYE", "Muon Space", "Starcloud",
                        "Kepler", "SB-AMTI", "$515", "$70", "$55"):
             self.assertIn(needle, text)
-        self.assertIn("not identified", text.lower())
-        # Company LEO figure, with Launch Library's different number kept beside it.
+        self.assertIn("have not been itemized", text)
         leo = self.pages["neutron"]["payloads_kg"]["leo"]
         self.assertEqual(leo["value"], 13000)
-        self.assertEqual(leo["ll2"], 15000)
+        self.assertEqual(self.pages["neutron"]["ll2_capacity"]["leo"], 15000)
         for orbit in ("gto", "geo", "tli"):
             self.assertIsNone(self.pages["neutron"]["payloads_kg"][orbit]["value"])
+
+    def test_company_figures_and_the_blanks_the_research_left(self):
+        ng = self.pages["new-glenn"]
+        self.assertIn("GS3", ng["payloads_kg"]["geo"]["note"])
+        self.assertIn("GS3", ng["payloads_kg"]["tli"]["note"])
+        self.assertIn("CNBC", ng["next_launch"]["note"])
+        self.assertIsNone(self.pages["nova"]["payloads_kg"]["gto"]["value"])
+        self.assertIn("unsupported", self.pages["nova"]["payloads_kg"]["gto"]["note"])
+        self.assertEqual(self.pages["terran-r"]["payloads_kg"]["leo"]["value"], 23500)
+        self.assertIn("33,500", self.pages["terran-r"]["payloads_kg"]["leo"]["note"])
+        self.assertIn("1,500 kg to Mars", self.pages["neutron"]["payloads_kg"]["tli"]["note"])
 
     def test_blank_orbits_are_null_not_guesses(self):
         for page in self.pages.values():

@@ -25,25 +25,23 @@ function onePagerRoute(hash) {
   return m ? {slug: m[1]} : null;
 }
 
-// Company figure wins when the content file has one. Launch Library is
-// the live rocket row when this id is in the dataset, else the ll2
-// snapshot on the content file (vehicles that have not flown yet).
-// A differing Launch Library number is reported beside the company
-// figure; it does not replace it. Null on both sides stays null so the
-// table can render an em dash.
+// The cell is the company figure, or an em dash when that figure was
+// not published. Launch Library is never used to fill the blank: a
+// number Stoke or Rocket Lab did not publish must not appear as the
+// capacity. It is a footnote only when both sides published a kilogram
+// figure and they disagree. `live` is the dataset rocket row when this
+// launcher has flown; otherwise the content file's ll2 snapshot.
 function liftCell(cited, live) {
   const company = cited && cited.value != null ? cited.value : null;
   const snap = cited && cited.ll2 != null ? cited.ll2 : null;
   const ll2 = live != null ? live : snap;
-  const fromCompany = company != null;
-  const value = fromCompany ? company : (ll2 != null ? ll2 : null);
-  const differs = fromCompany && ll2 != null && Number(company) !== Number(ll2);
+  const differs = company != null && ll2 != null && Number(company) !== Number(ll2);
   return {
-    value,
-    fromCompany,
+    value: company,
+    fromCompany: company != null,
     differs,
     ll2: differs ? ll2 : null,
-    sourceUrl: fromCompany ? (cited.source_url || null) : null,
+    sourceUrl: company != null ? (cited.source_url || null) : null,
     note: (cited && cited.note) || null,
   };
 }
@@ -77,6 +75,22 @@ function ll2ConfigUrl(id) {
   return id == null ? null : `https://ll.thespacedevs.com/2.2.0/config/launcher/${id}/`;
 }
 
+// Live rocket row when the vehicle is in the dataset; otherwise the
+// snapshot on the content file (ll2_capacity, or a per-orbit ll2).
+function ll2Figure(page, key, rocket) {
+  const field = key === 'leo' ? 'leo_capacity' : key === 'gto' ? 'gto_capacity' : null;
+  if (field && rocket && rocket[field] != null) return rocket[field];
+  const snap = page.ll2_capacity && page.ll2_capacity[key];
+  if (snap != null) return snap;
+  const cell = page.payloads_kg && page.payloads_kg[key];
+  return cell && cell.ll2 != null ? cell.ll2 : null;
+}
+
+function ll2FootnoteUrl(page) {
+  const cited = page.ll2_capacity && page.ll2_capacity.source_url;
+  return cited || ll2ConfigUrl(page.ll2_id);
+}
+
 // Offline bundle sets meta.offline and strips source_url. Either way,
 // do not emit an href: the label still shows so the citation is visible.
 function cite(label, url) {
@@ -89,16 +103,51 @@ function cite(label, url) {
 // moves the calendar day west of Greenwich. Format Y-M-D as a UTC date
 // so 2026-11-05 stays 5 November for every reader.
 function fmtDay(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-  if (!m) return iso ? esc(iso) : '';
-  const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-  return esc(new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeZone: 'UTC'}).format(t));
+  const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (day) {
+    // Date-only strings are UTC midnight if handed to new Date(), which
+    // moves the calendar day west of Greenwich.
+    const t = new Date(Date.UTC(+day[1], +day[2] - 1, +day[3]));
+    return esc(new Intl.DateTimeFormat(undefined,
+      {dateStyle: 'medium', timeZone: 'UTC'}).format(t));
+  }
+  // A month with no day ("2026-11") must not become the 1st.
+  const month = /^(\d{4})-(\d{2})$/.exec(iso || '');
+  if (month) {
+    const t = new Date(Date.UTC(+month[1], +month[2] - 1, 1));
+    return esc(new Intl.DateTimeFormat(undefined,
+      {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(t));
+  }
+  return iso ? esc(iso) : '';
+}
+
+// The research status is a sentence. The pill stays the short category
+// so it still fits the header; the full sentence is rendered beside it.
+function statusKind(page) {
+  if (STATUS_KIND[page.status_kind]) return page.status_kind;
+  const s = (page.status || '').toLowerCase();
+  if (s.startsWith('limited')) return 'limited';
+  if (s.includes('development')) return 'development';
+  return '';
+}
+
+function shortStatus(page) {
+  const kind = statusKind(page);
+  if (kind === 'limited') return 'Limited operations';
+  if (kind === 'development') return 'In development';
+  return page.status || '';
 }
 
 function statusPill(page) {
-  const kind = STATUS_KIND[page.status_kind] || '';
+  const kind = statusKind(page);
   const cls = kind ? ` status-${kind}` : '';
-  return `<span class="status${cls}">${esc(page.status || '')}</span>`;
+  return `<span class="status${cls}">${esc(shortStatus(page))}</span>`;
+}
+
+// Demand paragraphs cite by pasting https URLs into the sentence.
+function linkify(text) {
+  return String(text || '').split(/(https?:\/\/[^\s)]+)/)
+    .map((part, i) => i % 2 ? cite(part, part) : esc(part)).join('');
 }
 
 function dashboardLink() {
@@ -107,17 +156,15 @@ function dashboardLink() {
 
 function renderLift(page) {
   const rocket = pageRocket(page);
-  const rows = LIFT_ROWS.map(([key, label, field]) => {
-    const cell = liftCell(page.payloads_kg && page.payloads_kg[key], field && rocket ? rocket[field] : null);
+  const rows = LIFT_ROWS.map(([key, label]) => {
+    const cell = liftCell(page.payloads_kg && page.payloads_kg[key], ll2Figure(page, key, rocket));
     const kg = cell.value == null ? '—' : esc(num(cell.value, 'kg'));
     const note = cell.note ? `<div class="op-note">${esc(cell.note)}</div>` : '';
     const diff = cell.differs
-      ? `<div class="op-note">${cite('Launch Library', ll2ConfigUrl(page.ll2_id))}` +
+      ? `<div class="op-note">${cite('Launch Library', ll2FootnoteUrl(page))}` +
         ` lists ${esc(num(cell.ll2, 'kg'))}.</div>`
       : '';
-    let source = '—';
-    if (cell.fromCompany) source = cite('Source', cell.sourceUrl);
-    else if (cell.value != null) source = cite('Launch Library', ll2ConfigUrl(page.ll2_id));
+    const source = cell.fromCompany ? cite('Source', cell.sourceUrl) : '—';
     return `<tr><th scope="row">${label}</th><td>${kg}${note}${diff}</td><td>${source}</td></tr>`;
   }).join('');
   return `<table class="op-lift">
@@ -126,30 +173,51 @@ function renderLift(page) {
   </table>`;
 }
 
+// net_precision is the researched label ("January 2027", "NET 2027").
+// The stored net is often a month-end placeholder (2027-01-31) and must
+// not be shown as a calendar day.
+function nextWhen(n) {
+  if (n.net_precision) return n.net_precision;
+  if (n.when) return n.when;
+  return 'Date not published';
+}
+
 function renderNext(page) {
   const n = page.next_launch || {};
-  const when = n.when || 'Date not published';
   const payload = n.payload || 'Payload not published';
+  const name = n.name ? `<p>${esc(n.name)}</p>` : '';
+  const pad = n.pad ? `<p class="op-note">${esc(n.pad)}</p>` : '';
   const note = n.note ? `<p class="op-note">${esc(n.note)}</p>` : '';
   const src = n.source_url ? `<p class="update-meta">${cite('Source', n.source_url)}</p>` : '';
   return `<div class="update op-next">
     <p class="update-meta">Next launch</p>
-    <p><strong>${esc(when)}</strong> · ${esc(payload)}</p>
-    ${note}${src}
+    ${name}
+    <p><strong>${esc(nextWhen(n))}</strong> · ${esc(payload)}</p>
+    ${pad}${note}${src}
   </div>`;
 }
 
 function renderUpdates(page) {
   const items = (page.updates || []).map(u => `<div class="update">
-    <p class="update-meta">${fmtDay(u.date)} · ${cite('Source', u.source_url)}</p>
+    <p class="update-meta">${fmtDay(u.date)} · ${cite(u.source_label || 'Source', u.source_url)}</p>
     <p>${esc(u.text || '')}</p>
   </div>`).join('');
   return `<h3>Recent updates</h3>${renderNext(page)}${items}`;
 }
 
+function renderTake(page) {
+  if (!page.take) return '';
+  return `<h3>Analyst take</h3><div class="op-prose"><p>${esc(page.take)}</p></div>`;
+}
+
 function renderDemand(page) {
-  const paras = (page.demand || []).map(p => `<p>${esc(p.text || '')} ${cite('Source', p.source_url)}</p>`).join('');
-  return `<h3>Demand and order book</h3><div class="op-prose">${paras}</div>`;
+  // Strings are the research paragraphs. Objects are the older
+  // {text, source_url} shape, still accepted so a one-field edit works.
+  const paras = page.demand_analysis || page.demand || [];
+  const html = paras.map(p => typeof p === 'string'
+    ? `<p>${linkify(p)}</p>`
+    : `<p>${linkify(p.text || '')} ${cite('Source', p.source_url)}</p>`).join('');
+  return `<h3>Market demand</h3><div class="op-prose">${html}</div>`;
 }
 
 function renderPage(page) {
@@ -163,10 +231,13 @@ function renderPage(page) {
     ${img}
     <h2>${esc(page.name || '')}</h2>
     <p class="op-company">${esc(page.company || '')} ${statusPill(page)}</p>
+    ${page.status && page.status !== shortStatus(page)
+      ? `<p class="op-status">${esc(page.status)}</p>` : ''}
     ${updated}
     <h3>Lift mass</h3>
     ${renderLift(page)}
     ${renderUpdates(page)}
+    ${renderTake(page)}
     ${renderDemand(page)}
   </article>`;
 }

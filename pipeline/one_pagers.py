@@ -13,9 +13,12 @@ archive yet (Terran R, Neutron, Nova as of the first pages). GEO and
 TLI are not Launch Library fields; they stay in ``value``.
 
 A company ``value`` of null means "no exact kilogram figure was
-published". Combined with a null ``ll2`` and no live rocket row, the
-page shows an em dash. A number without a ``source_url`` is rejected:
-non-LL2 figures have to name the page they came from.
+published", and the page shows an em dash. ``ll2_capacity`` is only a
+footnote when it disagrees with a published company figure. A number
+without a ``source_url`` is rejected.
+
+``manifest`` is kept in the file as background for the next edit. The
+page does not render it.
 """
 
 import json
@@ -23,7 +26,6 @@ import json
 from .config import ONE_PAGERS_DIR
 
 ORBITS = ("leo", "gto", "geo", "tli")
-STATUS_KINDS = {"development", "limited", "operational"}
 
 
 def _require(page, key, path):
@@ -37,14 +39,12 @@ def _https(url, path, where):
 
 
 def _validate(page, path):
-    for key in ("name", "company", "slug", "status", "status_kind", "updated"):
+    for key in ("name", "company", "slug", "status", "updated", "take"):
         _require(page, key, path)
     if page["slug"] != path.stem:
         raise ValueError(f"{path.name}: slug {page['slug']!r} does not match the filename")
     if not isinstance(page.get("ll2_id"), int):
         raise ValueError(f"{path.name}: ll2_id must be an integer launcher configuration id")
-    if page["status_kind"] not in STATUS_KINDS:
-        raise ValueError(f"{path.name}: status_kind must be one of {sorted(STATUS_KINDS)}")
     payloads = page.get("payloads_kg")
     if not isinstance(payloads, dict) or set(payloads) != set(ORBITS):
         raise ValueError(f"{path.name}: payloads_kg must have exactly {', '.join(ORBITS)}")
@@ -72,13 +72,16 @@ def _validate(page, path):
         if not isinstance(update, dict) or not update.get("date") or not update.get("text"):
             raise ValueError(f"{path.name}: updates[{i}] needs date and text")
         _https(update.get("source_url"), path, f"updates[{i}].source_url")
-    demand = page.get("demand")
-    if not isinstance(demand, list) or not demand:
-        raise ValueError(f"{path.name}: demand must be a non-empty list of sourced paragraphs")
-    for i, para in enumerate(demand):
-        if not isinstance(para, dict) or not para.get("text"):
-            raise ValueError(f"{path.name}: demand[{i}] needs text")
-        _https(para.get("source_url"), path, f"demand[{i}].source_url")
+    # Prose paragraphs. Citations are inline https URLs, not a separate
+    # source_url on each paragraph, because one paragraph often cites
+    # several pages. manifest is intentionally not checked: the page
+    # never renders it.
+    analysis = page.get("demand_analysis")
+    if not isinstance(analysis, list) or not analysis:
+        raise ValueError(f"{path.name}: demand_analysis must be a non-empty list of paragraphs")
+    for i, para in enumerate(analysis):
+        if not isinstance(para, str) or not para.strip():
+            raise ValueError(f"{path.name}: demand_analysis[{i}] must be a paragraph")
 
 
 def load_pages():
