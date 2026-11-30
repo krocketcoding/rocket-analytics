@@ -52,7 +52,7 @@ The dataset is the key idea: launch records reference shared entity tables by id
 nothing is duplicated. Aggregation and rendering all happen in JavaScript off that one block.
 
 Analyst one-pagers live in `one-pagers/` as one JSON file per rocket. The build copies them into that same
-dataset; it does not emit separate HTML. The dashboard opens the watchlist at `#/one-pagers` and a rocket at
+dataset; it does not emit separate HTML. The header's Updates control opens `#/one-pagers` and a rocket at
 `#/one-pagers/<slug>`. The field guide is `one-pagers/README.md`.
 
 - `main.py`: `build` and `update-archive` commands.

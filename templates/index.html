@@ -27,13 +27,21 @@
 </head>
 <body>
   <header>
-    <h1>{% include "favicon.svg" %} Rocket Analytics</h1>
+    {# Wordmark and the mode toggle stay together on the left, including
+       at phone width. Analytics is the two-pane workspace; Updates is
+       #/one-pagers. The right cluster is only the stamp and icon buttons. #}
+    <div class="hdr-lockup">
+      <h1>{% include "favicon.svg" %} Rocket</h1>
+      <div class="mode-switch" role="radiogroup" aria-label="Mode">
+        <button type="button" id="mode-analytics" role="radio" aria-checked="true" tabindex="0">Analytics</button>
+        <button type="button" id="mode-updates" role="radio" aria-checked="false" tabindex="-1">Updates</button>
+      </div>
+    </div>
     <div class="header-actions">
       {# Icon buttons — tooltips carry the labels. Reset is wired in
          workspace.js; the accent button resets the pane layout. The
          stamp leads the actions so the group right-aligns as one —
          it hides on phones, leaving just the buttons. #}
-      <a class="hdr-btn hdr-watch" href="#/one-pagers">Watchlist</a>
       <span class="hdr-updated">Updated <span class="data-updated"></span></span>
       <button id="reset-layout" class="hdr-btn hdr-accent" type="button" aria-label="Reset layout" title="Reset layout">⟲</button>
       {% if not offline %}<a class="hdr-btn" href="{{ offline_href }}" download aria-label="Download offline copy" title="Download offline copy">↓</a>{% endif %}
@@ -69,6 +77,14 @@
       if (/^#\/one-pagers(?:\/|$)/.test(location.hash)) {
         document.getElementById('workspace').hidden = true;
         document.getElementById('one-pager').hidden = false;
+        var modeAnalytics = document.getElementById('mode-analytics');
+        var modeUpdates = document.getElementById('mode-updates');
+        if (modeAnalytics && modeUpdates) {
+          modeAnalytics.setAttribute('aria-checked', 'false');
+          modeAnalytics.tabIndex = -1;
+          modeUpdates.setAttribute('aria-checked', 'true');
+          modeUpdates.tabIndex = 0;
+        }
       }
     </script>
 

@@ -62,8 +62,20 @@ header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.75rem;
   padding: 0.45rem 1rem;
+}
+
+/* Wordmark and the mode toggle are one left-hand lockup. The actions
+   cluster keeps margin-left: auto, so this group never jumps right. */
+.hdr-lockup {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
 header h1 {
@@ -81,6 +93,46 @@ header h1 svg {
   width: 1.1em;
 }
 
+/* Two-segment mode control. The checked segment is the filled one;
+   aria-checked is what the screen reader announces. */
+.mode-switch {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 2px;
+}
+
+.mode-switch button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  padding: 0.28rem 0.7rem;
+  white-space: nowrap;
+}
+
+.mode-switch button:hover:not([aria-checked="true"]) {
+  color: var(--text);
+}
+
+.mode-switch button[aria-checked="true"] {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.mode-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 /* The stamp leads the actions cluster — it hides on phones, and the
    auto margin on the group keeps the buttons right-aligned either
    way. */
@@ -94,6 +146,7 @@ header h1 svg {
 .header-actions {
   align-items: center;
   display: flex;
+  flex: 0 0 auto;
   gap: 0.5rem;
   margin-left: auto;
 }
@@ -1184,12 +1237,25 @@ tbody tr[data-set]:focus-visible {
 
 @media (max-width: 800px) {
   header {
-    gap: 0.5rem;
-    padding: 0.4rem 0.75rem;
+    gap: 0.35rem;
+    padding: 0.4rem 0.5rem;
   }
 
   header h1 {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hdr-lockup {
+    gap: 0.35rem;
+  }
+
+  /* Rocket + both segments have to share the left side with the icon
+     buttons. Smaller type keeps the toggle from wrapping onto a second
+     line at phone width. */
+  .mode-switch button {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.38rem;
   }
 
   /* The stamp moves into the ⓘ popover at phone widths — inline copy
@@ -1376,11 +1442,6 @@ tbody tr[data-set]:focus-visible {
   min-height: 0;
   overflow-y: auto;
   padding: 0.25rem 0.5rem 2.5rem;
-}
-
-.hdr-watch {
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
 }
 
 .op {

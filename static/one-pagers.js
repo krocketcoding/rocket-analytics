@@ -25,6 +25,12 @@ function onePagerRoute(hash) {
   return m ? {slug: m[1]} : null;
 }
 
+// Which segment of the header toggle is selected. Anything that is not
+// an Updates hash is the Analytics workspace, including an empty hash.
+function modeFromHash(hash) {
+  return onePagerRoute(hash) ? 'updates' : 'analytics';
+}
+
 // The cell is the company figure, or an em dash when that figure was
 // not published. Launch Library is never used to fill the blank: a
 // number Stoke or Rocket Lab did not publish must not appear as the
@@ -227,7 +233,7 @@ function renderPage(page) {
     : `<div class="op-photo op-photo-missing">No photo in the dataset.</div>`;
   const updated = page.updated ? `<p class="update-meta">Page updated ${fmtDay(page.updated)}</p>` : '';
   return `<article class="op">
-    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Watchlist</a></p>
+    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Updates</a></p>
     ${img}
     <h2>${esc(page.name || '')}</h2>
     <p class="op-company">${esc(page.company || '')} ${statusPill(page)}</p>
@@ -248,10 +254,10 @@ function renderIndex() {
     <span class="op-company">${esc(p.company || '')}</span>
     ${statusPill(p)}
   </li>`).join('');
-  const empty = cards ? '' : `<p class="muted">No rockets on the watchlist.</p>`;
+  const empty = cards ? '' : `<p class="muted">No rockets yet.</p>`;
   return `<article class="op">
     <p class="op-nav">${dashboardLink()}</p>
-    <h2>Watchlist</h2>
+    <h2>Updates</h2>
     <p class="op-lead">Short analyst pages for rockets being watched. Lift mass is the company figure when one is
     published, with Launch Library noted when it differs. An orbit with no published number is left blank.
     The order book is a written summary, not a flight table.</p>
@@ -262,25 +268,85 @@ function renderIndex() {
 
 function renderMissing(slug) {
   return `<article class="op">
-    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Watchlist</a></p>
-    <h2>Not on the watchlist</h2>
+    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Updates</a></p>
+    <h2>Not in Updates</h2>
     <p class="muted">No one-pager for ${esc(slug)}.</p>
   </article>`;
 }
 
 // workspace.js owns STORAGE_KEY and calls this after both scripts have
 // loaded. Reading the key here is safe; reading it at parse time is not.
+const UPDATES_HASH_KEY = 'ra-updates';
+
 function goDashboard(event) {
-  event.preventDefault();
+  if (event) event.preventDefault();
   let stored = '';
   try { stored = localStorage.getItem(STORAGE_KEY) || ''; } catch {}
   location.hash = stored || DEFAULT_VIEWS.join('|');
+}
+
+// Analytics is a no-op when that mode is already showing, so the
+// workspace hash is not rewritten out from under the panes.
+function goAnalytics(event) {
+  if (event) event.preventDefault();
+  if (!onePagerRoute()) return;
+  goDashboard(event);
+}
+
+// Updates returns to the last one-pager hash when we have one, and to
+// the index otherwise. Already being in Updates leaves the hash alone.
+function goUpdates(event) {
+  if (event) event.preventDefault();
+  if (onePagerRoute()) return;
+  let stored = '';
+  try { stored = localStorage.getItem(UPDATES_HASH_KEY) || ''; } catch {}
+  const hash = stored.charAt(0) === '#' ? stored : (stored ? '#' + stored : '');
+  location.hash = onePagerRoute(hash) ? hash : '#/one-pagers';
+}
+
+function onModeKey(event) {
+  const key = event.key;
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) return;
+  event.preventDefault();
+  const onUpdates = !!onePagerRoute();
+  // Home is Analytics, End is Updates. With two segments, either arrow
+  // moves to the other one and wraps.
+  let toUpdates = onUpdates;
+  if (key === 'Home') toUpdates = false;
+  else if (key === 'End') toUpdates = true;
+  else toUpdates = !onUpdates;
+  if (toUpdates === onUpdates) return;
+  if (toUpdates) goUpdates(event);
+  else goAnalytics(event);
+  const next = $(toUpdates ? 'mode-updates' : 'mode-analytics');
+  if (next) next.focus();
+}
+
+function syncModeSwitch() {
+  const analytics = $('mode-analytics');
+  const updates = $('mode-updates');
+  if (!analytics || !updates) return;
+  const onUpdates = !!onePagerRoute();
+  analytics.setAttribute('aria-checked', onUpdates ? 'false' : 'true');
+  updates.setAttribute('aria-checked', onUpdates ? 'true' : 'false');
+  analytics.tabIndex = onUpdates ? -1 : 0;
+  updates.tabIndex = onUpdates ? 0 : -1;
+}
+
+function bindModeSwitch() {
+  const analytics = $('mode-analytics');
+  const updates = $('mode-updates');
+  const group = document.querySelector('.mode-switch');
+  if (analytics) analytics.addEventListener('click', goAnalytics);
+  if (updates) updates.addEventListener('click', goUpdates);
+  if (group) group.addEventListener('keydown', onModeKey);
 }
 
 function syncOnePager() {
   const panel = $('one-pager');
   if (!panel) return;
   const route = onePagerRoute();
+  syncModeSwitch();
   if (!route) {
     panel.hidden = true;
     panel.innerHTML = '';
@@ -288,11 +354,12 @@ function syncOnePager() {
     document.title = 'Rocket Analytics';
     return;
   }
+  try { localStorage.setItem(UPDATES_HASH_KEY, location.hash); } catch {}
   if (typeof workspaceEl !== 'undefined') workspaceEl.hidden = true;
   panel.hidden = false;
   if (!route.slug) {
     panel.innerHTML = renderIndex();
-    document.title = 'Watchlist — Rocket Analytics';
+    document.title = 'Updates — Rocket Analytics';
   } else {
     const page = pageBySlug(route.slug);
     panel.innerHTML = page ? renderPage(page) : renderMissing(route.slug);
@@ -302,3 +369,7 @@ function syncOnePager() {
     a.addEventListener('click', goDashboard);
   });
 }
+
+// The unit-test sandbox loads this file without a document query API.
+// The real page and the app-boot sandbox both have one.
+if (typeof $ === 'function' && document.querySelector) bindModeSwitch();
