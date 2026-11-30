@@ -19,7 +19,7 @@
       "value": 2500,
       "unit": "kg",
       "source_url": "https://www.stokespace.com/nova",
-      "note": "CONFLICT: Stoke's Pathfinder page says 2,500 kg to LEO. Ars Technica (2026-09-08), quoting CEO Lapsa, says about 3 t fully reusable and up to 7 t expendable. LL2 says 3,000. Nova Block 2 (2029) is 15,000 kg reusable."
+      "note": "Stoke's Pathfinder page says 2,500 kg to LEO. Ars Technica (2026-09-08), quoting CEO Lapsa, says about 3 t fully reusable and up to 7 t expendable. LL2 says 3,000. Nova Block 2 (2029) is 15,000 kg reusable."
     },
     "gto": {
       "value": null,

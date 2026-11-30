@@ -156,8 +156,17 @@ function linkify(text) {
     .map((part, i) => i % 2 ? cite(part, part) : esc(part)).join('');
 }
 
-function dashboardLink() {
-  return `<a href="#" data-dashboard>Dashboard</a>`;
+// External-link mark for the lift table's Source column. The column
+// header already says Source, so the cell is the icon. aria-label keeps
+// the name. Offline builds have no source_url, so this must not invent
+// an href.
+const SRC_ICON = '<svg class="op-src-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1h5v5h-1.5V3.56L8.03 9.03 6.97 7.97l5.47-5.47H10V1zM2 3h6v1.5H3.5v8h8V8H13v6H2V3z"/></svg>';
+
+function liftSource(url) {
+  if (!(DATA.meta && DATA.meta.offline) && isWebUrl(url)) {
+    return `<a class="op-src" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Source">${SRC_ICON}</a>`;
+  }
+  return `<span class="op-src" role="img" aria-label="Source">${SRC_ICON}</span>`;
 }
 
 function renderLift(page) {
@@ -170,7 +179,7 @@ function renderLift(page) {
       ? `<div class="op-note">${cite('Launch Library', ll2FootnoteUrl(page))}` +
         ` lists ${esc(num(cell.ll2, 'kg'))}.</div>`
       : '';
-    const source = cell.fromCompany ? cite('Source', cell.sourceUrl) : '—';
+    const source = cell.fromCompany ? liftSource(cell.sourceUrl) : '—';
     return `<tr><th scope="row">${label}</th><td>${kg}${note}${diff}</td><td>${source}</td></tr>`;
   }).join('');
   return `<table class="op-lift">
@@ -233,7 +242,7 @@ function renderPage(page) {
     : `<div class="op-photo op-photo-missing">No photo in the dataset.</div>`;
   const updated = page.updated ? `<p class="update-meta">Page updated ${fmtDay(page.updated)}</p>` : '';
   return `<article class="op">
-    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Updates</a></p>
+    <p class="op-nav"><a href="#/one-pagers">Updates</a></p>
     ${img}
     <h2>${esc(page.name || '')}</h2>
     <p class="op-company">${esc(page.company || '')} ${statusPill(page)}</p>
@@ -256,11 +265,8 @@ function renderIndex() {
   </li>`).join('');
   const empty = cards ? '' : `<p class="muted">No rockets yet.</p>`;
   return `<article class="op">
-    <p class="op-nav">${dashboardLink()}</p>
     <h2>Updates</h2>
-    <p class="op-lead">Short analyst pages for rockets being watched. Lift mass is the company figure when one is
-    published, with Launch Library noted when it differs. An orbit with no published number is left blank.
-    The order book is a written summary, not a flight table.</p>
+    <p class="op-lead">Short analyst briefs on New Glenn, Terran R, Neutron, and Nova.</p>
     <ul class="op-index">${cards}</ul>
     ${empty}
   </article>`;
@@ -268,7 +274,7 @@ function renderIndex() {
 
 function renderMissing(slug) {
   return `<article class="op">
-    <p class="op-nav">${dashboardLink()} · <a href="#/one-pagers">Updates</a></p>
+    <p class="op-nav"><a href="#/one-pagers">Updates</a></p>
     <h2>Not in Updates</h2>
     <p class="muted">No one-pager for ${esc(slug)}.</p>
   </article>`;
@@ -365,9 +371,6 @@ function syncOnePager() {
     panel.innerHTML = page ? renderPage(page) : renderMissing(route.slug);
     document.title = page ? `${page.name} — Rocket Analytics` : 'Rocket Analytics';
   }
-  panel.querySelectorAll('[data-dashboard]').forEach(a => {
-    a.addEventListener('click', goDashboard);
-  });
 }
 
 // The unit-test sandbox loads this file without a document query API.

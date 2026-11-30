@@ -61,7 +61,9 @@ test('the Updates index does not call itself a watchlist', () => {
   const {renderIndex} = load({meta: {}, images: [], rockets: {}, one_pagers: []});
   const html = renderIndex();
   assert.match(html, /<h2>Updates<\/h2>/);
-  assert.match(html, /data-dashboard/);
+  assert.match(html, /Short analyst briefs on New Glenn, Terran R, Neutron, and Nova\./);
+  assert.doesNotMatch(html, /data-dashboard/);
+  assert.doesNotMatch(html, /being watched/);
   assert.doesNotMatch(html, /Watchlist/);
 });
 
@@ -132,8 +134,15 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.match(html, /Payload not published/);
   assert.match(html, /Market demand/);
   assert.match(html, /Sixteen missions, eight of them named/);
+  assert.match(html, /href="#\/one-pagers">Updates</);
+  assert.doesNotMatch(html, /data-dashboard/);
   assert.doesNotMatch(html, /<th[^>]*>Customer/);
   assert.doesNotMatch(html, /DoNotRender/);
+  const table = html.slice(html.indexOf('<table'), html.indexOf('</table>'));
+  const body = table.slice(table.indexOf('<tbody'));
+  assert.match(table, /<th>Source<\/th>/);
+  assert.match(body, /class="op-src" href="https:\/\/example.com\/n" target="_blank" rel="noopener" aria-label="Source"/);
+  assert.doesNotMatch(body, />Source</);
 });
 
 test('the offline page keeps the words and drops citation links', () => {
@@ -144,7 +153,8 @@ test('the offline page keeps the words and drops citation links', () => {
   });
   const html = renderPage(neutron);
   assert.match(html, /Backlog grew/);
-  assert.match(html, /Source/);
-  // In-page links (dashboard, watchlist) stay. Citation hrefs do not.
+  // The icon keeps its name. There is no external href once source_url is gone.
+  assert.match(html, /aria-label="Source"/);
+  assert.doesNotMatch(html, /class="op-src" href=/);
   assert.doesNotMatch(html, /href="https?:/);
 });

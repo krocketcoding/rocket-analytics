@@ -1470,10 +1470,22 @@ tbody tr[data-set]:focus-visible {
   margin: 0.25rem 0 0.75rem;
 }
 
-.op-nav a,
-.op-prose a,
-.op-index a {
+.op a,
+.op a:visited,
+.op-src {
   color: var(--accent);
+}
+
+.op-src {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.op-src:hover {
+  color: var(--text);
 }
 
 .op-company {

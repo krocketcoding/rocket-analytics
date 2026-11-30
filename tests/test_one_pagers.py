@@ -50,6 +50,11 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertIn("33,500", self.pages["terran-r"]["payloads_kg"]["leo"]["note"])
         self.assertIn("1,500 kg to Mars", self.pages["neutron"]["payloads_kg"]["tli"]["note"])
 
+    def test_lift_notes_drop_the_conflict_marker(self):
+        for slug, page in self.pages.items():
+            for orbit, cell in page["payloads_kg"].items():
+                self.assertNotIn("CONFLICT:", cell.get("note") or "", f"{slug} {orbit}")
+
     def test_blank_orbits_are_null_not_guesses(self):
         for page in self.pages.values():
             for orbit, cell in page["payloads_kg"].items():
