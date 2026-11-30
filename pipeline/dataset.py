@@ -164,7 +164,7 @@ def build_dataset(upcoming, previous, data_updated, complete=True):
     # stays off — the oldest year is real.
     meta["truncated"] = not complete
 
-    return drop_empty({
+    data = drop_empty({
         "meta": meta,
         "images": images,
         "upcoming": upcoming_records,
@@ -177,6 +177,13 @@ def build_dataset(upcoming, previous, data_updated, complete=True):
         "programs": programs,
         "authors": authors,
     })
+    # drop_empty strips an empty list, and a checkout with no
+    # launch-cache.json has no upcoming rows. The front end maps
+    # DATA.upcoming and DATA.previous directly, so the keys have to
+    # survive even when there is nothing in them.
+    for group in ("upcoming", "previous"):
+        data.setdefault(group, [])
+    return data
 
 
 def split_updates(dataset):

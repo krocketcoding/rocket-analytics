@@ -1,0 +1,63 @@
+# One-pagers
+
+Analyst summaries for rockets on the watchlist. One JSON file per rocket, named `one-pagers/<slug>.json`.
+A later change to a rocket should be a pull request that edits that file and leaves the page code alone.
+
+The build copies these records into the dataset (`pipeline/one_pagers.py`). The dashboard opens them at
+`#/one-pagers` and `#/one-pagers/<slug>`. Nothing under `site/one-pagers/` is generated.
+
+The page is a summary, not a second Launch Library. It shows a photo, a four-orbit lift-mass table, dated
+updates with the next launch kept at the top of that section, then `take` and `demand_analysis`. It does not
+list booked flights. `manifest` stays in the file as background and is not rendered.
+
+## Fields
+
+```json
+{
+  "name": "Neutron",
+  "company": "Rocket Lab",
+  "slug": "neutron",
+  "ll2_id": 476,
+  "status": "in development",
+  "order": 3,
+  "updated": "2026-11-29",
+  "image_url": "https://example.com/neutron.jpg",
+  "payloads_kg": {
+    "leo": {"value": 13000, "source_url": "https://example.com/specs", "note": "Up to 13,000 kg."},
+    "gto": {"value": null, "source_url": null, "note": "Not published."},
+    "geo": {"value": null, "source_url": null, "note": "Not published."},
+    "tli": {"value": null, "source_url": null, "note": "Not published."}
+  },
+  "ll2_capacity": {"leo": 15000, "gto": null, "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/476/"},
+  "next_launch": {
+    "name": "Maiden flight",
+    "net": null,
+    "net_precision": "Year (NET 2027)",
+    "payload": null,
+    "source_url": "https://example.com/debut",
+    "note": "No payload has been named."
+  },
+  "take": "Two or three sentences.",
+  "updates": [
+    {"date": "2026-11-09", "text": "What happened.",
+     "source_url": "https://example.com/news", "source_label": "Rocket Lab"}
+  ],
+  "demand_analysis": [
+    "One paragraph. Cite with an https URL in the sentence (https://example.com/news)."
+  ]
+}
+```
+
+- `slug` matches the filename. `order` is the watchlist sequence.
+- `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.
+  A non-null `value` needs `source_url`. A null `value` needs `note`. The table shows an em dash for null.
+  It does not fill the cell from Launch Library.
+- `ll2_capacity` is Launch Library's LEO and GTO snapshot. When it disagrees with a company figure, the page
+  footnotes it. A later launch in the dataset replaces the snapshot with the live row. GEO and TLI are not
+  Launch Library fields.
+- `next_launch.net_precision` is the words to show (`Month (January 2027)`). Do not rely on `net`: a month
+  is often stored as the last day of that month, and the page must not present that as a real day.
+- `updates` use `YYYY-MM-DD`, or `YYYY-MM` when the day was not published. The build sorts newest first.
+- `take` is the short analyst note. `demand_analysis` is the market-demand prose. `manifest` is not shown.
+
+Every `source_url` is `https`. The offline bundle drops those fields and keeps the words.

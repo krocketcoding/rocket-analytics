@@ -677,8 +677,11 @@ function saveState() {
   panes.forEach(updateFiltersBtn);
   panes.forEach(retestOverflow);
   try { localStorage.setItem(STORAGE_KEY, s); } catch {}
-  // replaceState can throw in sandboxed contexts; persistence is
-  // best-effort either way.
+  // #/one-pagers is a page route, not a two-pane layout. Replacing the
+  // hash here would bounce the watchlist straight back to the charts.
+  // The workspace string still lands in localStorage so Dashboard can
+  // return to it. replaceState can throw in sandboxed contexts.
+  if (onePagerRoute()) return;
   try { history.replaceState(null, '', '#' + s); } catch {}
 }
 
@@ -767,7 +770,14 @@ divider.addEventListener('dblclick', () => {
 mqNarrow.addEventListener('change', applyRatio);
 
 // A pasted or hand-edited hash re-applies the workspace it describes.
+// A watchlist hash does not parse as two panes. Falling through to the
+// stored layout would let applyState write the charts hash back over it.
 addEventListener('hashchange', () => {
+  if (onePagerRoute()) {
+    syncOnePager();
+    return;
+  }
+  syncOnePager();
   const s = loadState();
   if (s) applyState(s);
 });
@@ -786,9 +796,16 @@ $('reset-layout').addEventListener('click', () => {
   try {
     history.replaceState(null, '', location.pathname + location.search);
   } catch {}
+  // replaceState does not fire hashchange, so a reset from a one-pager
+  // has to show the panes itself.
+  syncOnePager();
 });
 
 // Boot: hash > remembered layout > default (rocket bars | upcoming).
+// A one-pager hash fails parseState and falls through to the stored
+// layout, which is applied underneath; syncOnePager then covers it
+// without letting saveState rewrite the route.
 panes = [makePane(), makePane()];
 workspaceEl.append(panes[0].el, divider, panes[1].el);
 applyState(loadState() || defaultState());
+syncOnePager();

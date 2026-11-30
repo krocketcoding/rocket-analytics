@@ -1,0 +1,216 @@
+{
+  "name": "Nova",
+  "company": "Stoke Space",
+  "slug": "nova",
+  "ll2_id": 533,
+  "status": "in development (Pathfinder flight-1 hardware arriving at the pad)",
+  "updated": "2026-11-29",
+  "company_note": "Nova is built by Stoke Space, and the owner confirmed this. We found no Rocket Lab vehicle called Nova; Rocket Lab's launch vehicles are Electron, HASTE and Neutron (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation). LL2 config 533 also lists Nova under Stoke Space.",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/stoke_space_nov_image_20251115203820.jpeg",
+  "image_alt_urls": [
+    "https://cdn.sanity.io/images/9rxb7bkm/production/7ad852f2b23d41fac252ee294312d461c0f831b1-2400x1260.png"
+  ],
+  "flight_record": {
+    "flights": 0,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/533/"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 2500,
+      "unit": "kg",
+      "source_url": "https://www.stokespace.com/nova",
+      "note": "Stoke's Pathfinder page says 2,500 kg to LEO. Ars Technica (2026-09-08), quoting CEO Lapsa, says about 3 t fully reusable and up to 7 t expendable. LL2 says 3,000. Nova Block 2 (2029) is 15,000 kg reusable."
+    },
+    "gto": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.stokespace.com/nova",
+      "note": "No Pathfinder GTO figure from Stoke. LL2's 2,500 kg GTO is unsupported and looks like the LEO number. Block 2 is 4,000 kg to GTO (https://www.stokespace.com/nova-block-2)."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.stokespace.com/nova",
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.stokespace.com/nova-block-2",
+      "note": "Not published. Block 2 claims 'direct access to GTO, TLI' but gives no mass."
+    }
+  },
+  "variant_payloads": {
+    "nova_block_2": {
+      "leo": {
+        "value": 15000,
+        "unit": "kg",
+        "source_url": "https://www.stokespace.com/nova-block-2",
+        "note": "100% reusable"
+      },
+      "gto": {
+        "value": 4000,
+        "unit": "kg",
+        "source_url": "https://www.stokespace.com/nova-block-2",
+        "note": null
+      },
+      "first_flight_target": "2029",
+      "source_url": "https://arstechnica.com/space/2026/09/stoke-space-sets-debut-launch-target-reveals-plans-for-larger-rocket/"
+    }
+  },
+  "ll2_capacity": {
+    "leo": 3000,
+    "gto": 2500,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/533/"
+  },
+  "next_launch": {
+    "name": "Nova | AstroForge Autonomy-1 (Demo Flight), Pathfinder Flight 1",
+    "net": "2027-03-31T00:00:00Z",
+    "net_precision": "Quarter (Q1 2027; Stoke says 'early 2027')",
+    "payload": "AstroForge Autonomy-1 (with NASA Goddard COMPASS) + Celestis Infinite Flight",
+    "pad": "SLC-14, Cape Canaveral SFS",
+    "ll2_launch_id": "260a062e-ddff-410f-a17a-cc3241a5df47",
+    "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+  },
+  "take": "Stoke is attempting full reuse of both stages, using a regeneratively cooled metallic heat shield on the upper stage. The flight-1 booster reached SLC-14 on Nov 22, and Stage 2 has passed cryogenic proof and a wet dress rehearsal. A Stage 2 static fire and an integrated campaign in Florida remain before an early-2027 debut. Pathfinder is small (about 2.5 to 3 t reusable), so the business case rests on Block 2 (15 t, 2029).",
+  "updates": [
+    {
+      "date": "2026-11-24",
+      "text": "The Pathfinder Stage 1 arrived at SLC-14 on Nov 22. Stage 2 completed cryogenic proof testing (110% of MDP) and a wet dress rehearsal, with a static hot fire next. The flight-1 Andromeda engine and 4 of 7 Zenith engines have passed acceptance testing.",
+      "source_url": "https://www.stokespace.com/news/pathfinder-arrives-at-launch-site",
+      "source_label": "Stoke Space"
+    },
+    {
+      "date": "2026-11-17",
+      "text": "SEOPS signed a multi-launch agreement on Nova Block 2 starting in 2029, plus rideshare access.",
+      "source_url": "https://seops.space/press-release/seops-secures-stoke-spaces-nova-launch-capacity-for-waymaker-program/",
+      "source_label": "SEOPS"
+    },
+    {
+      "date": "2026-11-09",
+      "text": "Planet signed a multi-launch deal with primary-payload rights. The number of launches and the value were not disclosed.",
+      "source_url": "https://thespacetap.com/planet-stoke-space-multi-launch-agreement-nova/",
+      "source_label": "The Space Tap, citing Planet"
+    },
+    {
+      "date": "2026-11",
+      "text": "Stoke says Zenith engine development is complete, and flight engines are shipping to the Cape weekly.",
+      "source_url": "https://arstechnica.com/space/2026/11/rocket-report-a-weekend-of-ups-and-downs-stoke-celebrates-engine-milestone/",
+      "source_label": "Ars Technica"
+    },
+    {
+      "date": "2026-10-26",
+      "text": "The Pentagon's Office of Strategic Capital made a conditional $150M loan commitment for a second Cape pad to support Block 2.",
+      "source_url": "https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm",
+      "source_label": "Tech Times"
+    },
+    {
+      "date": "2026-09-22",
+      "text": "Stoke announced the flight-1 manifest: AstroForge Autonomy-1 and Celestis, targeted for early 2027.",
+      "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
+      "source_label": "Stoke Space"
+    },
+    {
+      "date": "2026-09-08",
+      "text": "Stoke closed a $1B Series E ($2.3B raised in total) and unveiled Nova Block 2: 15 t reusable to LEO, with a 2029 debut.",
+      "source_url": "https://arstechnica.com/space/2026/09/stoke-space-sets-debut-launch-target-reveals-plans-for-larger-rocket/",
+      "source_label": "Ars Technica"
+    }
+  ],
+  "manifest": [
+    {
+      "customer": "AstroForge",
+      "mission": "Autonomy-1 on Pathfinder Flight 1",
+      "net": "early 2027",
+      "net_precision": "Quarter",
+      "notes": null,
+      "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+    },
+    {
+      "customer": "Celestis",
+      "mission": "Infinite Flight on Pathfinder Flight 1",
+      "net": "early 2027",
+      "net_precision": "Quarter",
+      "notes": null,
+      "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+    },
+    {
+      "customer": "Planet",
+      "mission": "Multi-launch, primary payload",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "Count and value undisclosed",
+      "source_url": "https://thespacetap.com/planet-stoke-space-multi-launch-agreement-nova/"
+    },
+    {
+      "customer": "SEOPS (Waymaker)",
+      "mission": "Multi-launch on Block 2 plus rideshare",
+      "net": "2029",
+      "net_precision": "Year",
+      "notes": null,
+      "source_url": "https://seops.space/press-release/seops-secures-stoke-spaces-nova-launch-capacity-for-waymaker-program/"
+    },
+    {
+      "customer": "USSF NSSL Lane 1",
+      "mission": "On-ramp only; no mission assigned",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "Eligible to compete for task orders after the first successful flight",
+      "source_url": "https://www.ssc.spaceforce.mil/Newsroom/Article/4137680/space-systems-command-on-ramps-two-new-providers-to-national-security-space-lau"
+    }
+  ],
+  "manifest_total": null,
+  "manifest_total_source": "Stoke publishes no backlog count. It plans 'multiple Pathfinder missions in 2027 and 2028': https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
+  "demand_analysis": [
+    "Stoke publishes no backlog count or prices. Named demand is small and early-stage. Flight 1 carries AstroForge's Autonomy-1 and a Celestis payload (https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1). Planet signed a multi-launch deal with primary-payload rights but disclosed neither the number of launches nor the value (https://thespacetap.com/planet-stoke-space-multi-launch-agreement-nova/). SEOPS booked multiple Block 2 flights from 2029 plus rideshare access (https://seops.space/press-release/seops-secures-stoke-spaces-nova-launch-capacity-for-waymaker-program/). Stoke is on the NSSL Lane 1 on-ramp, but has no national-security mission assigned until it has a successful flight (https://www.ssc.spaceforce.mil/Newsroom/Article/4137680/space-systems-command-on-ramps-two-new-providers-to-national-security-space-lau).",
+    "The demand signal is mostly financial rather than contractual: a $1B Series E ($2.3B raised in total) aimed at Block 2 (https://arstechnica.com/space/2026/09/stoke-space-sets-debut-launch-target-reveals-plans-for-larger-rocket/), and a $150M conditional Pentagon loan for a second pad (https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm). The named bookings that matter commercially (SEOPS, and very likely Planet's constellation flights) point at Block 2 in 2029 or later rather than Pathfinder.",
+    "Timing fits that read. Pathfinder targets early 2027 with a demo-class payload, and Stoke plans 'multiple' Pathfinder flights through 2028 (https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1). Block 2, the 15 t vehicle, is not due until 2029. Pathfinder flights are effectively paid technology demos, and real revenue scale depends on Block 2 arriving on time."
+  ],
+  "sources": [
+    {
+      "label": "www.stokespace.com",
+      "url": "https://www.stokespace.com/news/pathfinder-arrives-at-launch-site"
+    },
+    {
+      "label": "seops.space",
+      "url": "https://seops.space/press-release/seops-secures-stoke-spaces-nova-launch-capacity-for-waymaker-program/"
+    },
+    {
+      "label": "thespacetap.com",
+      "url": "https://thespacetap.com/planet-stoke-space-multi-launch-agreement-nova/"
+    },
+    {
+      "label": "arstechnica.com",
+      "url": "https://arstechnica.com/space/2026/11/rocket-report-a-weekend-of-ups-and-downs-stoke-celebrates-engine-milestone/"
+    },
+    {
+      "label": "www.techtimes.com",
+      "url": "https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm"
+    },
+    {
+      "label": "www.stokespace.com",
+      "url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+    },
+    {
+      "label": "arstechnica.com",
+      "url": "https://arstechnica.com/space/2026/09/stoke-space-sets-debut-launch-target-reveals-plans-for-larger-rocket/"
+    },
+    {
+      "label": "www.ssc.spaceforce.mil",
+      "url": "https://www.ssc.spaceforce.mil/Newsroom/Article/4137680/space-systems-command-on-ramps-two-new-providers-to-national-security-space-lau"
+    },
+    {
+      "label": "www.stokespace.com",
+      "url": "https://www.stokespace.com/nova"
+    },
+    {
+      "label": "www.stokespace.com",
+      "url": "https://www.stokespace.com/nova-block-2"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/533/"
+    }
+  ],
+  "order": 4
+}

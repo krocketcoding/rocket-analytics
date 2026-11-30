@@ -62,8 +62,20 @@ header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.75rem;
   padding: 0.45rem 1rem;
+}
+
+/* Wordmark and the mode toggle are one left-hand lockup. The actions
+   cluster keeps margin-left: auto, so this group never jumps right. */
+.hdr-lockup {
+  align-items: center;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 0.55rem;
+  min-width: 0;
 }
 
 header h1 {
@@ -81,6 +93,46 @@ header h1 svg {
   width: 1.1em;
 }
 
+/* Two-segment mode control. The checked segment is the filled one;
+   aria-checked is what the screen reader announces. */
+.mode-switch {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 2px;
+}
+
+.mode-switch button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  padding: 0.28rem 0.7rem;
+  white-space: nowrap;
+}
+
+.mode-switch button:hover:not([aria-checked="true"]) {
+  color: var(--text);
+}
+
+.mode-switch button[aria-checked="true"] {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.mode-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 /* The stamp leads the actions cluster — it hides on phones, and the
    auto margin on the group keeps the buttons right-aligned either
    way. */
@@ -94,6 +146,7 @@ header h1 svg {
 .header-actions {
   align-items: center;
   display: flex;
+  flex: 0 0 auto;
   gap: 0.5rem;
   margin-left: auto;
 }
@@ -1184,12 +1237,25 @@ tbody tr[data-set]:focus-visible {
 
 @media (max-width: 800px) {
   header {
-    gap: 0.5rem;
-    padding: 0.4rem 0.75rem;
+    gap: 0.35rem;
+    padding: 0.4rem 0.5rem;
   }
 
   header h1 {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hdr-lockup {
+    gap: 0.35rem;
+  }
+
+  /* Rocket + both segments have to share the left side with the icon
+     buttons. Smaller type keeps the toggle from wrapping onto a second
+     line at phone width. */
+  .mode-switch button {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.38rem;
   }
 
   /* The stamp moves into the ⓘ popover at phone widths — inline copy
@@ -1358,5 +1424,159 @@ tbody tr[data-set]:focus-visible {
 
   .modal-details dd {
     margin-bottom: 0.4rem;
+  }
+}
+
+/* Watchlist one-pagers. The body stays height-locked and overflow
+   hidden so the two panes can scroll internally; this panel is the
+   scroller while a #/one-pagers route is showing. #workspace's
+   display:flex would otherwise beat the hidden attribute. */
+
+#workspace[hidden],
+#one-pager[hidden] {
+  display: none;
+}
+
+#one-pager {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25rem 0.5rem 2.5rem;
+}
+
+.op {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding-bottom: 2rem;
+}
+
+.op h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.op h3 {
+  border-bottom: 1px solid var(--border);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+}
+
+.op-nav {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.op a,
+.op a:visited,
+.op-src {
+  color: var(--accent);
+}
+
+.op-src {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.op-src:hover {
+  color: var(--text);
+}
+
+.op-company {
+  color: var(--text-soft);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.op-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: -0.25rem 0 0.5rem;
+}
+
+.op-lead,
+.op-prose p {
+  color: var(--text-soft);
+}
+
+.op-lead {
+  margin: 0.5rem 0 1rem;
+}
+
+.op-prose p {
+  margin: 0 0 0.9rem;
+}
+
+.op-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  margin-top: 0.2rem;
+}
+
+.op-photo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: block;
+  margin: 0.75rem auto 1rem;
+  max-height: 420px;
+  object-fit: contain;
+  width: 100%;
+}
+
+.op-photo-missing {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  justify-content: center;
+  min-height: 12rem;
+}
+
+.update.op-next {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.op-index {
+  list-style: none;
+  padding: 0;
+}
+
+.op-index li {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.op-index a {
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.op-index .op-company {
+  margin: 0;
+}
+
+.op .status { white-space: normal; }
+
+.status-development { background: #1e3a5f; color: #93c5fd; }
+.status-limited { background: #431407; color: #fb923c; }
+.status-operational { background: #14532d; color: #4ade80; }
+
+@media (max-width: 800px) {
+  .op-photo {
+    max-height: 240px;
   }
 }

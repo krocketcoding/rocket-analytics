@@ -1,0 +1,181 @@
+{
+  "name": "Terran R",
+  "company": "Relativity Space",
+  "slug": "terran-r",
+  "ll2_id": 482,
+  "status": "in development (flight-1 integration and stage testing)",
+  "updated": "2026-11-29",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/terran_r_image_20220912002151.png",
+  "image_alt_urls": [],
+  "flight_record": {
+    "flights": 0,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/482/"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 23500,
+      "unit": "kg",
+      "source_url": "https://www.relativityspace.com/terran-r",
+      "note": "Relativity: 23,500 kg reusable (downrange landing) and 33,500 kg expendable. LL2 leo_capacity is 20,000."
+    },
+    "gto": {
+      "value": 5500,
+      "unit": "kg",
+      "source_url": "https://www.relativityspace.com/terran-r",
+      "note": "Relativity: 5,500 kg reusable (downrange landing). LL2 gto_capacity is null."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.relativityspace.com/terran-r",
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.relativityspace.com/terran-r",
+      "note": "Not published."
+    }
+  },
+  "ll2_capacity": {
+    "leo": 20000,
+    "gto": null,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/482/"
+  },
+  "next_launch": {
+    "name": "Terran R maiden flight",
+    "net": null,
+    "net_precision": "Unknown (company says 'late 2026'; press expects 2027)",
+    "payload": null,
+    "pad": "LC-16, Cape Canaveral SFS",
+    "source_url": "https://www.relativityspace.com/terran-r",
+    "note": "No flight-1 payload has been named. LL2's earliest Terran R entry is Intelsat-1, NET 2027 (year precision), from LC-16 (LL2 id 2e37a196-f5f8-4496-96ae-63f4b6b27912), but it is not labeled as the maiden flight."
+  },
+  "take": "Of the three unflown vehicles, Terran R has the most finished hardware. All flight-1 primary structures are qualified, Stage 2 has run a full 400+ second mission-duty-cycle burn, and all 13 Aeon R engines are integrated. Relativity still says 'late 2026', but booster mating, a Stage 1 hot fire and LC-16 work were still outstanding in mid-November, so a 2027 debut is the realistic read.",
+  "updates": [
+    {
+      "date": "2026-11-16",
+      "text": "October update: the thrust structure with all 13 Aeon R engines went through breakover and is being mated to Stage 1. The interstage finished protoflight testing, which completes structural testing of all flight-1 primary structures. Stage 2 ran a 10 s hot fire on Stennis A2. LC-16 launch-table framing and the lightning towers are done.",
+      "source_url": "https://www.relativityspace.com/press-release/2026/11/16/october-2026-company-update",
+      "source_label": "Relativity Space"
+    },
+    {
+      "date": "2026-11-16",
+      "text": "Stage 2 then completed a 400+ second mission-duty-cycle burn and coast, including an igniter hot fire, on its first attempt.",
+      "source_url": "https://scibeat.com/articles/relativity-completes-400-plus-second-terran-r-second-stage-hot-fire",
+      "source_label": "SciBeat, citing Relativity"
+    },
+    {
+      "date": "2026-11-07",
+      "text": "NASA's Moon Base VADR awards include an Impulse Space Helios-plus-lander mission on Terran R, with flights from 2028.",
+      "source_url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/",
+      "source_label": "NASA"
+    },
+    {
+      "date": "2026-09-09",
+      "text": "Terran R was added to NASA Launch Services II, making it eligible to compete for NASA missions.",
+      "source_url": "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm",
+      "source_label": "Tech Times"
+    },
+    {
+      "date": "2026-08-07",
+      "text": "The first Aeon R engines were installed on the thrust structure after the Stage 1 test article passed 420 pressure cycles and 4.3M lbf of compression.",
+      "source_url": "https://www.nasaspaceflight.com/2026/08/relativity-engine-integration-milestone-terran-r/",
+      "source_label": "NASASpaceFlight"
+    },
+    {
+      "date": "2026-06-17",
+      "text": "NASA and Relativity announced the Aeolus Mars orbiter: a Relativity-built spacecraft launching on Terran R in 2028.",
+      "source_url": "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm",
+      "source_label": "Tech Times"
+    }
+  ],
+  "manifest": [
+    {
+      "customer": "Intelsat",
+      "mission": "Intelsat-1 (2023 multi-launch agreement)",
+      "net": "2027",
+      "net_precision": "Year",
+      "notes": "From LL2",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=482&mode=detailed"
+    },
+    {
+      "customer": "SES",
+      "mission": "Multiple GEO/MEO satellites",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "Expanded agreement 2025-11-12; number of launches not disclosed",
+      "source_url": "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp"
+    },
+    {
+      "customer": "NASA / Relativity",
+      "mission": "Aeolus Mars orbiter",
+      "net": "2028",
+      "net_precision": "Year",
+      "notes": "Space Act Agreement",
+      "source_url": "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm"
+    },
+    {
+      "customer": "Impulse Space for NASA VADR",
+      "mission": "Helios + lunar lander",
+      "net": "2028",
+      "net_precision": "Year",
+      "notes": null,
+      "source_url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/"
+    },
+    {
+      "customer": "(LL2-listed)",
+      "mission": "Lazuli Space Telescope; Mars Lander; Mars Orbiter",
+      "net": "2028",
+      "net_precision": "Year",
+      "notes": "LL2 entries only; customers not verified",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=482&mode=detailed"
+    }
+  ],
+  "manifest_total": null,
+  "manifest_total_source": "Relativity publishes no mission count. Its site claims 'more than $3 billion in launch service agreements': https://www.relativityspace.com/terran-r",
+  "demand_analysis": [
+    "Relativity gives no mission count. Its only backlog figure is 'more than $3 billion in launch service agreements' (https://www.relativityspace.com/terran-r). Named demand includes multi-launch GEO/MEO deals with Intelsat and SES (the SES deal was expanded in Nov 2025 with an undisclosed number of launches: https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp), NASA's Aeolus Mars orbiter for 2028 (which Relativity is also building), and an Impulse Space Helios/lander Moon Base mission from 2028 (https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/). Press reports also cite OneWeb/Eutelsat and government customers (https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm), but no individual missions are disclosed. Most of the $3B therefore cannot be tied to specific flights, and no pricing is public.",
+    "On timing, the company still says first launch is 'late 2026' (https://www.relativityspace.com/terran-r), but none of its named customer missions is dated earlier than 2027 (Intelsat-1, per LL2) or 2028 (Aeolus, Impulse). That gives Relativity a demo-flight cushion. The exception is Aeolus, which is tied to a fixed 2028 Mars window and will be a hard schedule test.",
+    "The order book leans heavily on GEO operators and government work, unlike Neutron's book of LEO constellations, which suits Terran R's 23.5 t reusable LEO and 5.5 t GTO class. NLS II eligibility (https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm) opens more NASA work, but only after Terran R has flight history."
+  ],
+  "sources": [
+    {
+      "label": "www.relativityspace.com",
+      "url": "https://www.relativityspace.com/press-release/2026/11/16/october-2026-company-update"
+    },
+    {
+      "label": "scibeat.com",
+      "url": "https://scibeat.com/articles/relativity-completes-400-plus-second-terran-r-second-stage-hot-fire"
+    },
+    {
+      "label": "www.nasa.gov",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/"
+    },
+    {
+      "label": "www.techtimes.com",
+      "url": "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm"
+    },
+    {
+      "label": "www.nasaspaceflight.com",
+      "url": "https://www.nasaspaceflight.com/2026/08/relativity-engine-integration-milestone-terran-r/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=482&mode=detailed"
+    },
+    {
+      "label": "www.relativityspace.com",
+      "url": "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp"
+    },
+    {
+      "label": "www.relativityspace.com",
+      "url": "https://www.relativityspace.com/terran-r"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/482/"
+    }
+  ],
+  "order": 2
+}

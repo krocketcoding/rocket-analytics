@@ -1,0 +1,243 @@
+{
+  "name": "Neutron",
+  "company": "Rocket Lab",
+  "slug": "neutron",
+  "ll2_id": 476,
+  "status": "in development (Stage 1 tank rebuild; Stage 2 and thrust module at LC-3)",
+  "updated": "2026-11-29",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/neutron_image_20230727171443.jpeg",
+  "image_alt_urls": [
+    "https://ml.globenewswire.com/Resource/Download/03bceafd-eb24-4c12-9e54-a28bd8f230d7"
+  ],
+  "flight_record": {
+    "flights": 0,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/476/"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 13000,
+      "unit": "kg",
+      "source_url": "https://rocketlabcorp.com/neutron/",
+      "note": "Rocket Lab currently quotes 13,000 kg (also in its 2026-11-09 release). LL2 leo_capacity is 15,000."
+    },
+    "gto": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://rocketlabcorp.com/neutron/",
+      "note": "Not published; LL2 also null."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://rocketlabcorp.com/neutron/",
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://rocketlabcorp.com/neutron/",
+      "note": "Not published. Rocket Lab publishes 1,500 kg to Mars/Venus instead."
+    }
+  },
+  "other_published_payloads": [
+    {
+      "destination": "Mars/Venus",
+      "value": 1500,
+      "unit": "kg",
+      "source_url": "https://rocketlabcorp.com/neutron/"
+    }
+  ],
+  "ll2_capacity": {
+    "leo": 15000,
+    "gto": null,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/476/"
+  },
+  "next_launch": {
+    "name": "Neutron | Maiden Flight",
+    "net": "2027-12-31T00:00:00Z",
+    "net_precision": "Year (NET 2027)",
+    "payload": null,
+    "pad": "Launch Complex 3, Wallops Island, VA",
+    "ll2_launch_id": "a96ece1c-c745-43cc-a08a-b623e7b93957",
+    "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
+    "note": "No payload has been named for flight 1. Rocket Lab will set a date only after Stage 1 hydrostatic and cryogenic tests, which it expects to finish in Q1 2027."
+  },
+  "take": "Neutron is sold out before it flies, but Stage 1 is the critical path. The Stage 1 tank ruptured in qualification in January, and a rebuilt forward dome then showed voids, pushing first launch to 2027 with no date until Stage 1 passes testing (Q1 2027 at the earliest). Rocket Lab lists Stage 2, the fairing, the engine and LC-3 as qualified or complete.",
+  "updates": [
+    {
+      "date": "2026-11-10",
+      "text": "The Pentagon's Office of Strategic Capital made a conditional $150M loan commitment to scale Neutron production, processing and sea recovery.",
+      "source_url": "https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm",
+      "source_label": "Tech Times"
+    },
+    {
+      "date": "2026-11-09",
+      "text": "Rocket Lab signed 8 missions worth more than $515M in Q3. The Neutron backlog is now 16 missions, the next open slots are in the 2030s, and the base price rose to $70M from $55M.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+      "source_label": "Rocket Lab"
+    },
+    {
+      "date": "2026-11-06",
+      "text": "The new Stage 1 forward dome has been built and cured. Material tests come next.",
+      "source_url": "https://thespacetap.com/rocket-lab-neutron-forward-dome-cured-electron-100th-launch/",
+      "source_label": "The Space Tap, quoting Rocket Lab"
+    },
+    {
+      "date": "2026-10-30",
+      "text": "Stage 2 and the thrust module arrived at Launch Complex 3.",
+      "source_url": "https://thespaceroad.com/articles/when-is-neutron-first-launch/",
+      "source_label": "The Space Road, citing Rocket Lab on X"
+    },
+    {
+      "date": "2026-10-14",
+      "text": "First launch moved to 2027 after voids were found in the forward dome.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
+      "source_label": "Rocket Lab"
+    },
+    {
+      "date": "2026-08-04",
+      "text": "Rocket Lab won a $397M Space Force SB-AMTI contract to build Flatellites and launch them on Neutron.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-awarded-397-million-contract-build-and-launch",
+      "source_label": "Rocket Lab"
+    },
+    {
+      "date": "2026-01-21",
+      "text": "The Stage 1 tank ruptured during a hydrostatic qualification test.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-neutron-test-update",
+      "source_label": "Rocket Lab"
+    }
+  ],
+  "manifest": [
+    {
+      "customer": "ICEYE",
+      "mission": "3 dedicated launches",
+      "net": "late 2028",
+      "net_precision": "Year",
+      "notes": "Q3 2026",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "customer": "Muon Space",
+      "mission": "2 dedicated launches",
+      "net": "2029 and 2030",
+      "net_precision": "Year",
+      "notes": "Q3 2026",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "customer": "Starcloud",
+      "mission": "1 dedicated launch",
+      "net": "2029",
+      "net_precision": "Year",
+      "notes": "Q3 2026",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "customer": "Kepler Communications",
+      "mission": "1 dedicated launch (optical relay satellites)",
+      "net": "NET 2028",
+      "net_precision": "Year",
+      "notes": "Q3 2026",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-inks-neutron-launch-deal-kepler-communications"
+    },
+    {
+      "customer": "USSF SB-AMTI",
+      "mission": "1 dedicated launch (Flatellites)",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "Q3 2026",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "customer": "Confidential constellation operator",
+      "mission": "2 dedicated launches",
+      "net": "originally 'from mid-2026'",
+      "net_precision": "Unknown",
+      "notes": "Announced 2024-11-12. Probably among the 8 unnamed, but Rocket Lab has not itemized them.",
+      "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-signs-multi-launch-contract-neutron-confidential"
+    },
+    {
+      "customer": "AFRL REGAL",
+      "mission": "Rocket Cargo return-to-Earth experiment",
+      "net": "originally NET 2026",
+      "net_precision": "Unknown",
+      "notes": "Announced 2025-05-08. Probably among the 8 unnamed.",
+      "source_url": "https://rocketlabcorp.com/updates/rocket-lab-partners-with-u-s-air-force-for-neutron-launch-for-re-entry-mission/"
+    },
+    {
+      "customer": "(LL2-listed) NZSA",
+      "mission": "Venus mission",
+      "net": "2027",
+      "net_precision": "Year",
+      "notes": "LL2 only; not verified",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=476&mode=detailed"
+    }
+  ],
+  "manifest_total": 16,
+  "manifest_total_source": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+  "manifest_total_note": "As of 2026-11-09: 8 named Q3 bookings plus 8 earlier bookings that Rocket Lab has not itemized. Prior public announcements account for 3 of those 8 (confidential operator x2, AFRL REGAL x1). No newer count was found as of 2026-11-29.",
+  "demand_analysis": [
+    "Rocket Lab's own count, from Nov 9, 2026, is a Neutron backlog of 16 missions. Eight of them were signed in Q3 for more than $515M across five customers: ICEYE (3, from late 2028), Muon Space (2, in 2029 and 2030), Starcloud (1, 2029), Kepler Communications (1) and the U.S. Space Force SB-AMTI program (1). The other 8 have not been itemized (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation). Earlier public announcements account for only 3 of those 8: two launches for a still-confidential constellation operator (Nov 2024, https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-signs-multi-launch-contract-neutron-confidential) and an AFRL REGAL cargo flight (May 2025, https://rocketlabcorp.com/updates/rocket-lab-partners-with-u-s-air-force-for-neutron-launch-for-re-entry-mission/). That leaves roughly 5 with no public customer. No newer count was found as of Nov 29.",
+    "Pricing is moving up. The base price rose from $55M to $70M for several Q3 deals, and Rocket Lab says the next open slots are in the 2030s (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation). Beck also said capacity is being held for Rocket Lab's own future space-services missions (https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/), so some early flights may carry Rocket Lab payloads rather than third-party customers. At more than $515M for 8 flights, the Q3 deals average roughly $64M per launch (our arithmetic).",
+    "There is a timing gap that helps Rocket Lab. First flight is NET 2027 with no date yet (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts), while the dated customer missions start in 2028 (Kepler, ICEYE). That leaves 2027 for the debut and early flights, which plausibly includes the unnamed 2024 and 2025 bookings. The risk is concentrated in Stage 1: another tank slip pushes into ICEYE's and Kepler's 2028 slots."
+  ],
+  "sources": [
+    {
+      "label": "www.techtimes.com",
+      "url": "https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm"
+    },
+    {
+      "label": "investors.rocketlabcorp.com",
+      "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+    },
+    {
+      "label": "thespacetap.com",
+      "url": "https://thespacetap.com/rocket-lab-neutron-forward-dome-cured-electron-100th-launch/"
+    },
+    {
+      "label": "thespaceroad.com",
+      "url": "https://thespaceroad.com/articles/when-is-neutron-first-launch/"
+    },
+    {
+      "label": "investors.rocketlabcorp.com",
+      "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts"
+    },
+    {
+      "label": "investors.rocketlabcorp.com",
+      "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-awarded-397-million-contract-build-and-launch"
+    },
+    {
+      "label": "investors.rocketlabcorp.com",
+      "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-neutron-test-update"
+    },
+    {
+      "label": "investors.rocketlabcorp.com",
+      "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-inks-neutron-launch-deal-kepler-communications"
+    },
+    {
+      "label": "investors.rocketlabcorp.com",
+      "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-signs-multi-launch-contract-neutron-confidential"
+    },
+    {
+      "label": "rocketlabcorp.com",
+      "url": "https://rocketlabcorp.com/updates/rocket-lab-partners-with-u-s-air-force-for-neutron-launch-for-re-entry-mission/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=476&mode=detailed"
+    },
+    {
+      "label": "rocketlabcorp.com",
+      "url": "https://rocketlabcorp.com/neutron/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/476/"
+    },
+    {
+      "label": "www.satellitetoday.com",
+      "url": "https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/"
+    }
+  ],
+  "order": 3
+}

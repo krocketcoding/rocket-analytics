@@ -27,7 +27,16 @@
 </head>
 <body>
   <header>
-    <h1>{% include "favicon.svg" %} Rocket Analytics</h1>
+    {# Wordmark and the mode toggle stay together on the left, including
+       at phone width. Analytics is the two-pane workspace; Updates is
+       #/one-pagers. The right cluster is only the stamp and icon buttons. #}
+    <div class="hdr-lockup">
+      <h1>{% include "favicon.svg" %} Rocket</h1>
+      <div class="mode-switch" role="radiogroup" aria-label="Mode">
+        <button type="button" id="mode-analytics" role="radio" aria-checked="true" tabindex="0">Analytics</button>
+        <button type="button" id="mode-updates" role="radio" aria-checked="false" tabindex="-1">Updates</button>
+      </div>
+    </div>
     <div class="header-actions">
       {# Icon buttons — tooltips carry the labels. Reset is wired in
          workspace.js; the accent button resets the pane layout. The
@@ -58,6 +67,26 @@
        Tables, modals, and charts all render in JS from the dataset
        below; this template is just the page shell. #}
     <div id="workspace"></div>
+    {# Watchlist one-pagers render here when the hash is #/one-pagers
+       or #/one-pagers/<slug>. Hidden while the two panes are showing.
+       It scrolls inside main; the body stays overflow-hidden. #}
+    <div id="one-pager" hidden></div>
+    {# Runs as the divs are parsed, before deferred scripts, so a
+       watchlist URL does not flash the two-pane workspace. #}
+    <script>
+      if (/^#\/one-pagers(?:\/|$)/.test(location.hash)) {
+        document.getElementById('workspace').hidden = true;
+        document.getElementById('one-pager').hidden = false;
+        var modeAnalytics = document.getElementById('mode-analytics');
+        var modeUpdates = document.getElementById('mode-updates');
+        if (modeAnalytics && modeUpdates) {
+          modeAnalytics.setAttribute('aria-checked', 'false');
+          modeAnalytics.tabIndex = -1;
+          modeUpdates.setAttribute('aria-checked', 'true');
+          modeUpdates.tabIndex = 0;
+        }
+      }
+    </script>
 
 
   </main>

@@ -113,6 +113,11 @@ def offline_dataset(dataset):
     for rocket in dataset["rockets"].values():
         if rocket.get("image") is not None:
             wanted[rocket["image"]] = ROCKET_IMAGE_PX
+    # One-pager photos of vehicles that have no launches yet are not on
+    # a rocket row. Same embed size as the modal's rocket picture.
+    for page in dataset.get("one_pagers") or []:
+        if page.get("image") is not None:
+            wanted[page["image"]] = ROCKET_IMAGE_PX
 
     embedded = embed_images({dataset["images"][i]: px for i, px in wanted.items()})
     print(f"Collected {len(embedded)}/{len(wanted)} images "
@@ -127,7 +132,20 @@ def offline_dataset(dataset):
     offline = {k: scrub_external(v) for k, v in dataset.items() if k != "images"}
     offline["images"] = images
     offline["meta"] = {**offline["meta"], "offline": True}
+    # Citation links on the watchlist are remote, same as info_url.
+    # The paragraph text stays; the offline page just has no href.
+    if "one_pagers" in offline:
+        offline["one_pagers"] = drop_keys(offline["one_pagers"], {"source_url"})
     return offline
+
+
+def drop_keys(value, keys):
+    """Copy a structure without the named keys. Used for citation URLs."""
+    if isinstance(value, dict):
+        return {k: drop_keys(v, keys) for k, v in value.items() if k not in keys}
+    if isinstance(value, list):
+        return [drop_keys(v, keys) for v in value]
+    return value
 
 
 def build_offline_bundle(template, dataset):
