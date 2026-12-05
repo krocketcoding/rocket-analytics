@@ -165,7 +165,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.deepEqual(names, [
     'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',
   ]);
-  assert.match(html, /· First launch Jan 16, 2025</);
+  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
   for (const row of html.matchAll(/<a class="op-index-row"[\s\S]*?<\/a>/g)) {
     assert.doesNotMatch(row[0], /href="https:/);
@@ -191,11 +191,24 @@ test('the rocket report still links the first-launch label when online', () => {
   assert.match(html, /class="op-debut-line"[^>]*>[\s\S]*First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
 });
 
+test('the Updates index shows return-to-flight when next_flight is set', () => {
+  const pages = loadPages();
+  const ng = pages.find(p => p.slug === 'new-glenn');
+  assert.equal(ng.next_flight.kind, 'return_to_flight');
+  const terran = pages.find(p => p.slug === 'terran-r');
+  assert.equal(terran.next_flight, undefined);
+  const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
+  const html = renderIndex();
+  assert.match(html, /Return to flight Jan 2027 \(Blue Ring-1\)/);
+  const terranDebut = html.slice(html.indexOf('terran-r'), html.indexOf('terran-r') + 400);
+  assert.doesNotMatch(terranDebut, /Return to flight|Next flight/);
+});
+
 test('first-launch sources are plain text when the page is offline', () => {
   const pages = loadPages();
   const {renderIndex} = load({meta: {offline: true}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
-  assert.match(html, /· First launch Jan 16, 2025</);
+  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
   assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
   assert.match(html, /· First launch Q1 2027, projected/);
   assert.doesNotMatch(html, /href="https?:/);

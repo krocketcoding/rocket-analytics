@@ -46,6 +46,16 @@ class OnePagerContentTest(unittest.TestCase):
         for orbit in ("gto", "geo", "tli"):
             self.assertIsNone(rocket4["payloads_kg"][orbit]["value"])
 
+    def test_new_glenn_next_flight_for_index(self):
+        ng = self.pages["new-glenn"]
+        nxt = ng["next_flight"]
+        self.assertEqual(nxt["label"], "Jan 2027 (Blue Ring-1)")
+        self.assertEqual(nxt["kind"], "return_to_flight")
+        self.assertTrue(nxt["source_url"].startswith("https://"))
+        self.assertEqual(nxt["as_of"], "2026-12-05")
+        for slug in ("terran-r", "neutron", "nova", "blacklift", "big-iron", "astra-rocket-4"):
+            self.assertNotIn("next_flight", self.pages[slug])
+
     def test_first_launch_labels(self):
         expected = {
             "new-glenn": ("Jan 16, 2025", "actual"),

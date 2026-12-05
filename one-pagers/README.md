@@ -27,6 +27,12 @@ list booked flights. `manifest` stays in the file as background and is not rende
     "source_url": "https://example.com/debut",
     "as_of": "2026-12-05"
   },
+  "next_flight": {
+    "label": "Jan 2027 (Blue Ring-1)",
+    "kind": "return_to_flight",
+    "source_url": "https://example.com/rtf",
+    "as_of": "2026-12-05"
+  },
   "image_url": "https://example.com/neutron.jpg",
   "image_credit": "Rocket Lab. Company image; no open license stated.",
   "payloads_kg": {
@@ -67,6 +73,11 @@ list booked flights. `manifest` stays in the file as background and is not rende
   projected debut adds the word "projected". `source_url` is the https page the label came from; the rocket
   report links `label` to it. The Updates index shows the label as plain text. `as_of` is the `YYYY-MM-DD` the
   label was checked. The offline bundle drops `source_url` and keeps the words.
+- `next_flight` is optional. Use it on the Updates index only, after `first_launch`, for vehicles that have
+  already flown and are grounded or recovering (omit or leave absent for unflown rockets). `label` is the phrase
+  (`Jan 2027 (Blue Ring-1)`). `kind` is `return_to_flight` or `next_flight` and sets the prefix words. Same
+  `source_url` and `as_of` rules as `first_launch`. The index shows plain text; the rocket report does not render
+  `next_flight` yet.
 - `image_credit` is the optional photo credit under the picture. Company renders often have no open license;
   keep the credit with the URL.
 - `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.

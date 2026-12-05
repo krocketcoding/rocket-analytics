@@ -11,6 +11,12 @@
     "source_url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/138/?format=json",
     "as_of": "2026-12-05"
   },
+  "next_flight": {
+    "label": "Jan 2027 (Blue Ring-1)",
+    "kind": "return_to_flight",
+    "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
+    "as_of": "2026-12-05"
+  },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
   "image_alt_urls": [
     "https://d1o72l87sylvqg.cloudfront.net/redstone/News_NG-ReturnToFlight_Header1.jpg"
