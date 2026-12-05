@@ -165,6 +165,28 @@ function firstLaunchLine(page, withSep, plainLabel) {
   return `<span class="op-debut">${sep}First launch ${when}${projected}</span>`;
 }
 
+// Optional second phrase on the Updates index for vehicles that have flown
+// but are grounded or recovering (next_flight in JSON). Plain text only,
+// like first_launch on the index; the rocket report keeps first_launch alone.
+function nextFlightFragment(page) {
+  const n = page && page.next_flight;
+  if (!n || !n.label) return '';
+  const prefix = n.kind === 'return_to_flight' ? 'Return to flight'
+    : n.kind === 'next_flight' ? 'Next flight' : '';
+  if (!prefix) return '';
+  return `${prefix} ${esc(n.label)}`;
+}
+
+function indexDebutLines(page) {
+  const f = page && page.first_launch;
+  if (!f || !f.label) return '';
+  const projected = f.kind === 'projected' ? ', projected' : '';
+  const parts = [`First launch ${esc(f.label)}${projected}`];
+  const nf = nextFlightFragment(page);
+  if (nf) parts.push(nf);
+  return `<span class="op-debut">· ${parts.join(' · ')}</span>`;
+}
+
 function demandSources(para) {
   if (!para || typeof para !== 'object') return '';
   const urls = Array.isArray(para.source_urls) ? para.source_urls
@@ -525,7 +547,7 @@ function renderPage(page) {
 
 function renderIndex() {
   const cards = pageList().map(p => {
-    const debut = firstLaunchLine(p, true, true);
+    const debut = indexDebutLines(p);
     return `<li class="op-index-item">
     <a class="op-index-row" href="#/one-pagers/${esc(p.slug)}">
       <span class="op-index-name">${esc(p.name || '')}</span>
@@ -537,7 +559,7 @@ function renderIndex() {
   const empty = cards ? '' : `<p class="muted">No rockets yet.</p>`;
   return `<article class="op">
     <h2>Updates</h2>
-    <p class="op-lead">Short analyst briefs on the next wave of US launch vehicles.</p>
+    <p class="op-lead">Short AI analyst briefs on the next wave of US launch vehicles.</p>
     <ul class="op-index">${cards}</ul>
     ${empty}
   </article>`;

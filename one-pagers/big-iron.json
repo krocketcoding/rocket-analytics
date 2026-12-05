@@ -9,7 +9,8 @@
     "label": "Dec 2028",
     "kind": "projected",
     "source_url": "https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers",
-    "as_of": "2026-12-05"
+    "as_of": "2026-12-05",
+    "expected": "2028-12"
   },
   "company_note": "Cowboy Space Corporation (formerly Aetherflux, renamed 2026-05-11) is led by Robinhood co-founder Baiju Bhatt. Big Iron is both the rocket and the data-center satellite its upper stage becomes.",
   "image_url": "https://framerusercontent.com/images/yXqdMQPbIGD49W2gQeoQthw5YLM.jpeg?width=1600",

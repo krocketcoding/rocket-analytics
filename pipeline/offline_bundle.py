@@ -9,7 +9,7 @@ from io import BytesIO
 import requests
 from PIL import Image
 
-from .config import CSS_FILE, IMAGE_CACHE_DIR, IMAGE_QUALITY, JS_FILES, OFFLINE_FILE, PATCH_IMAGE_PX, ROCKET_IMAGE_PX
+from .config import CSS_FILE, IMAGE_CACHE_DIR, IMAGE_QUALITY, JS_FILES, OFFLINE_FILE, PATCH_IMAGE_PX, ROOT, ROCKET_IMAGE_PX
 
 
 def inline_safe(code):
@@ -36,9 +36,14 @@ def scrub_external(value):
 def fetch_data_uri(url, max_px):
     """Download an image, downscale it, and return a data URI — or None."""
     try:
-        resp = requests.get(url, timeout=30)
-        resp.raise_for_status()
-        img = Image.open(BytesIO(resp.content))
+        if not str(url).startswith(("http://", "https://")):
+            local = ROOT / url
+            raw = local.read_bytes()
+        else:
+            resp = requests.get(url, timeout=30)
+            resp.raise_for_status()
+            raw = resp.content
+        img = Image.open(BytesIO(raw))
         img.thumbnail((max_px, max_px), Image.LANCZOS)
         buf = BytesIO()
         img.save(buf, "WEBP", quality=IMAGE_QUALITY)

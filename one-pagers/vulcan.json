@@ -1,0 +1,282 @@
+{
+  "name": "Vulcan",
+  "company": "United Launch Alliance",
+  "slug": "vulcan",
+  "ll2_id": 479,
+  "status": "grounded (FAA mishap investigation after the 15 November 2026 Leo 1 failure)",
+  "updated": "2026-12-05",
+  "first_launch": {
+    "label": "Jan 8, 2024",
+    "kind": "actual",
+    "source_url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/201/?format=json",
+    "as_of": "2026-12-05"
+  },
+  "next_flight": {
+    "label": "No date yet",
+    "kind": "return_to_flight",
+    "source_url": "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates",
+    "as_of": "2026-12-05"
+  },
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/66/USSF-106_Launch_%289254083%29.jpg",
+  "image_credit": "U.S. Space Force photo by Senior Airman Samuel Becker, 12 August 2025. Public domain (U.S. government work).",
+  "flight_record": {
+    "flights": 5,
+    "successes": 4,
+    "failures": 1,
+    "last_flight": {
+      "name": "Vulcan VC6L | Amazon Leo (LV-01 / KV-01)",
+      "date": "2026-11-15T17:40:30Z",
+      "outcome": "Launch failure; 40 Amazon Leo satellites lost. Low first-stage performance just after liftoff; Centaur ignited but could not reach orbit."
+    },
+    "booster_reuse": "No. Vulcan is expendable.",
+    "source_url": "https://ll.thespacedevs.com/2.2.0/launch/previous/?rocket__configuration__id=479&mode=detailed"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 27200,
+      "unit": "kg",
+      "source_url": "https://www.ulalaunch.com/rockets/vulcan-centaur",
+      "note": "Standard 6-solid (VC6) LEO-Reference (200 km circular, 28.7 deg)."
+    },
+    "gto": {
+      "value": 14500,
+      "unit": "kg",
+      "source_url": "https://www.ulalaunch.com/rockets/vulcan-centaur",
+      "note": "Standard 6-solid (VC6)."
+    },
+    "geo": {
+      "value": 6500,
+      "unit": "kg",
+      "source_url": "https://www.ulalaunch.com/rockets/vulcan-centaur",
+      "note": "Standard 6-solid (VC6); direct GEO."
+    },
+    "tli": {
+      "value": 11500,
+      "unit": "kg",
+      "source_url": "https://www.ulalaunch.com/rockets/vulcan-centaur",
+      "note": "Standard 6-solid (VC6); ULA TLI at C3 -2 km\u00b2/s\u00b2."
+    }
+  },
+  "ll2_capacity": {
+    "leo": 27200,
+    "gto": 15300,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/479/"
+  },
+  "next_launch": {
+    "name": "Vulcan | Return to flight",
+    "net": null,
+    "net_precision": "Unknown (no official date)",
+    "payload": null,
+    "pad": "SLC-41, Cape Canaveral SFS (prior pad; next mission not confirmed)",
+    "status": "To Be Determined",
+    "source_url": "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates",
+    "note": "ULA has given no return-to-flight date. Return to flight requires FAA approval of the mishap investigation and any corrective actions."
+  },
+  "take": "Vulcan reached orbit on its first four flights, including two national security missions, but it is not a clean record: solid-rocket nozzle failures on Cert-2 and USSF-87 led to a nine-month grounding, and the 15 November Amazon Leo debut \u2014 the first six-solid flight \u2014 failed to reach orbit. ULA's preliminary finding is an inadequate fuel supply from the first stage to the BE-4 engines, not the engines themselves; that is not a final root cause, and the FAA must accept the investigation before the rocket flies again. There is no return-to-flight date. A large national-security and Amazon book is waiting on a vehicle that has now been grounded three times.",
+  "updates": [
+    {
+      "date": "2026-11-18",
+      "text": "ULA said a preliminary review of Leo 1 flight data indicates the low first-stage thrust came from an inadequate fuel supply from the vehicle to the BE-4 engines, not from the engines' performance. The company said the Centaur upper stage and RL10s started and ran but could not recover, and that the six solid boosters performed nominally. It is not a final root cause; ULA did not identify which part of the vehicle failed to feed the engines.",
+      "source_url": "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates",
+      "source_label": "ULA"
+    },
+    {
+      "date": "2026-11-16",
+      "text": "The FAA required a ULA-led mishap investigation of the KV-01 mission, said it will oversee the investigation and approve the final report and any corrective actions, and said return to flight depends on a finding that systems related to the mishap do not affect public safety. During the event the FAA activated two Debris Response Areas.",
+      "source_url": "https://www.faa.gov/newsroom/statements/general-statements",
+      "source_label": "FAA"
+    },
+    {
+      "date": "2026-11-15",
+      "text": "Vulcan's fifth flight, the first with six solid boosters, failed to reach orbit after liftoff from SLC-41 at 12:40 p.m. EST. The mission, Amazon Leo 1 (ULA and Launch Library: LV-01; FAA: KV-01), was carrying 40 Amazon Leo satellites. ULA later said it lost telemetry about 10 minutes into flight, after low first-stage performance left the Centaur too low and too slow to make orbit.",
+      "source_url": "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates",
+      "source_label": "ULA"
+    },
+    {
+      "date": "2026-10-28",
+      "text": "After a nine-month grounding that followed a solid-rocket nozzle anomaly on USSF-87, ULA targeted a mid-November return to flight on the Amazon Leo 1 mission, using an improved GEM 63XL nozzle. The Space Force said national security payloads would not fly on Vulcan until the earlier investigation was fully closed and it had data from commercial flights.",
+      "source_url": "https://spaceflightnow.com/2026/10/28/united-launch-alliance-announces-mid-november-return-to-flight-for-vulcan-rocket/",
+      "source_label": "Spaceflight Now"
+    },
+    {
+      "date": "2026-10-21",
+      "text": "During that grounding, SpaceNews reported the Space Force was reshuffling national security launches and that Space Systems Command said ULA missions were being delayed, not permanently reassigned, while Vulcan was under technical review.",
+      "source_url": "https://spacenews.com/space-force-expects-ula-vulcan-return-as-it-reshuffles-military-launches/",
+      "source_label": "SpaceNews"
+    },
+    {
+      "date": "2026-02-12",
+      "text": "USSF-87, Vulcan's second national security mission, reached its planned orbit, but one GEM 63XL solid booster suffered a nozzle anomaly. The Space Force then suspended national security launches on Vulcan.",
+      "source_url": "https://spaceflightnow.com/2026/10/28/united-launch-alliance-announces-mid-november-return-to-flight-for-vulcan-rocket/",
+      "source_label": "Spaceflight Now"
+    },
+    {
+      "date": "2025-08-12",
+      "text": "USSF-106, the first National Security Space Launch mission on Vulcan and the first four-solid flight, reached geosynchronous orbit from SLC-41.",
+      "source_url": "https://www.ssc.spaceforce.mil/Newsroom/Article/4273458/u-s-space-force-space-systems-command-and-united-launch-alliance-successfully-l",
+      "source_label": "Space Systems Command"
+    },
+    {
+      "date": "2024-10-04",
+      "text": "Certification Flight 2 reached orbit, but a nozzle failed on one GEM 63XL solid booster. Investigators later attributed that 2024 failure to a manufacturing defect in an insulator. The first stage compensated, and the flight completed NSSL certification requirements after a delay into March 2025.",
+      "source_url": "https://arstechnica.com/space/2026/10/ulas-vulcan-rocket-is-set-to-return-to-flight-on-friday-the-13th/",
+      "source_label": "Ars Technica"
+    },
+    {
+      "date": "2024-01-08",
+      "text": "Vulcan's first flight, Certification-1 on a VC2S, successfully sent Astrobotic's Peregrine lander toward the Moon from SLC-41. The lander later failed in transit because of a spacecraft propellant leak unrelated to the rocket.",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/b973e965-3901-4bda-9236-b0afee33f388/",
+      "source_label": "Launch Library 2"
+    }
+  ],
+  "demand_analysis": [
+    {
+      "text": "United Launch Alliance does not publish a Vulcan-only backlog count. In February 2026, interim CEO John Elbon cited more than 80 missions across Atlas and Vulcan. Amazon booked 38 Vulcan launches for Leo; as of that February briefing none had flown, and the 15 November failure was the first, destroying 40 satellites. Launch Library still lists 37 pending six-solid Amazon Leo missions, with only decade-level placeholder dates. Amazon is waiting on a return-to-flight date that ULA has not set.",
+      "source_urls": [
+        "https://spaceflightnow.com/2026/02/11/ula-sets-sights-on-ramping-up-launch-cadence-in-2026/",
+        "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates",
+        "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=479&mode=detailed"
+      ]
+    },
+    {
+      "text": "National security launch is the other large demand share. Vulcan was certified for NSSL work in March 2025 after two certification flights, then flew USSF-106 and USSF-87 before the Space Force suspended those missions after the February solid-rocket anomaly. In October, during that grounding, SpaceNews reported the Space Force was reshuffling national security launches and that Space Systems Command said ULA missions were being delayed, not permanently reassigned. Sierra Nevada, now Sierra Space, selected Vulcan in 2019 for Dream Chaser missions under NASA's CRS-2 contract, which at the time guaranteed a minimum of six cargo flights. Launch Library currently lists two Vulcan Dream Chaser missions in 2027.",
+      "source_urls": [
+        "https://spaceflightnow.com/2026/02/11/ula-sets-sights-on-ramping-up-launch-cadence-in-2026/",
+        "https://spacenews.com/space-force-expects-ula-vulcan-return-as-it-reshuffles-military-launches/",
+        "https://spaceflightnow.com/2026/10/28/united-launch-alliance-announces-mid-november-return-to-flight-for-vulcan-rocket/",
+        "https://www.ulalaunch.com/about/news-detail/2019/08/14/snc-selects-ula-for-dream-chaser-spacecraft-launches",
+        "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=202&mode=detailed"
+      ]
+    },
+    {
+      "text": "In February 2026 ULA said it was aiming for 16 to 18 Vulcan flights that year from Cape Canaveral and, later, Vandenberg. It flew two (USSF-87 and Leo 1) before the November failure. After Leo 1, Aviation Week described 70-plus flights on the Vulcan manifest waiting through a third grounding \u2014 and the first failed mission in ULA's 20-year history. The constraint is now the investigation: there is no official return date, and both the Space Force and Amazon depend on FAA acceptance of ULA's findings and fixes.",
+      "source_urls": [
+        "https://spaceflightnow.com/2026/02/11/ula-sets-sights-on-ramping-up-launch-cadence-in-2026/",
+        "https://aviationweek.com/space/launch-vehicles-propulsion/ulas-vulcan-rocket-grounded-third-time",
+        "https://www.faa.gov/newsroom/statements/general-statements",
+        "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates"
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "customer": "Amazon (Amazon Leo)",
+      "mission": "38 launches; first flight Leo 1 failed 2026-11-15",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "LL2 lists 37 pending VC6L missions with decade placeholders",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=479&mode=detailed"
+    },
+    {
+      "customer": "U.S. Space Force (NSSL)",
+      "mission": "National security missions (config 200 placeholders)",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "Suspended after USSF-87 SRB anomaly; reshuffled during 2026 grounding",
+      "source_url": "https://spacenews.com/space-force-expects-ula-vulcan-return-as-it-reshuffles-military-launches/"
+    },
+    {
+      "customer": "NASA CRS-2 / Sierra Space",
+      "mission": "Dream Chaser cargo flights",
+      "net": "2027",
+      "net_precision": "Year",
+      "notes": "LL2 lists two on config 202; 2019 agreement cited six minimum",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=202&mode=detailed"
+    }
+  ],
+  "manifest_total": null,
+  "manifest_total_source": "ULA cited more than 80 Atlas and Vulcan missions in February 2026; no Vulcan-only count is published.",
+  "sources": [
+    {
+      "label": "blog.ulalaunch.com",
+      "url": "https://blog.ulalaunch.com/blog/vulcan-leo-1-updates"
+    },
+    {
+      "label": "www.faa.gov",
+      "url": "https://www.faa.gov/newsroom/statements/general-statements"
+    },
+    {
+      "label": "spaceflightnow.com",
+      "url": "https://spaceflightnow.com/2026/10/28/united-launch-alliance-announces-mid-november-return-to-flight-for-vulcan-rocket/"
+    },
+    {
+      "label": "spacenews.com",
+      "url": "https://spacenews.com/space-force-expects-ula-vulcan-return-as-it-reshuffles-military-launches/"
+    },
+    {
+      "label": "www.ssc.spaceforce.mil",
+      "url": "https://www.ssc.spaceforce.mil/Newsroom/Article/4273458/u-s-space-force-space-systems-command-and-united-launch-alliance-successfully-l"
+    },
+    {
+      "label": "arstechnica.com",
+      "url": "https://arstechnica.com/space/2026/10/ulas-vulcan-rocket-is-set-to-return-to-flight-on-friday-the-13th/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/b973e965-3901-4bda-9236-b0afee33f388/"
+    },
+    {
+      "label": "www.ulalaunch.com",
+      "url": "https://www.ulalaunch.com/rockets/vulcan-centaur"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/479/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/previous/?rocket__configuration__id=201&mode=detailed"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/previous/?rocket__configuration__id=516&mode=detailed"
+    },
+    {
+      "label": "spaceflightnow.com",
+      "url": "https://spaceflightnow.com/2026/02/11/ula-sets-sights-on-ramping-up-launch-cadence-in-2026/"
+    },
+    {
+      "label": "aviationweek.com",
+      "url": "https://aviationweek.com/space/launch-vehicles-propulsion/ulas-vulcan-rocket-grounded-third-time"
+    },
+    {
+      "label": "www.ulalaunch.com",
+      "url": "https://www.ulalaunch.com/about/news-detail/2019/08/14/snc-selects-ula-for-dream-chaser-spacecraft-launches"
+    }
+  ],
+  "order": 8,
+  "fairing": {
+    "name": "Vulcan 5.4-meter fairing (15.5 m standard)",
+    "outer_diameter_m": 5.4,
+    "envelope_diameter_m": 4.877,
+    "cylinder_height_m": 6.604,
+    "total_height_m": 12.802,
+    "cone_height_m": 6.198,
+    "ogive_stations": [
+      {
+        "height_m": 6.604,
+        "diameter_m": 4.648
+      },
+      {
+        "height_m": 9.398,
+        "diameter_m": 3.632
+      },
+      {
+        "height_m": 12.802,
+        "diameter_m": 0.838
+      }
+    ],
+    "caption": "Static usable envelope from the October 2023 User's Guide (Fig 4.3.1-1), relative to the 1575-mm payload attach fitting, with 25.4 mm dynamic clearance. The outer shell is 5.4 m in diameter and 15.5 m long. A 21.3 m long fairing is also offered; its usable height above the same interface is 18.796 m, with the same 4.877 m maximum envelope diameter (Fig 4.3.1-2).",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "ULA Vulcan User's Guide, October 2023",
+        "url": "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf"
+      },
+      {
+        "label": "ULA Vulcan Centaur",
+        "url": "https://www.ulalaunch.com/rockets/vulcan-centaur"
+      }
+    ]
+  }
+}

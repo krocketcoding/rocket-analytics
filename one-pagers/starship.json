@@ -1,0 +1,314 @@
+{
+  "name": "Starship",
+  "company": "SpaceX",
+  "slug": "starship",
+  "ll2_id": 522,
+  "status": "flight test (V3); first ship catch on Flight 15; Flight 16 date not announced",
+  "updated": "2026-12-05",
+  "first_launch": {
+    "label": "Apr 20, 2023",
+    "kind": "actual",
+    "source_url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/464/?format=json",
+    "as_of": "2026-12-05"
+  },
+  "next_flight": {
+    "label": "Flight 16 (no official date)",
+    "kind": "next_flight",
+    "source_url": "https://thespaceroad.com/articles/when-is-starship-flight-16/",
+    "as_of": "2026-12-05"
+  },
+  "image_url": "static/one-pagers/starship-flight-15.jpg",
+  "image_credit": "SpaceX. Official mission photo; no open license stated.",
+  "flight_record": {
+    "flights": 15,
+    "successes": 10,
+    "failures": 4,
+    "last_flight": {
+      "name": "Starship Flight 15 (Starlink Group 31-2)",
+      "date": "2026-11-13T22:47:36Z",
+      "outcome": "Launch successful. 26 Starlink V3 satellites reached orbit. Ship 42 was caught at Starbase on 14 November, 22.5 hours after liftoff \u2014 the first catch of a Starship upper stage. The Super Heavy booster aborted its catch after an early boostback (low fuel mass alarm; root cause under investigation) and was expended offshore after a landing burn."
+    },
+    "booster_reuse": "Designed to be caught and reused. The first Super Heavy catch was Flight 5 on 13 October 2024. The Flight 15 booster was not caught. Integrated V1+V2+V3 count; IFT-2 (Nov 2023) is one LL2 partial failure.",
+    "source_url": "https://www.spacex.com/launches/starship-flight-15/"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 100000,
+      "unit": "kg",
+      "source_url": "https://www.spacex.com/vehicles/starship",
+      "note": "Fully reusable Starship V3; SpaceX's current page says more than 100 metric tonnes to orbit. A June 2026 IPO roadshow listed 100 t expected for V3 and 200 t for a future V4, which has not flown. No expendable LEO figure is currently published."
+    },
+    "gto": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.spacex.com/vehicles/starship",
+      "note": "The current V3 page does not publish a GTO figure. The March 2020 Users Guide listed 21 t on a single launch and 100+ t with parking-orbit propellant transfer; those figures predate V3 and are not a current service table."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.spacex.com/vehicles/starship",
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": "https://www.spacex.com/vehicles/starship",
+      "note": "Not published as a TLI mass. The 2020 guide listed 100+ t to the lunar surface only with parking-orbit propellant transfer. The current page prices lunar surface cargo starting no earlier than 2028 and gives no TLI mass."
+    }
+  },
+  "ll2_capacity": {
+    "leo": 100000,
+    "gto": null,
+    "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/522/"
+  },
+  "next_launch": {
+    "name": "Starship Flight 16",
+    "net": null,
+    "net_precision": "Unknown (no official date)",
+    "payload": null,
+    "pad": null,
+    "status": "To Be Determined",
+    "source_url": "https://thespaceroad.com/articles/when-is-starship-flight-16/",
+    "note": "SpaceX has not named a date, vehicle, pad, or payload. Launch Library lists the flight as Starlink Group 31-3, month precision December 2026, Pad 2, status TBD \u2014 a library placeholder, not a SpaceX announcement."
+  },
+  "take": "Starship has now flown 15 integrated tests. Version 3, flying from Pad 2 since May 2026, reached orbit on Flight 14, put Starlink V3 satellites into operational orbits on Flights 14 and 15, and on 14 November caught a returning ship at Starbase for the first time. The Flight 15 booster aborted its catch after an early boostback and was expended; SpaceX is still investigating. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028. Flight 16 has no official date.",
+  "updates": [
+    {
+      "date": "2026-12-05",
+      "text": "SpaceX posted that Starship 43 demonstrated a deorbit burn with a single-engine static fire. The company did not announce a Flight 16 date, vehicles, or launch site.",
+      "source_url": "https://thespaceroad.com/articles/when-is-starship-flight-16/",
+      "source_label": "The Space Road (citing SpaceX on X)"
+    },
+    {
+      "date": "2026-11-14",
+      "text": "Flight 15, a Version 3 stack from Pad 2, reached orbit and deployed 26 Starlink V3 satellites, all of which were contacted and began raising their orbits. After more than 20 hours in space the ship returned and was caught at Starbase \u2014 the first catch of a Starship upper stage. The Super Heavy booster ended its boostback early because of a low fuel mass alarm, aborted the catch, diverted offshore, completed a landing burn, and was then destroyed by its flight termination system. SpaceX said the root cause of the early boostback was still under investigation.",
+      "source_url": "https://www.spacex.com/launches/starship-flight-15/",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2026-10-23",
+      "text": "NASA said it had redefined Artemis III as a 2027 low Earth orbit rendezvous and docking demonstration between Orion and test versions of the SpaceX and Blue Origin landers, and that it is targeting a crewed lunar landing in 2028. Neither company is assigned to a specific landing flight. SpaceX will still aggregate propellant in low Earth orbit and will demonstrate that approach on its uncrewed lander demonstration; under the new plan the Starship lander would dock with Orion in Earth orbit and perform the trans-lunar injection burn.",
+      "source_url": "https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/",
+      "source_label": "NASA"
+    },
+    {
+      "date": "2026-09-28",
+      "text": "Flight 14 was the first orbital Starship mission and the first to deliver a meaningful payload to orbit, deploying 26 Starlink V3 satellites that were all contacted. A Raptor vacuum engine shut down during ascent; the ship still inserted into orbit, then shortened its stay and splashed down in the northern Pacific after the first Starship deorbit burn. The booster splashed down in the Gulf after a landing burn.",
+      "source_url": "https://www.spacex.com/launches/starship-flight-14",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2026-07-24",
+      "text": "Flight 13 was the first Starship flight to deploy next-generation Starlink V3 satellites. All 20 were deployed on a pre-planned suborbital trajectory and were expected to reenter about 20 minutes later. The ship soft-splashed intact in the Indian Ocean; the booster had a hard splashdown after ending its boostback early.",
+      "source_url": "https://www.spacex.com/launches/starship-flight-13",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2026-05-22",
+      "text": "Flight 12 was the first flight of the Starship and Super Heavy Version 3 vehicles, the first use of Raptor 3, and the first launch from Pad 2 at Starbase. The ship reached its planned trajectory after losing one vacuum engine and deployed Starlink simulators and two imaging satellites on a suborbital path. The booster had a hard splashdown after a partial boostback.",
+      "source_url": "https://www.spacex.com/launches/starship-flight-12",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2024-10-13",
+      "text": "Flight 5 completed the first catch of a Super Heavy booster at the Starbase tower.",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/83ba001e-9bca-48ac-84cb-ccea96bfe9c1/",
+      "source_label": "Launch Library 2"
+    },
+    {
+      "date": "2023-04-20",
+      "text": "The first integrated Super Heavy and Starship flight, Integrated Flight Test 1, lifted off from Pad 1 at Starbase and failed to complete the mission.",
+      "source_url": "https://ll.thespacedevs.com/2.2.0/launch/e32d375f-0d6e-4e54-b4f2-2b49db657fca/",
+      "source_label": "Launch Library 2"
+    }
+  ],
+  "demand_analysis": [
+    {
+      "text": "Near-term demand is SpaceX's own Starlink V3 constellation. Flight 13 first deployed 20 V3 satellites on a suborbital path. Flights 14 and 15 each placed 26 V3 satellites into orbit, with contact confirmed on both missions. The current vehicle page and a June 2026 investor deck also name Starlink Mobile V2 and AI compute satellites as Starship V3 use cases. SpaceX has talked about reaching weekly Starship flights by early 2027; that is a company goal, not a published manifest. As of 5 December, Flight 16 still has no official date.",
+      "source_urls": [
+        "https://www.spacex.com/launches/starship-flight-13",
+        "https://www.spacex.com/launches/starship-flight-14",
+        "https://www.spacex.com/launches/starship-flight-15/",
+        "https://www.spacex.com/vehicles/starship",
+        "https://content.spacex.com/cms-assets/assets/SpaceX%20IPO%20Roadshow.pdf",
+        "https://thespaceroad.com/articles/when-is-starship-flight-16/"
+      ]
+    },
+    {
+      "text": "Starship remains a NASA Human Landing System provider, but the near-term plan changed on 23 October 2026. NASA redefined Artemis III as a 2027 low Earth orbit rendezvous and docking demonstration with test versions of both the SpaceX and Blue Origin landers, and is targeting a crewed lunar landing in 2028. Neither company is assigned to a specific landing flight. SpaceX still plans to aggregate cryogenic propellant in low Earth orbit with tankers and a depot, and NASA says that approach will be demonstrated on SpaceX's uncrewed lander demonstration. A ship-to-ship transfer has not yet flown.",
+      "source_urls": [
+        "https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"
+      ]
+    },
+    {
+      "text": "Third-party demand is still thin compared with Starlink. In January 2024, Starlab Space selected Starship to launch its commercial station on a single flight, with the company then aiming to fly before the International Space Station is decommissioned. Launch Library lists that mission no earlier than 2029 from Kennedy Space Center's Launch Complex 39A. Operational Version 3 flights have all used Pad 2 at Starbase; a Starship pad at 39A is planned (the FAA signed a Record of Decision on 29 January 2026) but no Florida flight date has been announced. The near-term limit is still how fast both stages can be flown and reused \u2014 only one ship has been caught, and the Flight 15 booster was lost.",
+      "source_urls": [
+        "https://spacenews.com/starlab-commercial-space-station-to-launch-on-starship/",
+        "https://www.spacex.com/launches/starship-flight-15/",
+        "https://www.spacex.com/vehicles/starship"
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "customer": "SpaceX (Starlink V3)",
+      "mission": "Constellation deployment (Flights 12\u201315 and forward)",
+      "net": null,
+      "net_precision": "Unknown",
+      "notes": "Primary near-term demand; Flight 16 not officially dated",
+      "source_url": "https://www.spacex.com/vehicles/starship"
+    },
+    {
+      "customer": "NASA (HLS / Artemis)",
+      "mission": "2027 LEO docking demo; crewed lunar landing NET 2028",
+      "net": "2027",
+      "net_precision": "Year",
+      "notes": "Artemis III redefined Oct 2026",
+      "source_url": "https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"
+    },
+    {
+      "customer": "Starlab Space",
+      "mission": "Commercial space station (single launch)",
+      "net": "NET 2029",
+      "net_precision": "Year",
+      "notes": "LL2-listed; KSC 39A",
+      "source_url": "https://spacenews.com/starlab-commercial-space-station-to-launch-on-starship/"
+    }
+  ],
+  "manifest_total": null,
+  "manifest_total_source": "SpaceX does not publish a third-party Starship manifest count.",
+  "sources": [
+    {
+      "label": "thespaceroad.com",
+      "url": "https://thespaceroad.com/articles/when-is-starship-flight-16/"
+    },
+    {
+      "label": "www.spacex.com",
+      "url": "https://www.spacex.com/launches/starship-flight-15/"
+    },
+    {
+      "label": "www.nasa.gov",
+      "url": "https://www.nasa.gov/missions/artemis/nasa-partners-accelerate-lander-development-for-2028-moon-missions/"
+    },
+    {
+      "label": "www.spacex.com",
+      "url": "https://www.spacex.com/launches/starship-flight-14"
+    },
+    {
+      "label": "www.spacex.com",
+      "url": "https://www.spacex.com/launches/starship-flight-13"
+    },
+    {
+      "label": "www.spacex.com",
+      "url": "https://www.spacex.com/launches/starship-flight-12"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/83ba001e-9bca-48ac-84cb-ccea96bfe9c1/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/e32d375f-0d6e-4e54-b4f2-2b49db657fca/"
+    },
+    {
+      "label": "www.spacex.com",
+      "url": "https://www.spacex.com/vehicles/starship"
+    },
+    {
+      "label": "content.spacex.com",
+      "url": "https://content.spacex.com/cms-assets/assets/SpaceX%20IPO%20Roadshow.pdf"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/522/"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/previous/?rocket__configuration__id=464&mode=detailed"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/previous/?rocket__configuration__id=527&mode=detailed"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/previous/?rocket__configuration__id=522&mode=detailed"
+    },
+    {
+      "label": "ll.thespacedevs.com",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=522&mode=detailed"
+    },
+    {
+      "label": "spacenews.com",
+      "url": "https://spacenews.com/starlab-commercial-space-station-to-launch-on-starship/"
+    },
+    {
+      "label": "NYT-hosted Starship Users Guide Rev 1.0",
+      "url": "https://static01.nyt.com/newsgraphics/documenttools/67886dc4ad0bceca/b923c41c-full.pdf"
+    },
+    {
+      "label": "spacex.relayto.com",
+      "url": "https://spacex.relayto.com/e/starship-users-guide-37uiuuepbks0x"
+    }
+  ],
+  "order": 9,
+  "fairing": {
+    "name": "Starship payload bay (2020 Users Guide envelope)",
+    "outer_diameter_m": 9.0,
+    "envelope_diameter_m": 8.0,
+    "cylinder_height_m": 8.0,
+    "total_height_m": 17.24,
+    "cone_height_m": 9.24,
+    "ogive_stations": [
+      {
+        "height_m": 9.0,
+        "diameter_m": 7.7
+      },
+      {
+        "height_m": 10.0,
+        "diameter_m": 7.36
+      },
+      {
+        "height_m": 11.0,
+        "diameter_m": 6.98
+      },
+      {
+        "height_m": 12.0,
+        "diameter_m": 6.54
+      },
+      {
+        "height_m": 13.0,
+        "diameter_m": 6.08
+      },
+      {
+        "height_m": 14.0,
+        "diameter_m": 5.56
+      },
+      {
+        "height_m": 15.0,
+        "diameter_m": 5.02
+      },
+      {
+        "height_m": 16.0,
+        "diameter_m": 4.4
+      },
+      {
+        "height_m": 17.24,
+        "diameter_m": 3.6
+      }
+    ],
+    "caption": "Static (dynamic) payload envelope from the March 2020 Starship Users Guide, Figure 4: 8 m diameter, 17.24 m standard usable height, inside a 9 m outer clamshell fairing. An extended volume up to 22 m of height is mentioned, with no published station table. Starlink V3 flights have used a Pez-style dispenser door rather than the 2020 clamshell-and-tilt sequence; SpaceX has not published official Pez-door interior dimensions.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "Starship Users Guide, Rev 1.0 (March 2020)",
+        "url": "https://static01.nyt.com/newsgraphics/documenttools/67886dc4ad0bceca/b923c41c-full.pdf"
+      },
+      {
+        "label": "SpaceX Starship",
+        "url": "https://www.spacex.com/vehicles/starship"
+      }
+    ]
+  }
+}

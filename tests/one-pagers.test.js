@@ -65,7 +65,7 @@ test('the Updates index does not call itself a watchlist', () => {
   const {renderIndex} = load({meta: {}, images: [], rockets: {}, one_pagers: []});
   const html = renderIndex();
   assert.match(html, /<h2>Updates<\/h2>/);
-  assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
+  assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   assert.doesNotMatch(html, /data-dashboard/);
   assert.doesNotMatch(html, /being watched/);
   assert.doesNotMatch(html, /Watchlist/);
@@ -148,24 +148,53 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.doesNotMatch(body, />Source</);
 });
 
+// Keep in sync with pipeline/one_pagers.py index_sort_key.
+function normalizeExpected(value) {
+  return value.length === 7 ? `${value}-01` : value;
+}
+
+function indexSortKey(page) {
+  const nfl = page.next_flight;
+  if (nfl && nfl.expected) {
+    return [normalizeExpected(nfl.expected), page.name || ''];
+  }
+  const fl = page.first_launch || {};
+  if (fl.kind === 'projected' && fl.expected) {
+    return [normalizeExpected(fl.expected), page.name || ''];
+  }
+  return ['9999-99-99', page.name || ''];
+}
+
 function loadPages() {
   const dir = path.join(__dirname, '..', 'one-pagers');
   return fs.readdirSync(dir)
     .filter(name => name.endsWith('.json'))
     .map(name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')))
-    .sort((a, b) => a.order - b.order);
+    .sort((a, b) => {
+      const ka = indexSortKey(a);
+      const kb = indexSortKey(b);
+      return ka[0].localeCompare(kb[0]) || ka[1].localeCompare(kb[1]);
+    });
 }
+
+test('the Updates index lists rockets soonest flight first', () => {
+  const pages = loadPages();
+  const slugs = pages.map(p => p.slug);
+  assert.deepEqual(slugs, [
+    'neutron', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'blacklift', 'big-iron', 'starship', 'vulcan',
+  ]);
+});
 
 test('the Updates index shows each rocket first-launch label', () => {
   const pages = loadPages();
   const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
-  assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
+  assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',
+    'Neutron', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Blacklift', 'Big Iron', 'Starship', 'Vulcan',
   ]);
-  assert.match(html, /· First launch Jan 16, 2025</);
+  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
   for (const row of html.matchAll(/<a class="op-index-row"[\s\S]*?<\/a>/g)) {
     assert.doesNotMatch(row[0], /href="https:/);
@@ -191,11 +220,57 @@ test('the rocket report still links the first-launch label when online', () => {
   assert.match(html, /class="op-debut-line"[^>]*>[\s\S]*First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
 });
 
+test('starship renders V3 lift and index next-flight line', () => {
+  const raw = loadPages().find(p => p.slug === 'starship');
+  const starship = {...raw, image: 0};
+  const pages = loadPages().map(p => (p.slug === 'starship' ? starship : p));
+  const {renderPage, renderIndex} = load({
+    meta: {offline: false},
+    images: ['static/one-pagers/starship-flight-15.jpg'],
+    rockets: {522: {leo_capacity: 100000}},
+    one_pagers: pages,
+  });
+  const html = renderPage(starship);
+  assert.match(html, /100,000 kg/);
+  assert.match(html, /<th scope="row">GTO<\/th><td>—/);
+  assert.match(html, /src="static\/one-pagers\/starship-flight-15\.jpg"/);
+  assert.match(html, /SpaceX\. Official mission photo/);
+  const index = renderIndex();
+  assert.match(index, /· First launch Apr 20, 2023 · Next flight Flight 16 \(no official date\)/);
+});
+
+test('vulcan renders VC6 lift table and Launch Library GTO footnote', () => {
+  const vulcan = loadPages().find(p => p.slug === 'vulcan');
+  const {renderPage} = load({meta: {offline: false}, images: [], rockets: {479: {leo_capacity: 27200, gto_capacity: 15300}}});
+  const html = renderPage(vulcan);
+  assert.match(html, /27,200 kg/);
+  assert.match(html, /14,500 kg/);
+  assert.match(html, /Launch Library: 15,300 kg/);
+  assert.match(html, /First launch <a[^>]+>Jan 8, 2024<\/a>/);
+  assert.match(html, /U\.S\. Space Force photo/);
+  const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: loadPages()});
+  const index = renderIndex();
+  assert.match(index, /· First launch Jan 8, 2024 · Return to flight No date yet/);
+});
+
+test('the Updates index shows return-to-flight when next_flight is set', () => {
+  const pages = loadPages();
+  const ng = pages.find(p => p.slug === 'new-glenn');
+  assert.equal(ng.next_flight.kind, 'return_to_flight');
+  const terran = pages.find(p => p.slug === 'terran-r');
+  assert.equal(terran.next_flight, undefined);
+  const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
+  const html = renderIndex();
+  assert.match(html, /Return to flight Jan 2027 \(Blue Ring-1\)/);
+  const terranDebut = html.slice(html.indexOf('terran-r'), html.indexOf('terran-r') + 400);
+  assert.doesNotMatch(terranDebut, /Return to flight|Next flight/);
+});
+
 test('first-launch sources are plain text when the page is offline', () => {
   const pages = loadPages();
   const {renderIndex} = load({meta: {offline: true}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
-  assert.match(html, /· First launch Jan 16, 2025</);
+  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
   assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
   assert.match(html, /· First launch Q1 2027, projected/);
   assert.doesNotMatch(html, /href="https?:/);
@@ -287,6 +362,8 @@ test('fairing diagram kinds match published numbers', () => {
     blacklift: 'text',
     'big-iron': 'outer',
     'astra-rocket-4': 'envelope',
+    starship: 'envelope',
+    vulcan: 'envelope',
   });
   const nPts = fairingProfilePoints(pages.find(p => p.slug === 'neutron').fairing);
   assert.equal(nPts.length, 6);

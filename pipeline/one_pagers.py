@@ -25,6 +25,12 @@ name on the Updates index, ``kind`` is ``actual`` or ``projected``,
 ``source_url`` is the https page that phrase came from, and ``as_of``
 is the ``YYYY-MM-DD`` it was checked.
 
+Optional ``next_flight`` adds a second plain-text phrase on the Updates
+index for flown vehicles awaiting their next mission
+(``return_to_flight`` or ``next_flight``). ``expected`` on either object
+is ``YYYY-MM`` or ``YYYY-MM-DD`` for index sort order (not rendered).
+``load_pages`` sorts watchlist rows by soonest upcoming flight.
+
 ``fairing`` drives the inline SVG after the lift table. Meters only; use
 ``null`` when unpublished. ``cylinder_steps`` and ``ogive_stations`` are
 optional profile overrides (Neutron, Nova Block 2, Rocket 4). Set
@@ -37,8 +43,11 @@ page does not render it.
 """
 
 import json
+import re
 
 from .config import ONE_PAGERS_DIR
+
+_EXPECTED_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
 
 ORBITS = ("leo", "gto", "geo", "tli")
 
@@ -108,6 +117,35 @@ def _validate_fairing(page, path):
         _https(src.get("url"), path, f"fairing.sources[{i}].url")
 
 
+def _validate_date(as_of, path, where):
+    parts = as_of.split("-") if isinstance(as_of, str) else []
+    if not (len(parts) == 3 and len(parts[0]) == 4 and all(part.isdigit() for part in parts)):
+        raise ValueError(f"{path.name}: {where} must be YYYY-MM-DD")
+
+
+def _validate_expected(value, path, where):
+    if not isinstance(value, str) or not _EXPECTED_RE.match(value):
+        raise ValueError(f"{path.name}: {where} must be YYYY-MM or YYYY-MM-DD")
+
+
+def _normalize_expected(value):
+    """Month-only dates sort at the start of that month."""
+    if len(value) == 7:
+        return f"{value}-01"
+    return value
+
+
+def index_sort_key(page):
+    """Soonest upcoming flight first; no date last; ties by rocket name."""
+    nfl = page.get("next_flight")
+    if isinstance(nfl, dict) and nfl.get("expected"):
+        return (_normalize_expected(nfl["expected"]), page.get("name") or "")
+    debut = page.get("first_launch") or {}
+    if debut.get("kind") == "projected" and debut.get("expected"):
+        return (_normalize_expected(debut["expected"]), page.get("name") or "")
+    return ("9999-99-99", page.get("name") or "")
+
+
 def _validate_first_launch(page, path):
     """Index line: label, actual|projected, https source, YYYY-MM-DD as_of."""
     debut = page.get("first_launch")
@@ -119,10 +157,33 @@ def _validate_first_launch(page, path):
     if debut.get("kind") not in ("actual", "projected"):
         raise ValueError(f"{path.name}: first_launch.kind must be 'actual' or 'projected'")
     _https(debut.get("source_url"), path, "first_launch.source_url")
-    as_of = debut.get("as_of")
-    parts = as_of.split("-") if isinstance(as_of, str) else []
-    if not (len(parts) == 3 and len(parts[0]) == 4 and all(part.isdigit() for part in parts)):
-        raise ValueError(f"{path.name}: first_launch.as_of must be YYYY-MM-DD")
+    _validate_date(debut.get("as_of"), path, "first_launch.as_of")
+    expected = debut.get("expected")
+    if debut.get("kind") == "projected":
+        if not expected:
+            raise ValueError(f"{path.name}: first_launch.expected is required when kind is projected")
+        _validate_expected(expected, path, "first_launch.expected")
+    elif expected is not None:
+        _validate_expected(expected, path, "first_launch.expected")
+
+
+def _validate_next_flight(page, path):
+    """Optional Updates index line after first launch for flown vehicles awaiting their next trip."""
+    nxt = page.get("next_flight")
+    if nxt is None:
+        return
+    if not isinstance(nxt, dict):
+        raise ValueError(f"{path.name}: next_flight must be an object or omitted")
+    label = nxt.get("label")
+    if not isinstance(label, str) or not label.strip():
+        raise ValueError(f"{path.name}: next_flight.label is required when next_flight is set")
+    if nxt.get("kind") not in ("return_to_flight", "next_flight"):
+        raise ValueError(f"{path.name}: next_flight.kind must be 'return_to_flight' or 'next_flight'")
+    _https(nxt.get("source_url"), path, "next_flight.source_url")
+    _validate_date(nxt.get("as_of"), path, "next_flight.as_of")
+    expected = nxt.get("expected")
+    if expected is not None:
+        _validate_expected(expected, path, "next_flight.expected")
 
 
 def _validate(page, path):
@@ -136,6 +197,7 @@ def _validate(page, path):
     if "ll2_id" not in page or not (ll2_id is None or isinstance(ll2_id, int)):
         raise ValueError(f"{path.name}: ll2_id must be an integer launcher configuration id or null")
     _validate_first_launch(page, path)
+    _validate_next_flight(page, path)
     _validate_fairing(page, path)
     payloads = page.get("payloads_kg")
     if not isinstance(payloads, dict) or set(payloads) != set(ORBITS):
@@ -204,7 +266,7 @@ def load_pages():
         # same day keep the order the editor wrote.
         page["updates"] = sorted(page["updates"], key=lambda u: u.get("date") or "", reverse=True)
         pages.append(page)
-    pages.sort(key=lambda p: (p.get("order") if isinstance(p.get("order"), int) else 1000, p.get("name") or ""))
+    pages.sort(key=index_sort_key)
     return pages
 
 

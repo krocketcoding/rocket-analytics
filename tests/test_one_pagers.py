@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 from pipeline.offline_bundle import offline_dataset
-from pipeline.one_pagers import attach_one_pagers, load_pages
+from pipeline.one_pagers import attach_one_pagers, index_sort_key, load_pages
 
 
 class OnePagerContentTest(unittest.TestCase):
@@ -21,8 +21,8 @@ class OnePagerContentTest(unittest.TestCase):
 
     def test_the_watchlist_rockets(self):
         self.assertEqual(list(self.pages), [
-            "new-glenn", "terran-r", "neutron", "nova",
-            "blacklift", "big-iron", "astra-rocket-4",
+            "neutron", "new-glenn", "nova", "astra-rocket-4", "terran-r",
+            "blacklift", "big-iron", "starship", "vulcan",
         ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
         self.assertEqual(self.pages["nova"]["ll2_id"], 533)
@@ -46,6 +46,58 @@ class OnePagerContentTest(unittest.TestCase):
         for orbit in ("gto", "geo", "tli"):
             self.assertIsNone(rocket4["payloads_kg"][orbit]["value"])
 
+    def test_index_sorted_by_upcoming_flight(self):
+        slugs = [p["slug"] for p in load_pages()]
+        self.assertEqual(slugs, [
+            "neutron", "new-glenn", "nova", "astra-rocket-4", "terran-r",
+            "blacklift", "big-iron", "starship", "vulcan",
+        ])
+        keys = {p["slug"]: index_sort_key(p) for p in load_pages()}
+        self.assertEqual(keys["new-glenn"][0], "2027-01-01")
+        self.assertEqual(keys["blacklift"][0], "2028-10-01")
+        self.assertEqual(keys["big-iron"][0], "2028-12-01")
+        self.assertEqual(keys["starship"][0], "9999-99-99")
+        self.assertEqual(keys["vulcan"][0], "9999-99-99")
+
+    def test_starship_v3_lift_and_undated_next_flight(self):
+        ship = self.pages["starship"]
+        self.assertEqual(ship["ll2_id"], 522)
+        self.assertEqual(ship["payloads_kg"]["leo"]["value"], 100000)
+        self.assertIsNone(ship["payloads_kg"]["gto"]["value"])
+        self.assertEqual(ship["flight_record"]["flights"], 15)
+        self.assertEqual(ship["next_flight"]["kind"], "next_flight")
+        self.assertNotIn("expected", ship["next_flight"])
+        self.assertTrue(ship["image_url"].startswith("static/one-pagers/"))
+
+    def test_projected_first_launch_requires_expected(self):
+        for slug, page in self.pages.items():
+            fl = page["first_launch"]
+            if fl["kind"] == "projected":
+                self.assertRegex(fl["expected"], r"^\d{4}-\d{2}(-\d{2})?$", slug)
+
+    def test_new_glenn_next_flight_for_index(self):
+        ng = self.pages["new-glenn"]
+        nxt = ng["next_flight"]
+        self.assertEqual(nxt["label"], "Jan 2027 (Blue Ring-1)")
+        self.assertEqual(nxt["kind"], "return_to_flight")
+        self.assertTrue(nxt["source_url"].startswith("https://"))
+        self.assertEqual(nxt["as_of"], "2026-12-05")
+        for slug in ("terran-r", "neutron", "nova", "blacklift", "big-iron", "astra-rocket-4"):
+            self.assertNotIn("next_flight", self.pages[slug])
+        self.assertEqual(self.pages["starship"]["next_flight"]["kind"], "next_flight")
+        vulcan = self.pages["vulcan"]
+        self.assertEqual(vulcan["next_flight"]["label"], "No date yet")
+        self.assertNotIn("expected", vulcan["next_flight"])
+
+    def test_vulcan_vc6_lift_and_ll2_gto_footnote(self):
+        v = self.pages["vulcan"]
+        self.assertEqual(v["ll2_id"], 479)
+        self.assertEqual(v["first_launch"]["label"], "Jan 8, 2024")
+        self.assertEqual(v["payloads_kg"]["leo"]["value"], 27200)
+        self.assertEqual(v["payloads_kg"]["gto"]["value"], 14500)
+        self.assertEqual(v["ll2_capacity"]["gto"], 15300)
+        self.assertEqual(v["flight_record"]["flights"], 5)
+
     def test_first_launch_labels(self):
         expected = {
             "new-glenn": ("Jan 16, 2025", "actual"),
@@ -55,6 +107,8 @@ class OnePagerContentTest(unittest.TestCase):
             "blacklift": ("Late 2028", "projected"),
             "big-iron": ("Dec 2028", "projected"),
             "astra-rocket-4": ("Q1 2027", "projected"),
+            "starship": ("Apr 20, 2023", "actual"),
+            "vulcan": ("Jan 8, 2024", "actual"),
         }
         self.assertEqual(set(expected), set(self.pages))
         for slug, (label, kind) in expected.items():
@@ -179,4 +233,12 @@ class OnePagerContentTest(unittest.TestCase):
             self.assertTrue(offline["images"][page["image"]].startswith("data:"))
         # The online dataset the index page ships is unchanged.
         self.assertEqual(dataset["one_pagers"][0]["updates"][0]["source_url"], kept)
-        self.assertTrue(all(u.startswith("http") for u in dataset["images"]))
+        for url in dataset["images"]:
+            self.assertTrue(url.startswith("http") or url.startswith("static/"), url)
+
+    def test_offline_embeds_committed_starship_photo(self):
+        from pipeline.offline_bundle import fetch_data_uri
+
+        uri = fetch_data_uri("static/one-pagers/starship-flight-15.jpg", 800)
+        self.assertIsNotNone(uri)
+        self.assertTrue(uri.startswith("data:image/webp;base64,"))
