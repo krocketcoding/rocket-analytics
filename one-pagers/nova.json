@@ -168,9 +168,28 @@
   "manifest_total": null,
   "manifest_total_source": "Stoke publishes no backlog count. It plans 'multiple Pathfinder missions in 2027 and 2028': https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
   "demand_analysis": [
-    "Stoke publishes no backlog count or prices. Named demand is small and early-stage. Flight 1 carries AstroForge's Autonomy-1 and a Celestis payload (https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1). Planet signed a multi-launch deal with primary-payload rights but disclosed neither the number of launches nor the value (https://thespacetap.com/planet-stoke-space-multi-launch-agreement-nova/). SEOPS booked multiple Block 2 flights from 2029 plus rideshare access (https://seops.space/press-release/seops-secures-stoke-spaces-nova-launch-capacity-for-waymaker-program/). Stoke is on the NSSL Lane 1 on-ramp, but has no national-security mission assigned until it has a successful flight (https://www.ssc.spaceforce.mil/Newsroom/Article/4137680/space-systems-command-on-ramps-two-new-providers-to-national-security-space-lau).",
-    "The demand signal is mostly financial rather than contractual: a $1B Series E ($2.3B raised in total) aimed at Block 2 (https://arstechnica.com/space/2026/09/stoke-space-sets-debut-launch-target-reveals-plans-for-larger-rocket/), and a $150M conditional Pentagon loan for a second pad (https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm). The named bookings that matter commercially (SEOPS, and very likely Planet's constellation flights) point at Block 2 in 2029 or later rather than Pathfinder.",
-    "Timing fits that read. Pathfinder targets early 2027 with a demo-class payload, and Stoke plans 'multiple' Pathfinder flights through 2028 (https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1). Block 2, the 15 t vehicle, is not due until 2029. Pathfinder flights are effectively paid technology demos, and real revenue scale depends on Block 2 arriving on time."
+    {
+      "text": "Stoke publishes no backlog count or prices. Named demand is small and early-stage. Flight 1 carries AstroForge's Autonomy-1 and a Celestis payload. Planet signed a multi-launch deal with primary-payload rights but disclosed neither the number of launches nor the value. SEOPS booked multiple Block 2 flights from 2029 plus rideshare access. Stoke is on the NSSL Lane 1 on-ramp, but has no national-security mission assigned until it has a successful flight.",
+      "source_urls": [
+        "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
+        "https://thespacetap.com/planet-stoke-space-multi-launch-agreement-nova/",
+        "https://seops.space/press-release/seops-secures-stoke-spaces-nova-launch-capacity-for-waymaker-program/",
+        "https://www.ssc.spaceforce.mil/Newsroom/Article/4137680/space-systems-command-on-ramps-two-new-providers-to-national-security-space-lau"
+      ]
+    },
+    {
+      "text": "The demand signal is mostly financial rather than contractual: a $1B Series E ($2.3B raised in total) aimed at Block 2, and a $150M conditional Pentagon loan for a second pad. The named bookings that matter commercially (SEOPS, and very likely Planet's constellation flights) point at Block 2 in 2029 or later rather than Pathfinder.",
+      "source_urls": [
+        "https://arstechnica.com/space/2026/09/stoke-space-sets-debut-launch-target-reveals-plans-for-larger-rocket/",
+        "https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm"
+      ]
+    },
+    {
+      "text": "Timing fits that read. Pathfinder targets early 2027 with a demo-class payload, and Stoke plans 'multiple' Pathfinder flights through 2028. Block 2, the 15 t vehicle, is not due until 2029. Pathfinder flights are effectively paid technology demos, and real revenue scale depends on Block 2 arriving on time.",
+      "source_urls": [
+        "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
+      ]
+    }
   ],
   "sources": [
     {

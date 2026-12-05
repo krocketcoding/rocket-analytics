@@ -84,9 +84,30 @@
   ],
   "manifest": [],
   "demand_analysis": [
-    "Blacklift's demand is captive. AST says the rocket is built to launch BlueBirds and nothing else, and that it supplements rather than replaces outside providers (https://ast-science.com/blacklift/) (https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/). So it adds no commercial launch capacity to the market. Its effect is the reverse: it would eventually remove AST, a big buyer on Falcon 9, New Glenn and India's LVM3 (https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut), from the queue those vehicles serve.",
-    "The need is real. AST targets about 45 BlueBirds in orbit by mid-2027, has launch agreements covering more than 100 BlueBirds across 2027-2028, and says continuous service in the U.S., Europe and Japan needs roughly 45-60 satellites, with about 90 for broader worldwide coverage (https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/). Launch access has been the constraint: AST expected 45 satellites in orbit by the end of 2026, but New Glenn is out of service after the May pad explosion (https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/). Management pitches Blacklift at up to two launches a month and at least 72 satellites a year (https://stockanalysis.com/stocks/asts/transcripts/798130-blacklift-unveiling-event/).",
-    "The cost and risk are large. The Firefly package is worth more than $1.3B before Blacklift's own build costs, and AST guides to several hundred million dollars of extra 2027 capex (https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/). Neither Miranda nor Vira has flown (https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut), the pad is unresolved, and composite tanks have been a pain point at Rocket Lab (https://spaceaffairs.eu/ast-spacemobile-vows-reusable-blacklift-by-late-2028-am/). If Blacklift slips, AST stays dependent on SpaceX, Blue Origin and others through 2028."
+    {
+      "text": "Blacklift's demand is captive. AST says the rocket is built to launch BlueBirds and nothing else, and that it supplements rather than replaces outside providers. So it adds no commercial launch capacity to the market. Its effect is the reverse: it would eventually remove AST, a big buyer on Falcon 9, New Glenn and India's LVM3, from the queue those vehicles serve.",
+      "source_urls": [
+        "https://ast-science.com/blacklift/",
+        "https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/",
+        "https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut"
+      ]
+    },
+    {
+      "text": "The need is real. AST targets about 45 BlueBirds in orbit by mid-2027, has launch agreements covering more than 100 BlueBirds across 2027-2028, and says continuous service in the U.S., Europe and Japan needs roughly 45-60 satellites, with about 90 for broader worldwide coverage. Launch access has been the constraint: AST expected 45 satellites in orbit by the end of 2026, but New Glenn is out of service after the May pad explosion. Management pitches Blacklift at up to two launches a month and at least 72 satellites a year.",
+      "source_urls": [
+        "https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/",
+        "https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/",
+        "https://stockanalysis.com/stocks/asts/transcripts/798130-blacklift-unveiling-event/"
+      ]
+    },
+    {
+      "text": "The cost and risk are large. The Firefly package is worth more than $1.3B before Blacklift's own build costs, and AST guides to several hundred million dollars of extra 2027 capex. Neither Miranda nor Vira has flown, the pad is unresolved, and composite tanks have been a pain point at Rocket Lab. If Blacklift slips, AST stays dependent on SpaceX, Blue Origin and others through 2028.",
+      "source_urls": [
+        "https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/",
+        "https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut",
+        "https://spaceaffairs.eu/ast-spacemobile-vows-reusable-blacklift-by-late-2028-am/"
+      ]
+    }
   ],
   "sources": [
     {

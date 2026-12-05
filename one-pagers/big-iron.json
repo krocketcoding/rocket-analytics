@@ -84,9 +84,29 @@
   ],
   "manifest": [],
   "demand_analysis": [
-    "Demand for Big Iron is mostly the company's own. Each launch puts up one data-center satellite, and Cowboy's plan for its Stampede constellation is up to 20,000 satellites at 1 MW each (20 GW). That would take about 20,000 launches plus replacements, from launch complexes it calls Trailheads (https://www.cowboyspace.com/news/introducing-big-iron) (https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers). Stampede is pending FCC approval (https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/). Those figures are design ambitions, and Cowboy says so.",
-    "Outside demand is an add-on, and no customer is named. Big Iron Express would sell dedicated, rideshare and constellation-deployment launches to government and commercial customers, aimed at payloads that need up to a megawatt of power (https://www.cowboyspace.com/news/introducing-big-iron) (https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/). Cowboy's COO frames the pitch as a launch market where capacity is at a premium, but he also concedes that government buyers want a flown rocket first. Early customer proof is limited to Reason-2's planned NOAA work and a two-year NOAA collaboration (https://www.defensesignals.com/signals/noaa-cowboy-space-partner-to-test-in-orbit-satellite-edge-processing).",
-    "Capital is the other demand signal: a $275M Series B at a $2B valuation in May 2026 (https://www.cowboyspace.com/news/introducing-cowboy-space-series-b). The comparison point Space.com notes is SpaceX's planned Starmind data-center spacecraft, about 250 kW of compute each (https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers). Nothing is booked. Big Iron is a 2028 story at the earliest."
+    {
+      "text": "Demand for Big Iron is mostly the company's own. Each launch puts up one data-center satellite, and Cowboy's plan for its Stampede constellation is up to 20,000 satellites at 1 MW each (20 GW). That would take about 20,000 launches plus replacements, from launch complexes it calls Trailheads. Stampede is pending FCC approval. Those figures are design ambitions, and Cowboy says so.",
+      "source_urls": [
+        "https://www.cowboyspace.com/news/introducing-big-iron",
+        "https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers",
+        "https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/"
+      ]
+    },
+    {
+      "text": "Outside demand is an add-on, and no customer is named. Big Iron Express would sell dedicated, rideshare and constellation-deployment launches to government and commercial customers, aimed at payloads that need up to a megawatt of power. Cowboy's COO frames the pitch as a launch market where capacity is at a premium, but he also concedes that government buyers want a flown rocket first. Early customer proof is limited to Reason-2's planned NOAA work and a two-year NOAA collaboration.",
+      "source_urls": [
+        "https://www.cowboyspace.com/news/introducing-big-iron",
+        "https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/",
+        "https://www.defensesignals.com/signals/noaa-cowboy-space-partner-to-test-in-orbit-satellite-edge-processing"
+      ]
+    },
+    {
+      "text": "Capital is the other demand signal: a $275M Series B at a $2B valuation in May 2026. The comparison point Space.com notes is SpaceX's planned Starmind data-center spacecraft, about 250 kW of compute each. Nothing is booked. Big Iron is a 2028 story at the earliest.",
+      "source_urls": [
+        "https://www.cowboyspace.com/news/introducing-cowboy-space-series-b",
+        "https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers"
+      ]
+    }
   ],
   "sources": [
     {

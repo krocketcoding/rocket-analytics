@@ -237,9 +237,28 @@
   "manifest_total": null,
   "manifest_total_source": "Blue Origin publishes no backlog count. LL2 lists 31 pending New Glenn launches: https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
   "demand_analysis": [
-    "Blue Origin does not publish a backlog count. LL2 lists 31 pending New Glenn launches (https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed). Nearly all named demand is anchored by a handful of large customers: Amazon Leo (48 satellites per launch), AST SpaceMobile (BlueBird Block 2), NASA lunar work (Blue Moon MK1 CLPS landings including VIPER and PROMISE, the Artemis MK2 demo, and Nov 2026 VADR Moon Base orders), and national security work (an NRO Lane 1 task order). See https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/ and https://en.wikipedia.org/wiki/List_of_New_Glenn_launches (secondary source for the NRO and AST slots).",
-    "New commercial demand kept arriving during the grounding. Google booked Project Suncatcher for Q1 2029 (https://blog.google/innovation-and-ai/models-and-research/google-research/blue-origin-project-suncatcher-partnership/), EnduroSat booked two 7x2 flights from 2029 (https://www.blueorigin.com/news/endurosat-signs-multi-launch-agreement), and an unnamed government customer booked a 2028 GS3 cislunar flight (https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3). Blue Origin has not published prices.",
-    "The constraint is supply, not demand. The vehicle has flown 3 times and will not fly again until January 2027 (https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html). At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and all of them depend on a single rebuilt pad, LC-36. Expect 2027 dates to slide unless cadence ramps quickly."
+    {
+      "text": "Blue Origin does not publish a backlog count. LL2 lists 31 pending New Glenn launches. Nearly all named demand is anchored by a handful of large customers: Amazon Leo (48 satellites per launch), AST SpaceMobile (BlueBird Block 2), NASA lunar work (Blue Moon MK1 CLPS landings including VIPER and PROMISE, the Artemis MK2 demo, and Nov 2026 VADR Moon Base orders), and national security work (an NRO Lane 1 task order). NASA Moon Base orders and the New Glenn launch list are secondary sources for the NRO and AST slots.",
+      "source_urls": [
+        "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
+        "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/",
+        "https://en.wikipedia.org/wiki/List_of_New_Glenn_launches"
+      ]
+    },
+    {
+      "text": "New commercial demand kept arriving during the grounding. Google booked Project Suncatcher for Q1 2029, EnduroSat booked two 7x2 flights from 2029, and an unnamed government customer booked a 2028 GS3 cislunar flight. Blue Origin has not published prices.",
+      "source_urls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-research/blue-origin-project-suncatcher-partnership/",
+        "https://www.blueorigin.com/news/endurosat-signs-multi-launch-agreement",
+        "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3"
+      ]
+    },
+    {
+      "text": "The constraint is supply, not demand. The vehicle has flown 3 times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and all of them depend on a single rebuilt pad, LC-36. Expect 2027 dates to slide unless cadence ramps quickly.",
+      "source_urls": [
+        "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html"
+      ]
+    }
   ],
   "sources": [
     {

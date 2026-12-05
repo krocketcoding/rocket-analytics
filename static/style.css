@@ -1470,6 +1470,17 @@ tbody tr[data-set]:focus-visible {
   margin: 0.25rem 0 0.75rem;
 }
 
+.op-back {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.op-back:hover,
+.op-back:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 .op a,
 .op a:visited,
 .op-src {
@@ -1551,25 +1562,53 @@ tbody tr[data-set]:focus-visible {
   padding: 0;
 }
 
-.op-index li {
-  align-items: baseline;
+.op-index-item {
   border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0;
+}
+
+.op-index-row {
+  align-items: baseline;
+  color: inherit;
+  cursor: pointer;
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
-  padding: 0.75rem 0;
+  padding: 0.75rem 0.35rem;
+  margin: 0 -0.35rem;
+  border-radius: 6px;
+  text-decoration: none;
 }
 
-.op-index-title {
-  align-items: baseline;
-  display: flex;
-  flex: 1 1 18rem;
-  flex-wrap: wrap;
-  column-gap: 0.45rem;
-  row-gap: 0.1rem;
+.op-index-row:hover,
+.op-index-row:focus-visible {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
 }
 
-.op-index a {
+.op-index-name {
+  color: var(--text);
+  flex: 1 1 12rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.op-index-debut {
+  display: block;
+  margin: -0.35rem 0 0.5rem;
+  padding: 0 0.35rem;
+}
+
+.op-index-row .op-company {
+  margin: 0;
+}
+
+.op-index a:not(.op-index-row) {
   font-size: 1.05rem;
   text-decoration: none;
 }
@@ -1654,6 +1693,10 @@ tbody tr[data-set]:focus-visible {
   text-anchor: start;
 }
 
+.op-fairing-dim-label-left {
+  text-anchor: end;
+}
+
 .op-fairing-caption {
   color: var(--text-soft);
   font-size: 0.85rem;
@@ -1677,7 +1720,7 @@ tbody tr[data-set]:focus-visible {
     max-height: 240px;
   }
 
-  .op-index-title {
+  .op-index-name {
     flex-basis: 100%;
   }
 }

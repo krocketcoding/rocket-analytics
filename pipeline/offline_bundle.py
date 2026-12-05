@@ -135,7 +135,7 @@ def offline_dataset(dataset):
     # Citation links on the watchlist are remote, same as info_url.
     # The paragraph text stays; the offline page just has no href.
     if "one_pagers" in offline:
-        offline["one_pagers"] = drop_keys(offline["one_pagers"], {"source_url"})
+        offline["one_pagers"] = drop_keys(offline["one_pagers"], {"source_url", "source_urls"})
     return offline
 
 
