@@ -297,7 +297,7 @@ test('a rocket with no Launch Library id renders without a footnote', () => {
     assert.match(html, /<th scope="row">TLI<\/th><td>—/);
     assert.doesNotMatch(html, /Launch Library/);
     assert.match(html, /Next launch/);
-    assert.match(html, /Analyst take/);
+    assert.match(html, /AI analyst take/);
     assert.match(html, /Market demand/);
     assert.match(html, /First launch/);
     assert.match(html, /no open license/);
@@ -378,8 +378,10 @@ test('fairing sections render inline SVG or a text-only note', () => {
   const full = renderPage(neutronPage);
   const liftAt = full.indexOf('<h3>Lift mass</h3>');
   const fairAt = full.indexOf('<h3>Fairing</h3>');
+  const takeAt = full.indexOf('<h3>AI analyst take</h3>');
   const updatesAt = full.indexOf('<h3>Recent updates</h3>');
-  assert.ok(fairAt > liftAt && fairAt < updatesAt, 'Fairing sits between lift and updates');
+  assert.ok(fairAt > liftAt && fairAt < takeAt, 'Fairing sits between lift and AI analyst take');
+  assert.ok(takeAt < updatesAt, 'AI analyst take sits above recent updates');
   const blacklift = pages.find(p => p.slug === 'blacklift');
   const ng = pages.find(p => p.slug === 'new-glenn');
   const neutron = pages.find(p => p.slug === 'neutron');

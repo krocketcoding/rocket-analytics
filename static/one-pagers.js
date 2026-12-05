@@ -517,7 +517,7 @@ function renderUpdates(page) {
 
 function renderTake(page) {
   if (!page.take) return '';
-  return `<h3>Analyst take</h3><div class="op-prose"><p>${esc(page.take)}</p></div>`;
+  return `<h3>AI analyst take</h3><div class="op-prose"><p>${esc(page.take)}</p></div>`;
 }
 
 function renderDemand(page) {
@@ -552,8 +552,8 @@ function renderPage(page) {
     <h3>Lift mass</h3>
     ${renderLift(page)}
     ${renderFairing(page)}
-    ${renderUpdates(page)}
     ${renderTake(page)}
+    ${renderUpdates(page)}
     ${renderDemand(page)}
   </article>`;
 }

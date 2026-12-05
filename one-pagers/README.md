@@ -6,8 +6,9 @@ A later change to a rocket should be a pull request that edits that file and lea
 The build copies these records into the dataset (`pipeline/one_pagers.py`). The dashboard opens them at
 `#/one-pagers` and `#/one-pagers/<slug>`. Nothing under `site/one-pagers/` is generated.
 
-The page is a summary, not a second Launch Library. It shows a photo, a four-orbit lift-mass table, dated
-updates with the next launch kept at the top of that section, then `take` and `demand_analysis`. It does not
+The page is a summary, not a second Launch Library. It shows a photo, a four-orbit lift-mass table, fairing
+when published, the `take` block as **AI analyst take**, then dated updates with the next launch kept at the
+top of that section, then `demand_analysis`. It does not
 list booked flights. `manifest` stays in the file as background and is not rendered.
 
 ## Fields
