@@ -6,8 +6,9 @@ A later change to a rocket should be a pull request that edits that file and lea
 The build copies these records into the dataset (`pipeline/one_pagers.py`). The dashboard opens them at
 `#/one-pagers` and `#/one-pagers/<slug>`. Nothing under `site/one-pagers/` is generated.
 
-The page is a summary, not a second Launch Library. It shows a photo, a four-orbit lift-mass table, dated
-updates with the next launch kept at the top of that section, then `take` and `demand_analysis`. It does not
+The page is a summary, not a second Launch Library. It shows a photo, a four-orbit lift-mass table, fairing
+when published, the `take` block as **AI analyst take**, then dated updates with the next launch kept at the
+top of that section, then `demand_analysis`. It does not
 list booked flights. `manifest` stays in the file as background and is not rendered.
 
 ## Fields
@@ -104,10 +105,16 @@ list booked flights. `manifest` stays in the file as background and is not rende
   list of `{label, url}` entries shown as source icons (`url` is https).
 - `next_launch.net_precision` is the words to show (`Month (January 2027)`). Do not rely on `net`: a month
   is often stored as the last day of that month, and the page must not present that as a real day.
+  Optional `next_launch.note` is short prose after the payload line; do not paste raw URLs into `note`.
+  Put extra citations in `next_launch.source_urls` (https list) and the page appends source icons, same
+  as market-demand paragraphs. `source_url` stays the primary launcher listing or company page for the
+  "Source" cite under the block.
 - `updates` use `YYYY-MM-DD`, or `YYYY-MM` when the day was not published. The build sorts newest first.
 - `take` is the short analyst note. `demand_analysis` is the market-demand prose: each paragraph is
   `{"text": "...", "source_urls": ["https://..."]}` (several icons per paragraph are fine). Do not
-  paste raw URLs into `text`. `manifest` is not shown.
+  paste raw URLs into `text`. `manifest` is not shown. No other prose field (`take`, `status`,
+  `updates[].text`, lift `note`, fairing `caption`, `manifest_total_source`, and similar) should contain
+  `http://` or `https://`; use structured URL fields (`source_urls`, `manifest_total_source_urls`, and so on).
 
 Every `source_url` is `https`. The offline bundle drops citation URL fields and keeps the words.
 

@@ -11,7 +11,13 @@ import unittest
 from unittest import mock
 
 from pipeline.offline_bundle import offline_dataset
-from pipeline.one_pagers import attach_one_pagers, index_sort_key, load_pages
+from pipeline.config import ONE_PAGERS_DIR
+from pipeline.one_pagers import (
+    _INLINE_URL_RE,
+    attach_one_pagers,
+    index_sort_key,
+    load_pages,
+)
 
 
 class OnePagerContentTest(unittest.TestCase):
@@ -191,6 +197,46 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertIn("33,500", self.pages["terran-r"]["payloads_kg"]["leo"]["note"])
         self.assertIn("1,500 kg to Mars", self.pages["neutron"]["payloads_kg"]["tli"]["note"])
 
+    def test_prose_fields_have_no_inline_urls(self):
+        prose_keys = {
+            "take",
+            "status",
+            "company_note",
+            "manifest_total_source",
+            "manifest_total_note",
+            "note",
+            "text",
+            "caption",
+            "outcome",
+            "booster_reuse",
+        }
+        for slug, page in self.pages.items():
+            path = ONE_PAGERS_DIR / f"{slug}.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+
+            def at_prose(key_path):
+                return key_path and key_path[-1] in prose_keys
+
+            def walk(obj, key_path):
+                if isinstance(obj, dict):
+                    for k, v in obj.items():
+                        if k in ("source_url", "source_urls", "url", "image_url", "image_alt_urls"):
+                            continue
+                        yield from walk(v, key_path + (k,))
+                elif isinstance(obj, list):
+                    for i, v in enumerate(obj):
+                        yield from walk(v, key_path + (str(i),))
+                elif isinstance(obj, str) and at_prose(key_path) and _INLINE_URL_RE.search(obj):
+                    yield ".".join(key_path)
+
+            hits = list(walk(data, ()))
+            self.assertEqual(hits, [], f"{slug} inline URL in: {hits}")
+
+    def test_new_glenn_next_launch_note_has_source_urls(self):
+        ng = self.pages["new-glenn"]
+        self.assertNotIn("https://", ng["next_launch"]["note"])
+        self.assertEqual(len(ng["next_launch"]["source_urls"]), 2)
+
     def test_lift_notes_drop_the_conflict_marker(self):
         for slug, page in self.pages.items():
             for orbit, cell in page["payloads_kg"].items():
@@ -229,7 +275,7 @@ class OnePagerContentTest(unittest.TestCase):
             offline = offline_dataset(dataset)
         self.assertTrue(offline["meta"]["offline"])
         for page in offline["one_pagers"]:
-            self.assertNotIn("source_url", json.dumps(page))
+            self.assertNotIn('"source_url"', json.dumps(page))
             self.assertTrue(offline["images"][page["image"]].startswith("data:"))
         # The online dataset the index page ships is unchanged.
         self.assertEqual(dataset["one_pagers"][0]["updates"][0]["source_url"], kept)

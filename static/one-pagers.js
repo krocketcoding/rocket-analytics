@@ -187,11 +187,22 @@ function indexDebutLines(page) {
   return `<span class="op-debut">· ${parts.join(' · ')}</span>`;
 }
 
+function sourceIconLinks(urls) {
+  const list = Array.isArray(urls) ? urls : (urls ? [urls] : []);
+  return list.map(u => liftSource(u)).join(' ');
+}
+
 function demandSources(para) {
   if (!para || typeof para !== 'object') return '';
   const urls = Array.isArray(para.source_urls) ? para.source_urls
     : (para.source_url ? [para.source_url] : []);
-  return urls.map(u => liftSource(u)).join(' ');
+  return sourceIconLinks(urls);
+}
+
+function proseWithSources(text, urls) {
+  const icons = sourceIconLinks(urls);
+  const tail = icons ? ` ${icons}` : '';
+  return `${esc(text || '')}${tail}`;
 }
 
 function renderDemandPara(p) {
@@ -484,7 +495,9 @@ function renderNext(page) {
   const payload = n.payload || 'Payload not published';
   const name = n.name ? `<p>${esc(n.name)}</p>` : '';
   const pad = n.pad ? `<p class="op-note">${esc(n.pad)}</p>` : '';
-  const note = n.note ? `<p class="op-note">${esc(n.note)}</p>` : '';
+  const note = n.note
+    ? `<p class="op-note">${proseWithSources(n.note, n.source_urls)}</p>`
+    : '';
   const src = n.source_url ? `<p class="update-meta">${cite('Source', n.source_url)}</p>` : '';
   return `<div class="update op-next">
     <p class="update-meta">Next launch</p>
@@ -504,7 +517,7 @@ function renderUpdates(page) {
 
 function renderTake(page) {
   if (!page.take) return '';
-  return `<h3>Analyst take</h3><div class="op-prose"><p>${esc(page.take)}</p></div>`;
+  return `<h3>AI analyst take</h3><div class="op-prose"><p>${esc(page.take)}</p></div>`;
 }
 
 function renderDemand(page) {
@@ -539,8 +552,8 @@ function renderPage(page) {
     <h3>Lift mass</h3>
     ${renderLift(page)}
     ${renderFairing(page)}
-    ${renderUpdates(page)}
     ${renderTake(page)}
+    ${renderUpdates(page)}
     ${renderDemand(page)}
   </article>`;
 }

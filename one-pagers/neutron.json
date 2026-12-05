@@ -187,7 +187,10 @@
     }
   ],
   "manifest_total": 16,
-  "manifest_total_source": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+  "manifest_total_source": "Rocket Lab investor release on over $515 million in Neutron launch deals for constellation missions.",
+  "manifest_total_source_urls": [
+    "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation"
+  ],
   "manifest_total_note": "As of 2026-11-09: 8 named Q3 bookings plus 8 earlier bookings that Rocket Lab has not itemized. Prior public announcements account for 3 of those 8 (confidential operator x2, AFRL REGAL x1). No newer count was found as of 2026-12-05.",
   "demand_analysis": [
     {
