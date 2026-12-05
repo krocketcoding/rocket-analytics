@@ -21,7 +21,14 @@ list booked flights. `manifest` stays in the file as background and is not rende
   "status": "in development",
   "order": 3,
   "updated": "2026-11-29",
+  "first_launch": {
+    "label": "2027 (no date yet)",
+    "kind": "projected",
+    "source_url": "https://example.com/debut",
+    "as_of": "2026-12-05"
+  },
   "image_url": "https://example.com/neutron.jpg",
+  "image_credit": "Rocket Lab. Company image; no open license stated.",
   "payloads_kg": {
     "leo": {"value": 13000, "source_url": "https://example.com/specs", "note": "Up to 13,000 kg."},
     "gto": {"value": null, "source_url": null, "note": "Not published."},
@@ -49,6 +56,16 @@ list booked flights. `manifest` stays in the file as background and is not rende
 ```
 
 - `slug` matches the filename. `order` is the watchlist sequence.
+- `ll2_id` is the Launch Library 2 launcher configuration id, or `null` when Launch Library has no
+  configuration. A null id is not an error. The page has no launcher row to join and shows no Launch Library
+  footnote.
+- `first_launch` is shown beside the name on the Updates index and under the title on the rocket page.
+  `label` is the words (`Jan 16, 2025`, `Late 2026 (likely 2027)`). `kind` is `actual` or `projected`; only a
+  projected debut adds the word "projected". `source_url` is the https page the label came from, and the index
+  links `label` to it. `as_of` is the `YYYY-MM-DD` the label was checked. The offline bundle drops `source_url`
+  and keeps the words.
+- `image_credit` is the optional photo credit under the picture. Company renders often have no open license;
+  keep the credit with the URL.
 - `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.
   A non-null `value` needs `source_url`. A null `value` needs `note`. The table shows an em dash for null.
   It does not fill the cell from Launch Library.

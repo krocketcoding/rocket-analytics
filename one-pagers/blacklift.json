@@ -1,0 +1,122 @@
+{
+  "name": "Blacklift",
+  "company": "AST SpaceMobile",
+  "slug": "blacklift",
+  "ll2_id": null,
+  "status": "announced, in development (first launch targeted late 2028)",
+  "updated": "2026-12-05",
+  "first_launch": {
+    "label": "Late 2028",
+    "kind": "projected",
+    "source_url": "https://ast-science.com/blacklift/",
+    "as_of": "2026-12-05"
+  },
+  "company_note": "AST SpaceMobile is a satellite operator, not previously a rocket builder, and announced Blacklift on 2026-11-06. The rocket is purpose-built for its own BlueBird satellites, not a vehicle for outside customers.",
+  "image_url": "https://ast-science.com/wp-content/uploads/2026/11/3796115a0b8f84d7e3396cd9fbe9a8d1d247cf78-1-scaled.png",
+  "image_credit": "AST SpaceMobile. Artist's rendering from the Blacklift page. Company image; no open license stated.",
+  "image_alt_urls": [],
+  "flight_record": {
+    "flights": 0,
+    "source_url": "https://ast-science.com/blacklift/"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 20000,
+      "unit": "kg",
+      "source_url": "https://ast-science.com/blacklift/",
+      "note": "AST: a 20-ton rocket, up to five stacked BlueBirds per launch. CEO Avellan said the design target is a 550 km orbit. AST does not say metric or short ton; Space.com reports 20 tons to LEO. Design target, not demonstrated."
+    },
+    "gto": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published. Blacklift is a single-purpose LEO vehicle for BlueBirds."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published. On the Q3 2026 call AST said Blacklift is not going to do translunar injection."
+    }
+  },
+  "ll2_capacity": null,
+  "next_launch": {
+    "name": "Blacklift first orbital launch",
+    "net": null,
+    "net_precision": "Year (late 2028)",
+    "payload": "Up to five BlueBird satellites",
+    "pad": "Wallops Flight Facility, Virginia (stated intent, not confirmed)",
+    "source_url": "https://ast-science.com/blacklift/",
+    "note": "No date or pad is firm. The Virginia Spaceport Authority calls the Wallops talks early and preliminary and says they do not include Antares Pad 0-A. AST is also working on two other launch locations."
+  },
+  "take": "Blacklift is a vertical-integration bet, not a merchant rocket: AST wants its own path to orbit because launch access, not satellite supply, has been its bottleneck (New Glenn's grounding cost it the 45-satellites-by-end-2026 goal). Buying ground-tested Firefly engines (175+ hot fires, per AST) shortens the timeline, but the vehicle still needs an unflown engine pair, a three-stage composite airframe, a reusable booster and a pad that does not yet exist. Late 2028 is the company's date; treat it as aggressive.",
+  "updates": [
+    {
+      "date": "2026-11-12",
+      "text": "At its New York unveiling AST described Blacklift as a three-stage composite rocket with nine Miranda engines on stage 1, two Vira on stage 2 and one Vira on stage 3, flying up to twice a month and at least 72 satellites a year, with a reusable first stage. CEO Avellan said a third stage was added so the booster is easy to recover. Firefly's delivery for the first three rockets, 27 Miranda and 9 Vira, matches that 9+2+1 layout. A secondary count of seven Miranda engines does not.",
+      "source_url": "https://stockanalysis.com/stocks/asts/transcripts/798130-blacklift-unveiling-event/",
+      "source_label": "AST SpaceMobile unveiling transcript"
+    },
+    {
+      "date": "2026-11-12",
+      "text": "Space Affairs, summarizing SpaceNews, reported that AST had started making composite tanks in Midland, Texas, with 10 planned by January for testing, and that executives voiced confidence in the schedule despite industry skepticism. A Virginia Spaceport Authority spokesperson called the Wallops talks early and preliminary and said they do not include Antares Pad 0-A. The options discussed were renovating Pad 0-B or building a new pad, both costlier and slower.",
+      "source_url": "https://spaceaffairs.eu/ast-spacemobile-vows-reusable-blacklift-by-late-2028-am/",
+      "source_label": "Space Affairs (summarizing SpaceNews)"
+    },
+    {
+      "date": "2026-11-09",
+      "text": "On the Q3 call AST said it expects several hundred million dollars of incremental 2027 capex for Blacklift, covering equipment, facilities, test and manufacturing gear, a pad and transport. It also said launch agreements now cover more than 100 BlueBirds in 2027-2028 and that it targets about 45 BlueBirds in orbit by mid-2027.",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/",
+      "source_label": "Motley Fool (Q3 call transcript)"
+    },
+    {
+      "date": "2026-11-06",
+      "text": "AST announced Blacklift, a reusable 20-ton rocket for up to five BlueBirds per launch, with a first flight in late 2028. Firefly will supply 27 Miranda and 9 Vira engines for the first three rockets, and AST gets a perpetual license to make both engines. The deal is valued at more than $1.3B: about $400M cash plus 10-14M shares for the license, $250M for engines and $250M for three years of engineering support. AST says Blacklift supplements its other launch providers.",
+      "source_url": "https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/",
+      "source_label": "Via Satellite"
+    }
+  ],
+  "manifest": [],
+  "demand_analysis": [
+    "Blacklift's demand is captive. AST says the rocket is built to launch BlueBirds and nothing else, and that it supplements rather than replaces outside providers (https://ast-science.com/blacklift/) (https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/). So it adds no commercial launch capacity to the market. Its effect is the reverse: it would eventually remove AST, a big buyer on Falcon 9, New Glenn and India's LVM3 (https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut), from the queue those vehicles serve.",
+    "The need is real. AST targets about 45 BlueBirds in orbit by mid-2027, has launch agreements covering more than 100 BlueBirds across 2027-2028, and says continuous service in the U.S., Europe and Japan needs roughly 45-60 satellites, with about 90 for broader worldwide coverage (https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/). Launch access has been the constraint: AST expected 45 satellites in orbit by the end of 2026, but New Glenn is out of service after the May pad explosion (https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/). Management pitches Blacklift at up to two launches a month and at least 72 satellites a year (https://stockanalysis.com/stocks/asts/transcripts/798130-blacklift-unveiling-event/).",
+    "The cost and risk are large. The Firefly package is worth more than $1.3B before Blacklift's own build costs, and AST guides to several hundred million dollars of extra 2027 capex (https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/). Neither Miranda nor Vira has flown (https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut), the pad is unresolved, and composite tanks have been a pain point at Rocket Lab (https://spaceaffairs.eu/ast-spacemobile-vows-reusable-blacklift-by-late-2028-am/). If Blacklift slips, AST stays dependent on SpaceX, Blue Origin and others through 2028."
+  ],
+  "sources": [
+    {
+      "label": "ast-science.com (Blacklift)",
+      "url": "https://ast-science.com/blacklift/"
+    },
+    {
+      "label": "Space.com",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/ast-spacemobile-announces-new-blacklift-rocket-targets-2028-launch-debut"
+    },
+    {
+      "label": "Via Satellite",
+      "url": "https://www.satellitetoday.com/launch/2026/11/06/ast-spacemobile-to-build-its-own-rocket-to-deal-with-launch-crunch/"
+    },
+    {
+      "label": "AST unveiling transcript (stockanalysis.com)",
+      "url": "https://stockanalysis.com/stocks/asts/transcripts/798130-blacklift-unveiling-event/"
+    },
+    {
+      "label": "Q3 2026 call (Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/11/10/ast-spacemobile-asts-q3-2026-earnings-call-transcript/"
+    },
+    {
+      "label": "SpaceNews",
+      "url": "https://spacenews.com/ast-spacemobile-presses-case-for-developing-own-launch-vehicle/"
+    },
+    {
+      "label": "Space Affairs",
+      "url": "https://spaceaffairs.eu/ast-spacemobile-vows-reusable-blacklift-by-late-2028-am/"
+    }
+  ],
+  "order": 5
+}

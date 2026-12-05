@@ -1,0 +1,126 @@
+{
+  "name": "Big Iron",
+  "company": "Cowboy Space",
+  "slug": "big-iron",
+  "ll2_id": null,
+  "status": "announced, in development (first flight targeted December 2028)",
+  "updated": "2026-12-05",
+  "first_launch": {
+    "label": "Dec 2028",
+    "kind": "projected",
+    "source_url": "https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers",
+    "as_of": "2026-12-05"
+  },
+  "company_note": "Cowboy Space Corporation (formerly Aetherflux, renamed 2026-05-11) is led by Robinhood co-founder Baiju Bhatt. Big Iron is both the rocket and the data-center satellite its upper stage becomes.",
+  "image_url": "https://framerusercontent.com/images/yXqdMQPbIGD49W2gQeoQthw5YLM.jpeg?width=1600",
+  "image_credit": "Cowboy Space. Rendering from the Introducing Big Iron page. Company image; no open license stated.",
+  "image_alt_urls": [],
+  "flight_record": {
+    "flights": 0,
+    "source_url": "https://www.cowboyspace.com/news/introducing-big-iron"
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 15000,
+      "unit": "kg",
+      "source_url": "https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/",
+      "note": "Payload, citing Cowboy, says each vehicle is designed to carry 15,000 kg or more to sun-synchronous orbit. Cowboy's own page gives no payload mass. The upper stage stays in orbit as the satellite (about 15,000 kg, per Space.com), so this is the delivered satellite mass. Design target."
+    },
+    "gto": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published."
+    }
+  },
+  "ll2_capacity": null,
+  "next_launch": {
+    "name": "Big Iron first flight",
+    "net": null,
+    "net_precision": "Month (December 2028, per the CEO; the company page says 2028)",
+    "payload": "A Big Iron data-center satellite (the upper stage itself)",
+    "pad": "Not announced",
+    "source_url": "https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers",
+    "note": "Cowboy plans multi-pad launch complexes it calls Trailheads, and has named no site. The Clydesdale engine is still in component testing. Cowboy has said the next milestone is a full-engine hot fire in summer 2027; that date comes from a company LinkedIn post and has not been independently confirmed."
+  },
+  "take": "Big Iron is the most unusual vehicle here: the upper stage never separates from its job, it becomes the satellite. That saves mass, but every launch builds a 1 MW data center, so the business case is the Stampede constellation first and merchant launch second. Cowboy has orbit heritage only on a small laser demo (Reason-1), no flown engine, no named launch site, and a December 2028 first-flight target its CEO calls ambitious. It is the earliest-stage rocket of the set.",
+  "updates": [
+    {
+      "date": "2026-10-26",
+      "text": "Cowboy unveiled Big Iron at its Big Sky Rising event: an 86 m reusable-booster methalox rocket whose upper stage becomes a megawatt-class orbital data center, with a first flight targeted for 2028 (December, the CEO told Space.com, and not a guarantee). It also announced Big Iron Express, a launch service for government and third-party payloads, including ones that need megawatt-class power.",
+      "source_url": "https://www.cowboyspace.com/news/introducing-big-iron",
+      "source_label": "Cowboy Space"
+    },
+    {
+      "date": "2026-10-26",
+      "text": "Payload reported that Cowboy had tested part of the Clydesdale engine, a combustion chamber built and tested in 90 days by a roughly 30-person team, at NASA Stennis the week before, and that the company says it is almost a year ahead of schedule. Government customers want to see a completed rocket, COO Joseph Yaffe said.",
+      "source_url": "https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/",
+      "source_label": "Payload"
+    },
+    {
+      "date": "2026-10-01",
+      "text": "Reason-1, Cowboy's first satellite, a laser power-beaming demo, launched on SpaceX's Transporter-18 rideshare. Reason-2, planned for 2027, is meant to run GPUs in orbit for commercial and government customers, including a NOAA data-processing effort.",
+      "source_url": "https://www.cowboyspace.com/news/reason-1-takes-flight",
+      "source_label": "Cowboy Space"
+    },
+    {
+      "date": "2026-05-11",
+      "text": "Aetherflux renamed itself Cowboy Space Corporation and announced a $275M Series B at a $2B valuation, led by Index Ventures, to build a launch vehicle, orbital compute and space power. It also announced a collaboration with NVIDIA to fly Vera Rubin modules in orbit.",
+      "source_url": "https://www.cowboyspace.com/news/introducing-cowboy-space-series-b",
+      "source_label": "Cowboy Space"
+    }
+  ],
+  "manifest": [],
+  "demand_analysis": [
+    "Demand for Big Iron is mostly the company's own. Each launch puts up one data-center satellite, and Cowboy's plan for its Stampede constellation is up to 20,000 satellites at 1 MW each (20 GW). That would take about 20,000 launches plus replacements, from launch complexes it calls Trailheads (https://www.cowboyspace.com/news/introducing-big-iron) (https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers). Stampede is pending FCC approval (https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/). Those figures are design ambitions, and Cowboy says so.",
+    "Outside demand is an add-on, and no customer is named. Big Iron Express would sell dedicated, rideshare and constellation-deployment launches to government and commercial customers, aimed at payloads that need up to a megawatt of power (https://www.cowboyspace.com/news/introducing-big-iron) (https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/). Cowboy's COO frames the pitch as a launch market where capacity is at a premium, but he also concedes that government buyers want a flown rocket first. Early customer proof is limited to Reason-2's planned NOAA work and a two-year NOAA collaboration (https://www.defensesignals.com/signals/noaa-cowboy-space-partner-to-test-in-orbit-satellite-edge-processing).",
+    "Capital is the other demand signal: a $275M Series B at a $2B valuation in May 2026 (https://www.cowboyspace.com/news/introducing-cowboy-space-series-b). The comparison point Space.com notes is SpaceX's planned Starmind data-center spacecraft, about 250 kW of compute each (https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers). Nothing is booked. Big Iron is a 2028 story at the earliest."
+  ],
+  "sources": [
+    {
+      "label": "Cowboy Space (Introducing Big Iron)",
+      "url": "https://www.cowboyspace.com/news/introducing-big-iron"
+    },
+    {
+      "label": "Space.com",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/cowboy-space-unveils-big-iron-rocket-to-launch-20-000-ai-data-centers"
+    },
+    {
+      "label": "Payload",
+      "url": "https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/"
+    },
+    {
+      "label": "SpaceNews",
+      "url": "https://spacenews.com/cowboy-space-unveils-launch-vehicle-for-deploying-its-orbital-data-center-constellation/"
+    },
+    {
+      "label": "Aviation Week",
+      "url": "https://aviationweek.com/space/launch-vehicles-propulsion/cowboy-space-details-big-iron-launcher-plans"
+    },
+    {
+      "label": "Cowboy Space (Series B)",
+      "url": "https://www.cowboyspace.com/news/introducing-cowboy-space-series-b"
+    },
+    {
+      "label": "Cowboy Space (Reason-1)",
+      "url": "https://www.cowboyspace.com/news/reason-1-takes-flight"
+    },
+    {
+      "label": "Defense Signals (NOAA)",
+      "url": "https://www.defensesignals.com/signals/noaa-cowboy-space-partner-to-test-in-orbit-satellite-edge-processing"
+    }
+  ],
+  "order": 6
+}

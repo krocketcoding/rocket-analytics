@@ -19,13 +19,67 @@ class OnePagerContentTest(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = {p["slug"]: p for p in load_pages()}
 
-    def test_the_four_watchlist_rockets(self):
-        self.assertEqual(list(self.pages), ["new-glenn", "terran-r", "neutron", "nova"])
+    def test_the_watchlist_rockets(self):
+        self.assertEqual(list(self.pages), [
+            "new-glenn", "terran-r", "neutron", "nova",
+            "blacklift", "big-iron", "astra-rocket-4",
+        ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
         self.assertEqual(self.pages["nova"]["ll2_id"], 533)
         self.assertEqual(self.pages["terran-r"]["ll2_id"], 482)
+        self.assertEqual(self.pages["astra-rocket-4"]["ll2_id"], 526)
+        self.assertEqual(self.pages["blacklift"]["company"], "AST SpaceMobile")
+        self.assertEqual(self.pages["big-iron"]["company"], "Cowboy Space")
         # Terran 1 (configuration 180) is a different rocket.
         self.assertNotIn(180, {p["ll2_id"] for p in self.pages.values()})
+
+    def test_missing_launch_library_id_is_valid(self):
+        # Blacklift and Big Iron are not in Launch Library. null must load,
+        # and must not carry a capacity snapshot that could become a footnote.
+        for slug in ("blacklift", "big-iron"):
+            page = self.pages[slug]
+            self.assertIsNone(page["ll2_id"])
+            self.assertIsNone(page["ll2_capacity"])
+        rocket4 = self.pages["astra-rocket-4"]
+        self.assertEqual(rocket4["payloads_kg"]["leo"]["value"], 1000)
+        self.assertEqual(rocket4["ll2_capacity"]["leo"], 750)
+        for orbit in ("gto", "geo", "tli"):
+            self.assertIsNone(rocket4["payloads_kg"][orbit]["value"])
+
+    def test_first_launch_labels(self):
+        expected = {
+            "new-glenn": ("Jan 16, 2025", "actual"),
+            "terran-r": ("Late 2026 (likely 2027)", "projected"),
+            "neutron": ("2027 (no date yet)", "projected"),
+            "nova": ("Early 2027", "projected"),
+            "blacklift": ("Late 2028", "projected"),
+            "big-iron": ("Dec 2028", "projected"),
+            "astra-rocket-4": ("Q1 2027", "projected"),
+        }
+        self.assertEqual(set(expected), set(self.pages))
+        for slug, (label, kind) in expected.items():
+            debut = self.pages[slug]["first_launch"]
+            self.assertEqual(debut["label"], label)
+            self.assertEqual(debut["kind"], kind)
+            self.assertTrue(debut["source_url"].startswith("https://"))
+            self.assertEqual(debut["as_of"], "2026-12-05")
+
+    def test_new_pages_keep_photo_credits_and_drop_draft_markers(self):
+        for slug in ("blacklift", "big-iron", "astra-rocket-4"):
+            page = self.pages[slug]
+            self.assertIn("no open license", page["image_credit"].lower())
+            self.assertTrue(page["image_url"].startswith("https://"))
+            blob = json.dumps({
+                "take": page["take"],
+                "status": page["status"],
+                "updates": [u["text"] for u in page["updates"]],
+                "demand": page["demand_analysis"],
+                "notes": [c.get("note") for c in page["payloads_kg"].values()],
+                "next": page["next_launch"].get("note"),
+                "credit": page["image_credit"],
+            })
+            for marker in ("CONFLICT:", "TODO", "FIXME", "I could not"):
+                self.assertNotIn(marker, blob, slug)
 
     def test_neutron_order_book_names_the_published_subset(self):
         text = " ".join(self.pages["neutron"]["demand_analysis"])
