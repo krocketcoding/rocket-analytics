@@ -64,9 +64,9 @@ list booked flights. `manifest` stays in the file as background and is not rende
   footnote.
 - `first_launch` is shown beside the name on the Updates index and under the title on the rocket page.
   `label` is the words (`Jan 16, 2025`, `Late 2026 (likely 2027)`). `kind` is `actual` or `projected`; only a
-  projected debut adds the word "projected". `source_url` is the https page the label came from, and the index
-  links `label` to it. `as_of` is the `YYYY-MM-DD` the label was checked. The offline bundle drops `source_url`
-  and keeps the words.
+  projected debut adds the word "projected". `source_url` is the https page the label came from; the rocket
+  report links `label` to it. The Updates index shows the label as plain text. `as_of` is the `YYYY-MM-DD` the
+  label was checked. The offline bundle drops `source_url` and keeps the words.
 - `image_credit` is the optional photo credit under the picture. Company renders often have no open license;
   keep the credit with the URL.
 - `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.

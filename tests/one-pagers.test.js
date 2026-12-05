@@ -165,21 +165,30 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.deepEqual(names, [
     'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',
   ]);
-  assert.match(html, /op-index-debut[^>]*>[\s\S]*First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
+  assert.match(html, /· First launch Jan 16, 2025</);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
   for (const row of html.matchAll(/<a class="op-index-row"[\s\S]*?<\/a>/g)) {
     assert.doesNotMatch(row[0], /href="https:/);
   }
-  assert.doesNotMatch(html, /Jan 16, 2025<\/a>, projected/);
-  assert.match(html, /First launch <a href="https:\/\/www\.relativityspace\.com\/terran-r" target="_blank" rel="noopener">Late 2026 \(likely 2027\)<\/a>, projected/);
-  assert.match(html, /2027 \(no date yet\)<\/a>, projected/);
-  assert.match(html, /Early 2027<\/a>, projected/);
-  assert.match(html, /Late 2028<\/a>, projected/);
-  assert.match(html, /Dec 2028<\/a>, projected/);
-  assert.match(html, /Q1 2027<\/a>, projected/);
+  const debut = html.slice(html.indexOf('op-index-debut'));
+  assert.doesNotMatch(debut, /op-index-debut[\s\S]*href="https?:/);
+  assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
+  assert.match(html, /· First launch 2027 \(no date yet\), projected/);
+  assert.match(html, /· First launch Early 2027, projected/);
+  assert.match(html, /· First launch Late 2028, projected/);
+  assert.match(html, /· First launch Dec 2028, projected/);
+  assert.match(html, /· First launch Q1 2027, projected/);
   assert.match(html, /href="#\/one-pagers\/blacklift"/);
   assert.match(html, /href="#\/one-pagers\/big-iron"/);
   assert.match(html, /href="#\/one-pagers\/astra-rocket-4"/);
+});
+
+test('the rocket report still links the first-launch label when online', () => {
+  const pages = loadPages();
+  const ng = pages.find(p => p.slug === 'new-glenn');
+  const {renderPage} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
+  const html = renderPage(ng);
+  assert.match(html, /class="op-debut-line"[^>]*>[\s\S]*First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
 });
 
 test('first-launch sources are plain text when the page is offline', () => {
