@@ -275,94 +275,147 @@ function fairingSourceIcons(f) {
   return srcs.map(s => liftSource(s.url)).join(' ');
 }
 
-function fairingDimLine(x1, y1, x2, y2, label, cls) {
+function outerOnlyProfilePoints(f) {
+  const outerR = Number(f.outer_diameter_m) / 2;
+  const visualH = Number(f.outer_diameter_m) * 2.6;
+  const coneFrac = 0.22;
+  const cylH = visualH * (1 - coneFrac);
+  return [
+    {y: 0, r: outerR},
+    {y: cylH, r: outerR},
+    {y: visualH, r: Math.max(0.05, outerR * 0.04)},
+  ];
+}
+
+function outerShellProfilePoints(f, envPts) {
+  const outerR = f.outer_diameter_m != null ? Number(f.outer_diameter_m) / 2 : null;
+  if (outerR == null) return null;
+  // Constant published fairing OD; ogive follows the envelope taper in proportion.
+  const peak = Math.max(...envPts.map(p => p.r), 0.01);
+  return envPts.map(p => ({
+    y: p.y,
+    r: p.r <= peak * 0.15 ? outerR * (p.r / peak) : outerR,
+  }));
+}
+
+// Right-half profile {y,r} with y upward from the base; mirror for the full volume.
+function fairingSymmetricPath(pts, cx, scale, toY) {
+  let d = `M ${cx} ${toY(0)}`;
+  for (const p of pts) d += ` L ${cx + p.r * scale} ${toY(p.y)}`;
+  for (let i = pts.length - 1; i >= 0; i--) {
+    d += ` L ${cx - pts[i].r * scale} ${toY(pts[i].y)}`;
+  }
+  return d + ' Z';
+}
+
+function fairingHalfOutline(pts, cx, scale, toY, side) {
+  const sign = side === 'left' ? -1 : 1;
+  let d = `M ${cx} ${toY(0)}`;
+  for (const p of pts) d += ` L ${cx + sign * p.r * scale} ${toY(p.y)}`;
+  return d;
+}
+
+function fairingDimHoriz(x1, x2, y, label) {
   const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const horiz = Math.abs(y2 - y1) < Math.abs(x2 - x1);
-  const lx = horiz ? mx : x1 - 6;
-  const ly = horiz ? y1 - 5 : my;
-  return `<g class="op-fairing-dim ${cls || ''}">
-    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>
-    <line x1="${x1}" y1="${y1 - 3}" x2="${x1}" y2="${y1 + 3}"/>
-    <line x1="${x2}" y1="${y2 - 3}" x2="${x2}" y2="${y2 + 3}"/>
-    <text x="${lx}" y="${ly}" class="op-fairing-dim-label">${esc(label)}</text>
+  return `<g class="op-fairing-dim">
+    <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>
+    <line x1="${x1}" y1="${y - 3}" x2="${x1}" y2="${y + 3}"/>
+    <line x1="${x2}" y1="${y - 3}" x2="${x2}" y2="${y + 3}"/>
+    <text x="${mx}" y="${y + 14}" class="op-fairing-dim-label">${esc(label)}</text>
   </g>`;
 }
 
-function fairingSvgPath(pts, scale, ox, oy, flipY) {
-  if (!pts.length) return '';
-  const toX = r => ox + r * scale;
-  const toY = y => flipY(y);
-  let d = `M ${toX(0)} ${toY(0)}`;
-  for (const p of pts) d += ` L ${toX(p.r)} ${toY(p.y)}`;
-  const top = pts[pts.length - 1];
-  d += ` L ${toX(0)} ${toY(top.y)} Z`;
-  return d;
+function fairingDimVert(x, yBot, yTop, label) {
+  const my = (yBot + yTop) / 2;
+  return `<g class="op-fairing-dim op-fairing-dim-vert">
+    <line x1="${x}" y1="${yBot}" x2="${x}" y2="${yTop}"/>
+    <line x1="${x - 3}" y1="${yBot}" x2="${x + 3}" y2="${yBot}"/>
+    <line x1="${x - 3}" y1="${yTop}" x2="${x + 3}" y2="${yTop}"/>
+    <text x="${x + 4}" y="${my + 4}" class="op-fairing-dim-label op-fairing-dim-label-right">${esc(label)}</text>
+  </g>`;
+}
+
+function fairingLabelWidth(label) {
+  // Rough width for 11px SVG text in user units (keeps labels inside viewBox).
+  return String(label).length * 6.4 + 10;
+}
+
+function fairingLayout(f, kind) {
+  const padL = 20;
+  let padR = 88;
+  const padT = 24;
+  const padB = 56;
+  const envPts = kind === 'outer' ? outerOnlyProfilePoints(f) : fairingProfilePoints(f);
+  const total = kind === 'outer'
+    ? envPts[envPts.length - 1].y
+    : Number(f.total_height_m);
+  const shellPts = kind === 'envelope'
+    ? (outerShellProfilePoints(f, envPts) || envPts)
+    : envPts;
+  const maxR = Math.max(
+    ...shellPts.map(p => p.r),
+    ...envPts.map(p => p.r),
+    0.01,
+  );
+  const drawW = 220;
+  const scale = Math.min(drawW / (2 * maxR), 190 / total);
+  const bodyW = 2 * maxR * scale;
+  const bodyH = total * scale;
+  const cx = padL + maxR * scale;
+  const toY = y => padT + (total - y) * scale;
+  if (kind === 'envelope') {
+    const envR = Number(f.envelope_diameter_m) / 2 * scale;
+    const xH = cx + envR + 34;
+    const heightLbl = `Height ${fmtMeters(total)}`;
+    const cylLbl = f.cylinder_height_m != null ? `Cylinder ${fmtMeters(f.cylinder_height_m)}` : '';
+    const dimRight = f.cylinder_height_m != null
+      ? xH + 16 + 4 + fairingLabelWidth(cylLbl)
+      : xH + 4 + fairingLabelWidth(heightLbl);
+    padR = Math.max(padR, dimRight - (padL + bodyW) + 14);
+  }
+  const xDimY = toY(0) + 28;
+  const padBneed = xDimY + 18 - (padT + bodyH);
+  const padB2 = Math.max(padB, padBneed + 10);
+  const vw = padL + bodyW + padR;
+  const vh = padT + bodyH + padB2;
+  return {envPts, shellPts, total, maxR, scale, vw, vh, cx, toY, padL, padR, padT, padB: padB2, bodyH};
 }
 
 function fairingSvg(f) {
   const kind = fairingDiagramKind(f);
   if (kind === 'text') return '';
-  const padL = 52;
-  const padR = 28;
-  const padT = 18;
-  const padB = 42;
-  const drawW = 260;
-  if (kind === 'outer') {
+  const L = fairingLayout(f, kind);
+  const {envPts, shellPts, total, scale, vw, vh, cx, toY, bodyH} = L;
+  const yBase = toY(0);
+  const yTop = toY(total);
+  const shell = `<path class="op-fairing-shell" fill="none" d="${fairingHalfOutline(shellPts, cx, scale, toY, 'right')}"/>
+    <path class="op-fairing-shell" fill="none" d="${fairingHalfOutline(shellPts, cx, scale, toY, 'left')}"/>`;
+  const split = `<line class="op-fairing-split" x1="${cx}" y1="${yBase}" x2="${cx}" y2="${yTop}"/>`;
+  const env = kind === 'envelope'
+    ? `<path class="op-fairing-env" d="${fairingSymmetricPath(envPts, cx, scale, toY)}"/>`
+    : '';
+  const dims = [];
+  const xDimY = toY(0) + 28;
+  if (kind === 'envelope') {
+    const r = Number(f.envelope_diameter_m) / 2 * scale;
+    dims.push(fairingDimHoriz(cx - r, cx + r, xDimY,
+      `Envelope Ø ${fmtMeters(f.envelope_diameter_m)}`));
+    const xH = cx + r + 34;
+    dims.push(fairingDimVert(xH, yBase, yTop, `Height ${fmtMeters(total)}`));
+    if (f.cylinder_height_m != null) {
+      dims.push(fairingDimVert(xH + 16, yBase, toY(f.cylinder_height_m),
+        `Cylinder ${fmtMeters(f.cylinder_height_m)}`));
+    }
+  } else {
     const od = Number(f.outer_diameter_m);
-    const visualH = od * 2.6;
-    const scale = drawW / od;
-    const hPx = visualH * scale;
-    const w = padL + drawW + padR;
-    const h = padT + hPx + padB;
-    const ox = padL;
-    const oy = padT + hPx;
-    const toY = y => oy - y * scale;
     const r = od / 2 * scale;
-    const arcY = toY(visualH) + r;
-    const body = `M ${ox} ${oy} L ${ox} ${arcY} A ${r} ${r} 0 0 1 ${ox + 2 * r} ${arcY} L ${ox + 2 * r} ${oy} Z`;
-    return `<svg class="op-fairing-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Fairing outline">
-      <path class="op-fairing-outer-path" d="${body}"/>
-      ${fairingDimLine(ox, oy + 14, ox + 2 * r, oy + 14, `Outer Ø ${fmtMeters(od)}`, 'op-fairing-dim-outer')}
-    </svg>`;
+    dims.push(fairingDimHoriz(cx - r, cx + r, xDimY, `Outer Ø ${fmtMeters(od)}`));
   }
-  const pts = fairingProfilePoints(f);
-  const total = Number(f.total_height_m);
-  const maxR = Math.max(
-    Number(f.outer_diameter_m || 0) / 2,
-    Number(f.envelope_diameter_m) / 2,
-    ...pts.map(p => p.r),
-  );
-  const scale = Math.min(drawW / (2 * maxR), (drawW * 1.15) / total);
-  const hPx = total * scale;
-  const w = padL + maxR * 2 * scale + padR;
-  const h = padT + hPx + padB;
-  const ox = padL;
-  const oy = padT + hPx;
-  const flipY = y => oy - y * scale;
-  const envPath = fairingSvgPath(pts, scale, ox, oy, flipY);
-  let outerPath = '';
-  const outerR = f.outer_diameter_m != null ? Number(f.outer_diameter_m) / 2 : null;
-  if (outerR != null && outerR > Number(f.envelope_diameter_m) / 2 + 0.01) {
-    const outerPts = pts.map(p => ({y: p.y, r: outerR}));
-    outerPath = `<path class="op-fairing-shell" d="${fairingSvgPath(outerPts, scale, ox, oy, flipY)}"/>`;
-  }
-  const envRpx = Number(f.envelope_diameter_m) / 2 * scale;
-  const dims = [
-    fairingDimLine(ox + 2 * envRpx, oy + 12, ox, oy + 12,
-      `Envelope Ø ${fmtMeters(f.envelope_diameter_m)}`, ''),
-    fairingDimLine(ox - 10, oy, ox - 10, oy - hPx,
-      `Height ${fmtMeters(total)}`, 'op-fairing-dim-vert'),
-  ];
-  const cyl = f.cylinder_height_m;
-  if (cyl != null) {
-    const cy = oy - cyl * scale;
-    dims.push(fairingDimLine(ox - 24, oy, ox - 24, cy,
-      `Cylinder ${fmtMeters(cyl)}`, 'op-fairing-dim-vert'));
-  }
-  return `<svg class="op-fairing-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Fairing envelope diagram">
-    ${outerPath}
-    <path class="op-fairing-env" d="${envPath}"/>
+  return `<svg class="op-fairing-svg" viewBox="0 0 ${vw} ${vh}" role="img"` +
+    ` aria-label="Fairing ${kind === 'envelope' ? 'envelope' : 'outline'} diagram">
+    ${env}
+    ${shell}
+    ${split}
     ${dims.join('')}
   </svg>`;
 }

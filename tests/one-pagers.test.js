@@ -28,7 +28,8 @@ function load(data) {
   vm.runInContext(SRC + `
     this.__x = {
       onePagerRoute, modeFromHash, liftCell, renderPage, renderIndex, pagePhoto,
-      fairingDiagramKind, fairingProfilePoints, fairingSvg, renderFairing,
+      fairingDiagramKind, fairingProfilePoints, fairingSymmetricPath,
+      fairingLayout, fairingSvg, renderFairing,
     };
   `, sandbox);
   return sandbox.__x;
@@ -278,6 +279,23 @@ test('fairing sections render inline SVG or a text-only note', () => {
   const nSvg = fairingSvg(neutron.fairing);
   assert.match(nSvg, /Cylinder 6\.319 m|6\.3187 m|6\.319 m/);
   assert.match(nSvg, /class="op-fairing-env"/);
+  assert.match(nSvg, /op-fairing-split/);
+  assert.equal((nSvg.match(/op-fairing-shell/g) || []).length, 2);
+  const {fairingSymmetricPath, fairingLayout} = load({meta: {offline: false}, images: []});
+  const layout = fairingLayout(neutron.fairing, 'envelope');
+  const sym = fairingSymmetricPath(layout.envPts, 100, 10, y => 200 - y);
+  assert.match(sym, /L 1[0-9]{2}(\.[0-9]+)? /);
+  assert.match(sym, /L [0-9]{1,2}(\.[0-9]+)? /);
+  const cylText = /x="([\d.]+)"[^>]*>Cylinder [\d.]+ m/.exec(nSvg);
+  assert.ok(cylText, 'cylinder dimension label');
+  assert.ok(Number(cylText[1]) + 110 < layout.vw, 'cylinder label fits in viewBox');
+  assert.ok(layout.toY(neutron.fairing.total_height_m) >= layout.padT, 'tip inside viewBox');
+  const r4 = fairingSvg(pages.find(p => p.slug === 'astra-rocket-4').fairing);
+  assert.match(r4, /Envelope Ø 1\.715 m/);
+  const ngSvg = fairingSvg(ng.fairing);
+  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(ngSvg);
+  assert.ok(vb);
+  assert.ok(Number(vb[2]) > 200);
   const trHtml = renderFairing(tr);
   assert.match(trHtml, /Outer Ø 5\.4 m/);
   assert.match(trHtml, /interior envelope/i);
