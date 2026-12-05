@@ -5,6 +5,12 @@
   "ll2_id": 138,
   "status": "limited operations (awaiting return to flight after May 2026 pad explosion)",
   "updated": "2026-11-29",
+  "first_launch": {
+    "label": "Jan 16, 2025",
+    "kind": "actual",
+    "source_url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/138/?format=json",
+    "as_of": "2026-12-05"
+  },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
   "image_alt_urls": [
     "https://d1o72l87sylvqg.cloudfront.net/redstone/News_NG-ReturnToFlight_Header1.jpg"

@@ -5,6 +5,12 @@
   "ll2_id": 533,
   "status": "in development (Pathfinder flight-1 hardware arriving at the pad)",
   "updated": "2026-11-29",
+  "first_launch": {
+    "label": "Early 2027",
+    "kind": "projected",
+    "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
+    "as_of": "2026-12-05"
+  },
   "company_note": "Nova is built by Stoke Space, and the owner confirmed this. We found no Rocket Lab vehicle called Nova; Rocket Lab's launch vehicles are Electron, HASTE and Neutron (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation). LL2 config 533 also lists Nova under Stoke Space.",
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/stoke_space_nov_image_20251115203820.jpeg",
   "image_alt_urls": [

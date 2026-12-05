@@ -5,6 +5,12 @@
   "ll2_id": 482,
   "status": "in development (flight-1 integration and stage testing)",
   "updated": "2026-11-29",
+  "first_launch": {
+    "label": "Late 2026 (likely 2027)",
+    "kind": "projected",
+    "source_url": "https://www.relativityspace.com/terran-r",
+    "as_of": "2026-12-05"
+  },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/terran_r_image_20220912002151.png",
   "image_alt_urls": [],
   "flight_record": {

@@ -1,0 +1,152 @@
+{
+  "name": "Rocket 4",
+  "company": "Astra",
+  "slug": "astra-rocket-4",
+  "ll2_id": 526,
+  "status": "in development (first launch targeted early 2027; no date or confirmed pad)",
+  "updated": "2026-12-05",
+  "first_launch": {
+    "label": "Q1 2027",
+    "kind": "projected",
+    "source_url": "https://spacenews.com/astra-projecting-early-2027-for-the-introduction-of-rocket-4-0/",
+    "as_of": "2026-12-05"
+  },
+  "company_note": "Astra Space (Alameda, CA; CEO Chris Kemp) calls the vehicle Rocket 4.0 on astra.com and Rocket 4 in Launch Library 2 (configuration 526).",
+  "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/astra_rocket_4_image_20250918165934.jpg",
+  "image_credit": "Astra Space, via Launch Library 2 (license listed as unknown). Photo of Rocket 4 flight hardware. No open license stated.",
+  "image_alt_urls": [
+    "https://cdn.prod.website-files.com/6939ba79cc2078e5f2e84582/6a0f7dd8530cdf693f51c727_Astra-Rocket4-Orbit-Optimized_poster.0000000.jpg"
+  ],
+  "flight_record": {
+    "flights": 0,
+    "source_url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/526/?format=json",
+    "note": "Rocket 4 has not flown. Astra's earlier Rocket 3.x last flew in 2022; Reuters counts two successes in six attempts."
+  },
+  "payloads_kg": {
+    "leo": {
+      "value": 1000,
+      "unit": "kg",
+      "source_url": "https://astra.com/launch-services",
+      "note": "Astra: 1 tonne is the target payload capacity to mid-inclination LEO over the product's lifecycle. LL2 lists 750 kg. Astra's 2023 plan was about 600 kg (Chris Kemp, Ars Technica, 2023-08-21)."
+    },
+    "gto": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published. Rocket 4 is a small LEO launcher."
+    },
+    "geo": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published."
+    },
+    "tli": {
+      "value": null,
+      "unit": "kg",
+      "source_url": null,
+      "note": "Not published."
+    }
+  },
+  "ll2_capacity": {
+    "leo": 750,
+    "gto": null,
+    "source_url": "https://ll.thespacedevs.com/2.3.0/launcher_configurations/526/?format=json"
+  },
+  "next_launch": {
+    "name": "Astra Rocket 4 | Maiden Flight",
+    "net": "2027-01-31T00:00:00Z",
+    "net_precision": "Quarter (early Q1 2027)",
+    "payload": null,
+    "pad": "Wallops Flight Facility, Virginia (LL2 lists an unknown pad; Astra has not confirmed a site)",
+    "ll2_launch_id": "3ac1bd74-bf9a-4afe-ae00-3e1d180142dd",
+    "source_url": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/",
+    "note": "The 2027-01-31 date is LL2's placeholder, not a scheduled day. No flight-1 payload has been named. The earlier target was mid-2026."
+  },
+  "take": "Astra is the cheap-and-expendable counter-bet to the reusable crowd: a metal 'soda can' rocket meant to sell for about $5M and fly often from mobile pads. The company has not launched since 2022, Rocket 4 has no flown stage and no confirmed launch site, and the first-flight date has already moved from mid-2026 to early 2027. Its edge is a Pentagon-backed responsive-launch story and a satellite-engine business that Astra says reached breakeven EBITDA in 2025, not flight heritage.",
+  "updates": [
+    {
+      "date": "2026-11-06",
+      "text": "Kemp discussed Rocket 4 on The FLY Report. He announced no schedule change, and no later Rocket 4 milestone or launch date had been published as of Dec 5.",
+      "source_url": "https://www.linkedin.com/posts/astraspace_the-fly-report-interview-with-astra-founder-activity-7524533311961088000-5eGP",
+      "source_label": "Astra (LinkedIn)"
+    },
+    {
+      "date": "2026-09-18",
+      "text": "Astra now plans Rocket 4.0's first launch in early 2027. Kemp told The Debrief he is on pace for Q1 and that the lack of an available launch pad is a likelier cause of delay than the rocket. He said the rocket can throw a thousand kilograms and that a rocket costing about $1M to make would put cost near $1,000/kg. That was his illustration, not a published price.",
+      "source_url": "https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch",
+      "source_label": "The Debrief"
+    },
+    {
+      "date": "2026-09-18",
+      "text": "SpaceNews reported the move to early 2027, from a mid-2026 target. LL2 updated the NET to early Q1 2027 on Sep 16, citing a Jeff Foust post.",
+      "source_url": "https://spacenews.com/astra-projecting-early-2027-for-the-introduction-of-rocket-4-0/",
+      "source_label": "SpaceNews"
+    },
+    {
+      "date": "2026-08-14",
+      "text": "Astra said it is raising $250M at a $1B valuation, expected to close that quarter, for its mobile-launch program and satellite-propulsion business. It quoted a projected $5M launch price for Rocket 4. Whether the round closed was not confirmed as of Dec 5.",
+      "source_url": "https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html",
+      "source_label": "Reuters"
+    },
+    {
+      "date": "2026-04-24",
+      "text": "Kemp pitched Astra's small expendable rockets as threat-representative targets for Golden Dome interceptor tests and said Rocket 4.0's debut was then set for fall 2026.",
+      "source_url": "https://payloadspace.com/astra-targets-golden-dome-with-small-rockets-says-ceo-chris-kemp/",
+      "source_label": "Payload"
+    }
+  ],
+  "manifest": [],
+  "demand_analysis": [
+    "Astra has a small, mostly government book and no named commercial customer for Rocket 4. The anchors are an $11.45M Space Force Orbital Services Program task order for the STP-S29B mission, awarded in April 2023, current status not confirmed (https://astra.com/news/space-force-launch-rocket-4), and, as reported in April 2025, a $44M Defense Innovation Unit contract that supports Rocket 4 development for rapid point-to-point cargo delivery of up to about 1,300 lb (https://spacenews.com/astra-targets-cargo-delivery-with-rocket-4-in-pentagon-backed-plan/). Kemp is also pitching the vehicle as a Golden Dome interceptor-test target (https://payloadspace.com/astra-targets-golden-dome-with-small-rockets-says-ceo-chris-kemp/).",
+    "The sales pitch is price and responsiveness. Astra quotes about $5M per launch (https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html), a 1-tonne lifecycle target (https://astra.com/launch-services) and a weekly cadence target from mobile pads, against competitors Kemp says charge $25-35k per kg (https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch). The timing helps: operators booking 2027-2030 launches do not know which new vehicles will be ready (https://arstechnica.com/space/2026/10/does-anyone-actually-want-to-win-the-medium-lift-race-in-the-united-states/).",
+    "Execution is the open question. Astra has not flown since 2022, was taken private in 2024 at $11.25M, and is raising $250M at a $1B valuation (https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html). Its satellite-engine business, with a $45M 2025 revenue forecast and 110 systems shipped (https://astra.com/news/astra-ships-110), helps fund the rocket. The first-flight date also depends on a free pad, which Kemp himself named as the likelier source of delay (https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch)."
+  ],
+  "sources": [
+    {
+      "label": "astra.com (launch services)",
+      "url": "https://astra.com/launch-services"
+    },
+    {
+      "label": "SpaceNews (early 2027)",
+      "url": "https://spacenews.com/astra-projecting-early-2027-for-the-introduction-of-rocket-4-0/"
+    },
+    {
+      "label": "SpaceNews (mid-2026 target)",
+      "url": "https://spacenews.com/astra-plans-mid-2026-first-launch-of-rocket-4/"
+    },
+    {
+      "label": "The Debrief",
+      "url": "https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch"
+    },
+    {
+      "label": "Ars Technica Rocket Report",
+      "url": "https://arstechnica.com/space/2026/09/rocket-report-era-of-cheap-launch-is-over-astra-sets-early-2027-target-for-return/"
+    },
+    {
+      "label": "Reuters via Yahoo Finance",
+      "url": "https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html"
+    },
+    {
+      "label": "Payload",
+      "url": "https://payloadspace.com/astra-targets-golden-dome-with-small-rockets-says-ceo-chris-kemp/"
+    },
+    {
+      "label": "SpaceNews ($44M DIU)",
+      "url": "https://spacenews.com/astra-targets-cargo-delivery-with-rocket-4-in-pentagon-backed-plan/"
+    },
+    {
+      "label": "astra.com (Space Force task order)",
+      "url": "https://astra.com/news/space-force-launch-rocket-4"
+    },
+    {
+      "label": "astra.com (110 engines shipped)",
+      "url": "https://astra.com/news/astra-ships-110"
+    },
+    {
+      "label": "Launch Library 2",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/"
+    }
+  ],
+  "order": 7
+}

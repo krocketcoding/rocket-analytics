@@ -9,13 +9,21 @@ embed the photo the same way it embeds rocket pictures.
 Launch Library LEO/GTO on the rocket row, when that launcher id is in
 the dataset, is joined in the browser. ``payloads_kg.<orbit>.ll2`` is
 only the fallback snapshot for a vehicle that has not flown into the
-archive yet (Terran R, Neutron, Nova as of the first pages). GEO and
-TLI are not Launch Library fields; they stay in ``value``.
+archive yet. GEO and TLI are not Launch Library fields; they stay in
+``value``. ``ll2_id`` may be null when Launch Library has no
+configuration (Blacklift, Big Iron): the page still loads, and there
+is no row to join and no footnote.
 
 A company ``value`` of null means "no exact kilogram figure was
 published", and the page shows an em dash. ``ll2_capacity`` is only a
 footnote when it disagrees with a published company figure. A number
-without a ``source_url`` is rejected.
+without a ``source_url`` is rejected. ``ll2_capacity`` itself is null
+when Launch Library has no snapshot.
+
+``first_launch`` is required. ``label`` is the phrase shown beside the
+name on the Updates index, ``kind`` is ``actual`` or ``projected``,
+``source_url`` is the https page that phrase came from, and ``as_of``
+is the ``YYYY-MM-DD`` it was checked.
 
 ``manifest`` is kept in the file as background for the next edit. The
 page does not render it.
@@ -38,13 +46,34 @@ def _https(url, path, where):
         raise ValueError(f"{path.name}: {where} needs an https URL")
 
 
+def _validate_first_launch(page, path):
+    """Index line: label, actual|projected, https source, YYYY-MM-DD as_of."""
+    debut = page.get("first_launch")
+    if not isinstance(debut, dict):
+        raise ValueError(f"{path.name}: first_launch object is required")
+    label = debut.get("label")
+    if not isinstance(label, str) or not label.strip():
+        raise ValueError(f"{path.name}: first_launch.label is required")
+    if debut.get("kind") not in ("actual", "projected"):
+        raise ValueError(f"{path.name}: first_launch.kind must be 'actual' or 'projected'")
+    _https(debut.get("source_url"), path, "first_launch.source_url")
+    as_of = debut.get("as_of")
+    parts = as_of.split("-") if isinstance(as_of, str) else []
+    if not (len(parts) == 3 and len(parts[0]) == 4 and all(part.isdigit() for part in parts)):
+        raise ValueError(f"{path.name}: first_launch.as_of must be YYYY-MM-DD")
+
+
 def _validate(page, path):
     for key in ("name", "company", "slug", "status", "updated", "take"):
         _require(page, key, path)
     if page["slug"] != path.stem:
         raise ValueError(f"{path.name}: slug {page['slug']!r} does not match the filename")
-    if not isinstance(page.get("ll2_id"), int):
-        raise ValueError(f"{path.name}: ll2_id must be an integer launcher configuration id")
+    # null is a rocket Launch Library does not list. An omitted id is a
+    # mistake; a string id would join the wrong row or none.
+    ll2_id = page.get("ll2_id", False)
+    if "ll2_id" not in page or not (ll2_id is None or isinstance(ll2_id, int)):
+        raise ValueError(f"{path.name}: ll2_id must be an integer launcher configuration id or null")
+    _validate_first_launch(page, path)
     payloads = page.get("payloads_kg")
     if not isinstance(payloads, dict) or set(payloads) != set(ORBITS):
         raise ValueError(f"{path.name}: payloads_kg must have exactly {', '.join(ORBITS)}")

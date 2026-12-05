@@ -61,7 +61,7 @@ test('the Updates index does not call itself a watchlist', () => {
   const {renderIndex} = load({meta: {}, images: [], rockets: {}, one_pagers: []});
   const html = renderIndex();
   assert.match(html, /<h2>Updates<\/h2>/);
-  assert.match(html, /Short analyst briefs on New Glenn, Terran R, Neutron, and Nova\./);
+  assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
   assert.doesNotMatch(html, /data-dashboard/);
   assert.doesNotMatch(html, /being watched/);
   assert.doesNotMatch(html, /Watchlist/);
@@ -143,6 +143,92 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.match(table, /<th>Source<\/th>/);
   assert.match(body, /class="op-src" href="https:\/\/example.com\/n" target="_blank" rel="noopener" aria-label="Source"/);
   assert.doesNotMatch(body, />Source</);
+});
+
+function loadPages() {
+  const dir = path.join(__dirname, '..', 'one-pagers');
+  return fs.readdirSync(dir)
+    .filter(name => name.endsWith('.json'))
+    .map(name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')))
+    .sort((a, b) => a.order - b.order);
+}
+
+test('the Updates index shows each rocket first-launch label', () => {
+  const pages = loadPages();
+  const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
+  const html = renderIndex();
+  assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
+  const names = [...html.matchAll(/op-index-title">\s*<a [^>]*>([^<]+)/g)].map(m => m[1]);
+  assert.deepEqual(names, [
+    'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',
+  ]);
+  assert.match(html, /First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
+  assert.doesNotMatch(html, /Jan 16, 2025<\/a>, projected/);
+  assert.match(html, /First launch <a href="https:\/\/www\.relativityspace\.com\/terran-r" target="_blank" rel="noopener">Late 2026 \(likely 2027\)<\/a>, projected/);
+  assert.match(html, /2027 \(no date yet\)<\/a>, projected/);
+  assert.match(html, /Early 2027<\/a>, projected/);
+  assert.match(html, /Late 2028<\/a>, projected/);
+  assert.match(html, /Dec 2028<\/a>, projected/);
+  assert.match(html, /Q1 2027<\/a>, projected/);
+  assert.match(html, /href="#\/one-pagers\/blacklift"/);
+  assert.match(html, /href="#\/one-pagers\/big-iron"/);
+  assert.match(html, /href="#\/one-pagers\/astra-rocket-4"/);
+});
+
+test('first-launch sources are plain text when the page is offline', () => {
+  const pages = loadPages();
+  const {renderIndex} = load({meta: {offline: true}, images: [], rockets: {}, one_pagers: pages});
+  const html = renderIndex();
+  assert.match(html, /· First launch Jan 16, 2025</);
+  assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
+  assert.match(html, /· First launch Q1 2027, projected/);
+  assert.doesNotMatch(html, /href="https?:/);
+});
+
+test('a rocket with no Launch Library id renders without a footnote', () => {
+  const pages = loadPages();
+  const blacklift = pages.find(p => p.slug === 'blacklift');
+  const bigIron = pages.find(p => p.slug === 'big-iron');
+  assert.equal(blacklift.ll2_id, null);
+  assert.equal(bigIron.ll2_id, null);
+  const {renderPage} = load({
+    meta: {offline: false},
+    images: [],
+    // A populated rocket table must not be consulted for a null id.
+    rockets: {138: {leo_capacity: 45000, gto_capacity: 13000}, 526: {leo_capacity: 750}},
+  });
+  for (const page of [blacklift, bigIron]) {
+    const html = renderPage(page);
+    assert.match(html, /class="op-photo"|op-photo-missing/);
+    assert.match(html, /<th scope="row">LEO<\/th><td>[0-9,]+ kg/);
+    assert.match(html, /<th scope="row">GTO<\/th><td>—/);
+    assert.match(html, /<th scope="row">GEO<\/th><td>—/);
+    assert.match(html, /<th scope="row">TLI<\/th><td>—/);
+    assert.doesNotMatch(html, /Launch Library/);
+    assert.match(html, /Next launch/);
+    assert.match(html, /Analyst take/);
+    assert.match(html, /Market demand/);
+    assert.match(html, /First launch/);
+    assert.match(html, /no open license/);
+    assert.doesNotMatch(html, /CONFLICT:/);
+    assert.doesNotMatch(html, /<th[^>]*>Customer/);
+  }
+});
+
+test('Rocket 4 footnotes Launch Library only where the figures disagree', () => {
+  const rocket4 = loadPages().find(p => p.slug === 'astra-rocket-4');
+  const {renderPage} = load({meta: {offline: false}, images: [], rockets: {}});
+  const html = renderPage(rocket4);
+  assert.match(html, /1,000 kg/);
+  assert.match(html, /Q1 2027/);
+  assert.match(html, /, projected/);
+  const table = html.slice(html.indexOf('<table'), html.indexOf('</table>'));
+  assert.match(table, /Launch Library/);
+  assert.match(table, /lists 750 kg/);
+  assert.equal((table.match(/Launch Library/g) || []).length, 1);
+  assert.match(table, /<th scope="row">GTO<\/th><td>—/);
+  assert.doesNotMatch(html, /CONFLICT:/);
+  assert.doesNotMatch(html, /DoNotRender/);
 });
 
 test('the offline page keeps the words and drops citation links', () => {

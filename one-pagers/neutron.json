@@ -5,6 +5,12 @@
   "ll2_id": 476,
   "status": "in development (Stage 1 tank rebuild; Stage 2 and thrust module at LC-3)",
   "updated": "2026-11-29",
+  "first_launch": {
+    "label": "2027 (no date yet)",
+    "kind": "projected",
+    "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
+    "as_of": "2026-12-05"
+  },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/neutron_image_20230727171443.jpeg",
   "image_alt_urls": [
     "https://ml.globenewswire.com/Resource/Download/03bceafd-eb24-4c12-9e54-a28bd8f230d7"

@@ -150,6 +150,22 @@ function statusPill(page) {
   return `<span class="status${cls}">${esc(shortStatus(page))}</span>`;
 }
 
+// first_launch.label is the researched phrase ("Jan 16, 2025",
+// "Late 2026 (likely 2027)"). An actual debut is just that phrase.
+// A projected one adds the word, because the index would otherwise
+// read a company target as a date that already happened. The label
+// is the citation: cite() links it online and leaves the words once
+// the offline bundle has stripped source_url. withSep is the index,
+// where the line sits on the same row as the rocket name.
+function firstLaunchLine(page, withSep) {
+  const f = page && page.first_launch;
+  if (!f || !f.label) return '';
+  const when = cite(f.label, f.source_url);
+  const projected = f.kind === 'projected' ? ', projected' : '';
+  const sep = withSep ? '· ' : '';
+  return `<span class="op-debut">${sep}First launch ${when}${projected}</span>`;
+}
+
 // Demand paragraphs cite by pasting https URLs into the sentence.
 function linkify(text) {
   return String(text || '').split(/(https?:\/\/[^\s)]+)/)
@@ -237,14 +253,21 @@ function renderDemand(page) {
 
 function renderPage(page) {
   const photo = pagePhoto(page);
+  // image_credit stays text. Company renders often have no open license,
+  // and the offline bundle must not need the source page to show who made the picture.
+  // The line stays even when the photo slot is null (a fetch that did not embed).
+  const credit = page.image_credit ? `<p class="op-credit">${esc(page.image_credit)}</p>` : '';
   const img = photo
     ? `<img class="op-photo" alt="${esc(page.name || 'Rocket')}" src="${esc(photo)}">`
     : `<div class="op-photo op-photo-missing">No photo in the dataset.</div>`;
   const updated = page.updated ? `<p class="update-meta">Page updated ${fmtDay(page.updated)}</p>` : '';
+  const debut = firstLaunchLine(page);
   return `<article class="op">
     <p class="op-nav"><a href="#/one-pagers">Updates</a></p>
     ${img}
+    ${credit}
     <h2>${esc(page.name || '')}</h2>
+    ${debut ? `<p class="op-debut-line">${debut}</p>` : ''}
     <p class="op-company">${esc(page.company || '')} ${statusPill(page)}</p>
     ${page.status && page.status !== shortStatus(page)
       ? `<p class="op-status">${esc(page.status)}</p>` : ''}
@@ -259,14 +282,17 @@ function renderPage(page) {
 
 function renderIndex() {
   const cards = pageList().map(p => `<li>
-    <a href="#/one-pagers/${esc(p.slug)}">${esc(p.name || '')}</a>
+    <span class="op-index-title">
+      <a href="#/one-pagers/${esc(p.slug)}">${esc(p.name || '')}</a>
+      ${firstLaunchLine(p, true)}
+    </span>
     <span class="op-company">${esc(p.company || '')}</span>
     ${statusPill(p)}
   </li>`).join('');
   const empty = cards ? '' : `<p class="muted">No rockets yet.</p>`;
   return `<article class="op">
     <h2>Updates</h2>
-    <p class="op-lead">Short analyst briefs on New Glenn, Terran R, Neutron, and Nova.</p>
+    <p class="op-lead">Short analyst briefs on the next wave of US launch vehicles.</p>
     <ul class="op-index">${cards}</ul>
     ${empty}
   </article>`;
