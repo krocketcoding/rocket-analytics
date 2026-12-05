@@ -9,7 +9,8 @@
     "label": "Late 2028",
     "kind": "projected",
     "source_url": "https://ast-science.com/blacklift/",
-    "as_of": "2026-12-05"
+    "as_of": "2026-12-05",
+    "expected": "2028-10"
   },
   "company_note": "AST SpaceMobile is a satellite operator, not previously a rocket builder, and announced Blacklift on 2026-11-06. The rocket is purpose-built for its own BlueBird satellites, not a vehicle for outside customers.",
   "image_url": "https://ast-science.com/wp-content/uploads/2026/11/3796115a0b8f84d7e3396cd9fbe9a8d1d247cf78-1-scaled.png",

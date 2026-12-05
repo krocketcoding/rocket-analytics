@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 from pipeline.offline_bundle import offline_dataset
-from pipeline.one_pagers import attach_one_pagers, load_pages
+from pipeline.one_pagers import attach_one_pagers, index_sort_key, load_pages
 
 
 class OnePagerContentTest(unittest.TestCase):
@@ -21,8 +21,8 @@ class OnePagerContentTest(unittest.TestCase):
 
     def test_the_watchlist_rockets(self):
         self.assertEqual(list(self.pages), [
-            "new-glenn", "terran-r", "neutron", "nova",
-            "blacklift", "big-iron", "astra-rocket-4",
+            "neutron", "new-glenn", "nova", "astra-rocket-4", "terran-r",
+            "blacklift", "big-iron",
         ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
         self.assertEqual(self.pages["nova"]["ll2_id"], 533)
@@ -45,6 +45,23 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertEqual(rocket4["ll2_capacity"]["leo"], 750)
         for orbit in ("gto", "geo", "tli"):
             self.assertIsNone(rocket4["payloads_kg"][orbit]["value"])
+
+    def test_index_sorted_by_upcoming_flight(self):
+        slugs = [p["slug"] for p in load_pages()]
+        self.assertEqual(slugs, [
+            "neutron", "new-glenn", "nova", "astra-rocket-4", "terran-r",
+            "blacklift", "big-iron",
+        ])
+        keys = {p["slug"]: index_sort_key(p) for p in load_pages()}
+        self.assertEqual(keys["new-glenn"][0], "2027-01-01")
+        self.assertEqual(keys["blacklift"][0], "2028-10-01")
+        self.assertEqual(keys["big-iron"][0], "2028-12-01")
+
+    def test_projected_first_launch_requires_expected(self):
+        for slug, page in self.pages.items():
+            fl = page["first_launch"]
+            if fl["kind"] == "projected":
+                self.assertRegex(fl["expected"], r"^\d{4}-\d{2}(-\d{2})?$", slug)
 
     def test_new_glenn_next_flight_for_index(self):
         ng = self.pages["new-glenn"]

@@ -9,7 +9,8 @@
     "label": "2027 (no date yet)",
     "kind": "projected",
     "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
-    "as_of": "2026-12-05"
+    "as_of": "2026-12-05",
+    "expected": "2027-01"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/neutron_image_20230727171443.jpeg",
   "image_alt_urls": [

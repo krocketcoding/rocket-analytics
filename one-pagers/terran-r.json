@@ -9,7 +9,8 @@
     "label": "Late 2026 (likely 2027)",
     "kind": "projected",
     "source_url": "https://www.relativityspace.com/terran-r",
-    "as_of": "2026-12-05"
+    "as_of": "2026-12-05",
+    "expected": "2027-01"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/terran_r_image_20220912002151.png",
   "image_alt_urls": [],

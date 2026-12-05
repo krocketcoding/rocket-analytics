@@ -148,13 +148,42 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.doesNotMatch(body, />Source</);
 });
 
+// Keep in sync with pipeline/one_pagers.py index_sort_key.
+function normalizeExpected(value) {
+  return value.length === 7 ? `${value}-01` : value;
+}
+
+function indexSortKey(page) {
+  const nfl = page.next_flight;
+  if (nfl && nfl.expected) {
+    return [normalizeExpected(nfl.expected), page.name || ''];
+  }
+  const fl = page.first_launch || {};
+  if (fl.kind === 'projected' && fl.expected) {
+    return [normalizeExpected(fl.expected), page.name || ''];
+  }
+  return ['9999-99-99', page.name || ''];
+}
+
 function loadPages() {
   const dir = path.join(__dirname, '..', 'one-pagers');
   return fs.readdirSync(dir)
     .filter(name => name.endsWith('.json'))
     .map(name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')))
-    .sort((a, b) => a.order - b.order);
+    .sort((a, b) => {
+      const ka = indexSortKey(a);
+      const kb = indexSortKey(b);
+      return ka[0].localeCompare(kb[0]) || ka[1].localeCompare(kb[1]);
+    });
 }
+
+test('the Updates index lists rockets soonest flight first', () => {
+  const pages = loadPages();
+  const slugs = pages.map(p => p.slug);
+  assert.deepEqual(slugs, [
+    'neutron', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'blacklift', 'big-iron',
+  ]);
+});
 
 test('the Updates index shows each rocket first-launch label', () => {
   const pages = loadPages();
@@ -163,7 +192,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',
+    'Neutron', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Blacklift', 'Big Iron',
   ]);
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);

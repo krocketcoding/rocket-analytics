@@ -15,7 +15,8 @@
     "label": "Jan 2027 (Blue Ring-1)",
     "kind": "return_to_flight",
     "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
-    "as_of": "2026-12-05"
+    "as_of": "2026-12-05",
+    "expected": "2027-01"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
   "image_alt_urls": [
