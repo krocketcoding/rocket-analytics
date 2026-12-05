@@ -1528,6 +1528,15 @@ tbody tr[data-set]:focus-visible {
   font-size: 0.8rem;
   font-weight: 400;
   margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+/* Long citations and tokens in update cards should wrap on narrow screens. */
+.op-prose p,
+.op-status,
+.op-fairing-caption,
+.update p {
+  overflow-wrap: anywhere;
 }
 
 .op-photo {

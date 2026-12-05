@@ -152,7 +152,10 @@
     }
   ],
   "manifest_total": null,
-  "manifest_total_source": "Relativity publishes no mission count. Its site claims 'more than $3 billion in launch service agreements': https://www.relativityspace.com/terran-r",
+  "manifest_total_source": "Relativity publishes no mission count. Its site claims more than $3 billion in launch service agreements.",
+  "manifest_total_source_urls": [
+    "https://www.relativityspace.com/terran-r"
+  ],
   "demand_analysis": [
     {
       "text": "Relativity gives no mission count. Its only backlog figure is 'more than $3 billion in launch service agreements'. Named demand includes multi-launch GEO/MEO deals with Intelsat and SES (the SES deal was expanded in Nov 2025 with an undisclosed number of launches), NASA's Aeolus Mars orbiter for 2028 (which Relativity is also building), and an Impulse Space Helios/lander Moon Base mission from 2028. Press reports also cite OneWeb/Eutelsat and government customers, but no individual missions are disclosed. Most of the $3B therefore cannot be tied to specific flights, and no pricing is public. Space Florida's investment committee has recommended a 30-year KSC sublease for a $565 million expansion phase, with a board vote still pending as of 5 December.",

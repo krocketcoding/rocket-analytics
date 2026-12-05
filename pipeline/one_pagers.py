@@ -48,6 +48,7 @@ import re
 from .config import ONE_PAGERS_DIR
 
 _EXPECTED_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+_INLINE_URL_RE = re.compile(r"https?://")
 
 ORBITS = ("leo", "gto", "geo", "tli")
 
@@ -126,6 +127,43 @@ def _validate_date(as_of, path, where):
 def _validate_expected(value, path, where):
     if not isinstance(value, str) or not _EXPECTED_RE.match(value):
         raise ValueError(f"{path.name}: {where} must be YYYY-MM or YYYY-MM-DD")
+
+
+def _reject_inline_urls(text, path, where):
+    if isinstance(text, str) and _INLINE_URL_RE.search(text):
+        raise ValueError(f"{path.name}: {where} must not contain inline http(s) URLs; use source_urls")
+
+
+def _validate_prose(page, path):
+    """Prose shown on the page (or kept for editors) must not paste raw URLs."""
+    for key in ("take", "status", "company_note", "manifest_total_source", "manifest_total_note"):
+        _reject_inline_urls(page.get(key), path, key)
+    record = page.get("flight_record") or {}
+    last = record.get("last_flight") or {}
+    _reject_inline_urls(last.get("outcome"), path, "flight_record.last_flight.outcome")
+    _reject_inline_urls(record.get("booster_reuse"), path, "flight_record.booster_reuse")
+    fairing = page.get("fairing") or {}
+    _reject_inline_urls(fairing.get("caption"), path, "fairing.caption")
+    nxt = page.get("next_launch") or {}
+    _reject_inline_urls(nxt.get("note"), path, "next_launch.note")
+    for orbit, cell in (page.get("payloads_kg") or {}).items():
+        _reject_inline_urls((cell or {}).get("note"), path, f"payloads_kg.{orbit}.note")
+    for i, update in enumerate(page.get("updates") or []):
+        _reject_inline_urls((update or {}).get("text"), path, f"updates[{i}].text")
+    for i, para in enumerate(page.get("demand_analysis") or []):
+        if isinstance(para, dict):
+            _reject_inline_urls(para.get("text"), path, f"demand_analysis[{i}].text")
+        elif isinstance(para, str):
+            _reject_inline_urls(para, path, f"demand_analysis[{i}]")
+
+
+def _validate_source_urls(urls, path, where):
+    if urls is None:
+        return
+    if not isinstance(urls, list):
+        raise ValueError(f"{path.name}: {where} must be a list")
+    for j, url in enumerate(urls):
+        _https(url, path, f"{where}[{j}]")
 
 
 def _normalize_expected(value):
@@ -219,6 +257,9 @@ def _validate(page, path):
     if not isinstance(nxt, dict):
         raise ValueError(f"{path.name}: next_launch object is required")
     _https(nxt.get("source_url"), path, "next_launch.source_url")
+    _validate_source_urls(nxt.get("source_urls"), path, "next_launch.source_urls")
+    _validate_source_urls(page.get("manifest_total_source_urls"), path, "manifest_total_source_urls")
+    _validate_prose(page, path)
     updates = page.get("updates")
     if not isinstance(updates, list) or not updates:
         raise ValueError(f"{path.name}: updates must be a non-empty list")

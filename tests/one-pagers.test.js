@@ -427,6 +427,48 @@ test('fairing caption source icons lose hrefs offline', () => {
   assert.doesNotMatch(html, /href="https?:/);
 });
 
+test('next launch note cites with source icons, not inline URLs', () => {
+  const ng = loadPages().find(p => p.slug === 'new-glenn');
+  const {renderPage} = load({meta: {offline: false}, images: [], rockets: {138: {leo_capacity: 45000}}});
+  const html = renderPage(ng);
+  const block = html.slice(html.indexOf('class="update op-next"'), html.indexOf('</div>', html.indexOf('class="update op-next"')) + 6);
+  assert.match(block, /CEO Dave Limp/);
+  const note = block.slice(block.indexOf('The January 2027'));
+  const noteText = note.slice(0, note.indexOf('<a class="op-src"'));
+  assert.doesNotMatch(noteText, /https:\/\//);
+  assert.match(block, /class="op-src"/);
+  const icons = block.match(/class="op-src"/g) || [];
+  assert.ok(icons.length >= 2);
+});
+
+test('one-pager JSON prose fields do not embed raw URLs', () => {
+  const proseKeys = new Set([
+    'take', 'status', 'company_note', 'manifest_total_source', 'manifest_total_note',
+    'note', 'text', 'caption', 'outcome', 'booster_reuse',
+  ]);
+  const skipKeys = new Set(['source_url', 'source_urls', 'url', 'image_url', 'image_alt_urls']);
+  const urlRe = /https?:\/\//;
+  function walk(obj, keyPath) {
+    const hits = [];
+    if (Array.isArray(obj)) {
+      for (let i = 0; i < obj.length; i++) hits.push(...walk(obj[i], keyPath.concat(String(i))));
+    } else if (obj && typeof obj === 'object') {
+      for (const [k, v] of Object.entries(obj)) {
+        if (skipKeys.has(k)) continue;
+        hits.push(...walk(v, keyPath.concat(k)));
+      }
+    } else if (typeof obj === 'string' && keyPath.length && proseKeys.has(keyPath[keyPath.length - 1]) && urlRe.test(obj)) {
+      hits.push(keyPath.join('.'));
+    }
+    return hits;
+  }
+  for (const name of fs.readdirSync(path.join(__dirname, '..', 'one-pagers')).filter(f => f.endsWith('.json'))) {
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'one-pagers', name), 'utf8'));
+    const hits = walk(data, []);
+    assert.deepEqual(hits, [], `${name} inline URL fields: ${hits.join(', ')}`);
+  }
+});
+
 test('market demand cites with source icons, not inline URLs', () => {
   const pages = loadPages();
   const neutronPage = pages.find(p => p.slug === 'neutron');

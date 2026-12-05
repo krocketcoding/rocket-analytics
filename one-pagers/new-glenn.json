@@ -74,7 +74,11 @@
     "status": "To Be Determined",
     "ll2_launch_id": "a5e81552-ecdd-4d89-b6bd-b594e22ca891",
     "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
-    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC (https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html). Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January (https://www.usatoday.com/story/tech/space/2026/12/02/blue-origin-new-glenn-2027-flight-explosion/93030146007/)."
+    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC. Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January.",
+    "source_urls": [
+      "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
+      "https://www.usatoday.com/story/tech/space/2026/12/02/blue-origin-new-glenn-2027-flight-explosion/93030146007/"
+    ]
   },
   "take": "New Glenn has reached orbit and recovered and reflown a booster, but 2026 went badly: NG-3 left AST SpaceMobile's BlueBird 7 in an unusable orbit, and a May 28 hot-fire explosion wrecked LC-36. Return to flight is still targeted for January 2027. In early December the second stage passed its first acceptance hotfire at Stennis, and Amazon Leo booked 120 more New Glenn flights from 2029, including the first 9x4 missions. The near-term test is still cadence from one rebuilt pad; the book is no longer the question.",
   "updates": [
@@ -276,7 +280,10 @@
     }
   ],
   "manifest_total": null,
-  "manifest_total_source": "Blue Origin publishes no backlog count. LL2 lists 31 pending New Glenn launches as of December 2026; that count does not include Amazon's 120 incremental flights announced 2026-12-03: https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
+  "manifest_total_source": "Blue Origin publishes no backlog count. LL2 lists 31 pending New Glenn launches as of December 2026; that count does not include Amazon's 120 incremental flights announced 2026-12-03.",
+  "manifest_total_source_urls": [
+    "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed"
+  ],
   "demand_analysis": [
     {
       "text": "Blue Origin still publishes no backlog count. Launch Library lists 31 pending New Glenn launches and does not yet include Amazon's 120 incremental flights announced on December 3. Named demand is now dominated by Amazon Leo: 24 launches already on contract plus 120 incremental flights from 2029 (50 on 7x2 and 70 on 9x4, the first 9x4 customer), with enough capacity for more than 5,000 next-generation satellites. Other large customers remain AST SpaceMobile (BlueBird Block 2), NASA lunar work (Blue Moon MK1 CLPS landings including VIPER and PROMISE, the Artemis MK2 demo, and November 2026 VADR Moon Base orders), and national security work (an NRO Lane 1 task order). NASA also selected Blue Origin in September to design, develop, integrate, launch, and operate the Mars Telecommunications Network under a contract with a maximum potential value of about $700 million and a delivery date no later than December 31, 2028; NASA did not name the rocket, and Launch Library lists it as a New Glenn mission in the fourth quarter of 2028.",
