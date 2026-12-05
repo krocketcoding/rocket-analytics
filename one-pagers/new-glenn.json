@@ -32,25 +32,25 @@
       "value": 45000,
       "unit": "kg",
       "source_url": "https://www.blueorigin.com/new-glenn",
-      "note": "Blue Origin: '45 metric tons to LEO' (7x2). LL2 leo_capacity is also 45000."
+      "note": "7x2 configuration."
     },
     "gto": {
       "value": 13000,
       "unit": "kg",
       "source_url": "https://www.blueorigin.com/new-glenn",
-      "note": "Blue Origin: 'more than 13 metric tons to GTO'. LL2 gto_capacity is also 13000."
+      "note": "7x2 configuration."
     },
     "geo": {
       "value": 8000,
       "unit": "kg",
       "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3",
-      "note": "Requires the GS3 third stage (announced 2026-11-05, not yet flown): up to 8 t on 7x2, 14 t on 9x4. No GEO figure is published for the two-stage vehicle."
+      "note": "Requires GS3 third stage (announced 2026-11-05, not yet flown). 9x4 configuration is 14 t. No GEO figure for the two-stage vehicle."
     },
     "tli": {
       "value": 10000,
       "unit": "kg",
       "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3",
-      "note": "Requires GS3 (not yet flown): up to 10 t on 7x2, 20 t on 9x4. No TLI figure is published for the two-stage vehicle."
+      "note": "Requires GS3 (not yet flown). 9x4 configuration is 20 t. No TLI figure for the two-stage vehicle."
     }
   },
   "ll2_capacity": {

@@ -24,13 +24,13 @@
       "value": 13000,
       "unit": "kg",
       "source_url": "https://rocketlabcorp.com/neutron/",
-      "note": "Rocket Lab currently quotes 13,000 kg (also in its 2026-11-09 release). LL2 leo_capacity is 15,000."
+      "note": null
     },
     "gto": {
       "value": null,
       "unit": "kg",
       "source_url": "https://rocketlabcorp.com/neutron/",
-      "note": "Not published; LL2 also null."
+      "note": "Not published."
     },
     "geo": {
       "value": null,

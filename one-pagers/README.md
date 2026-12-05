@@ -71,10 +71,11 @@ list booked flights. `manifest` stays in the file as background and is not rende
   keep the credit with the URL.
 - `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.
   A non-null `value` needs `source_url`. A null `value` needs `note`. The table shows an em dash for null.
-  It does not fill the cell from Launch Library.
+  It does not fill the cell from Launch Library. `note` is one short context line only (reusable vs
+  expendable, stage caveat, unit ambiguity): do not repeat the cell kilograms or Launch Library's figure.
 - `ll2_capacity` is Launch Library's LEO and GTO snapshot. When it disagrees with a company figure, the page
-  footnotes it. A later launch in the dataset replaces the snapshot with the live row. GEO and TLI are not
-  Launch Library fields.
+  adds `Launch Library: N kg` under the cell. A later launch in the dataset replaces the snapshot with the live
+  row. GEO and TLI are not Launch Library fields.
 - `fairing` drives the Fairing section after the lift table. Dimensions are meters; use `null` when the company
   did not publish a figure. `outer_diameter_m`, `envelope_diameter_m`, `cylinder_height_m`, `total_height_m`, and
   `cone_height_m` are the published scalars. Optional `cylinder_steps` (Neutron stepped cylinder) and

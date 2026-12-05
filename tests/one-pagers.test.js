@@ -27,7 +27,7 @@ function load(data) {
   vm.createContext(sandbox);
   vm.runInContext(SRC + `
     this.__x = {
-      onePagerRoute, modeFromHash, liftCell, renderPage, renderIndex, pagePhoto,
+      onePagerRoute, modeFromHash, liftCell, renderPage, renderIndex, pagePhoto, renderLift,
       fairingDiagramKind, fairingProfilePoints, fairingSymmetricPath,
       fairingLayout, fairingSvg, renderFairing,
     };
@@ -127,8 +127,7 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.equal((html.match(/<table/g) || []).length, 1);
   for (const orbit of ['LEO', 'GTO', 'GEO', 'TLI']) assert.match(html, new RegExp(`>${orbit}<`));
   assert.match(html, /13,000 kg/);
-  assert.match(html, /Launch Library/);
-  assert.match(html, /15,000 kg/);
+  assert.match(html, /Launch Library: 15,000 kg/);
   assert.match(html, /Not published/);
   // Next launch is the first update block, ahead of the dated notes.
   const nextAt = html.indexOf('Next launch');
@@ -231,12 +230,40 @@ test('Rocket 4 footnotes Launch Library only where the figures disagree', () => 
   assert.match(html, /Q1 2027/);
   assert.match(html, /, projected/);
   const table = html.slice(html.indexOf('<table'), html.indexOf('</table>'));
-  assert.match(table, /Launch Library/);
-  assert.match(table, /lists 750 kg/);
+  assert.match(table, /Launch Library: 750 kg/);
   assert.equal((table.match(/Launch Library/g) || []).length, 1);
   assert.match(table, /<th scope="row">GTO<\/th><td>—/);
   assert.doesNotMatch(html, /CONFLICT:/);
   assert.doesNotMatch(html, /DoNotRender/);
+});
+
+test('lift table notes do not repeat the cell or Launch Library kg figures', () => {
+  const pages = loadPages();
+  const {renderLift} = load({meta: {offline: false}, images: [], rockets: {}});
+  const rows = {leo: 'LEO', gto: 'GTO', geo: 'GEO', tli: 'TLI'};
+  for (const page of pages) {
+    const html = renderLift(page);
+    const body = html.slice(html.indexOf('<tbody'));
+    for (const [orbit, label] of Object.entries(rows)) {
+      const cell = page.payloads_kg[orbit];
+      const row = new RegExp(`<th scope="row">${label}</th><td>([\\s\\S]*?)</td>`).exec(body);
+      assert.ok(row, `${page.slug} ${orbit} row`);
+      const td = row[1];
+      if (cell.value != null) {
+        const kg = Number(cell.value).toLocaleString('en-US') + ' kg';
+        const hits = td.match(new RegExp(kg.replace(/,/g, ','), 'g')) || [];
+        assert.equal(hits.length, 1, `${page.slug} ${orbit} cell kg should appear once`);
+      }
+      const ll2 = page.ll2_capacity && page.ll2_capacity[orbit];
+      if (cell.value != null && ll2 != null && Number(cell.value) !== Number(ll2)) {
+        const ll2kg = Number(ll2).toLocaleString('en-US') + ' kg';
+        assert.ok(td.includes(`Launch Library: ${ll2kg}`));
+        const note = cell.note || '';
+        assert.doesNotMatch(note, new RegExp(ll2kg.replace(/,/g, ',')), `${page.slug} ${orbit} note`);
+        assert.doesNotMatch(note, new RegExp(String(ll2)), `${page.slug} ${orbit} note`);
+      }
+    }
+  }
 });
 
 test('fairing diagram kinds match published numbers', () => {

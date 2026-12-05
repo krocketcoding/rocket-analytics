@@ -24,7 +24,7 @@
       "value": 15000,
       "unit": "kg",
       "source_url": "https://payloadspace.com/cowboy-space-reveals-big-iron-data-center-rocket/",
-      "note": "Payload, citing Cowboy, says each vehicle is designed to carry 15,000 kg or more to sun-synchronous orbit. Cowboy's own page gives no payload mass. The upper stage stays in orbit as the satellite (about 15,000 kg, per Space.com), so this is the delivered satellite mass. Design target."
+      "note": "Sun-synchronous orbit (Payload, citing Cowboy); Cowboy's page gives no mass. Upper stage stays in orbit as the satellite (per Space.com). Design target."
     },
     "gto": {
       "value": null,

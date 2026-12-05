@@ -25,13 +25,13 @@
       "value": 2500,
       "unit": "kg",
       "source_url": "https://www.stokespace.com/nova",
-      "note": "Stoke's Pathfinder page says 2,500 kg to LEO. Ars Technica (2026-09-08), quoting CEO Lapsa, says about 3 t fully reusable and up to 7 t expendable. LL2 says 3,000. Nova Block 2 (2029) is 15,000 kg reusable."
+      "note": "Pathfinder; Ars (2026-09-08), quoting CEO Lapsa, cites reusable vs up to 7 t expendable modes. Nova Block 2 (2029) is a separate vehicle."
     },
     "gto": {
       "value": null,
       "unit": "kg",
       "source_url": "https://www.stokespace.com/nova",
-      "note": "No Pathfinder GTO figure from Stoke. LL2's 2,500 kg GTO is unsupported and looks like the LEO number. Block 2 is 4,000 kg to GTO (https://www.stokespace.com/nova-block-2)."
+      "note": "No Pathfinder GTO from Stoke. LL2 GTO figure looks unsupported (likely the LEO number). Block 2 is a separate vehicle."
     },
     "geo": {
       "value": null,
