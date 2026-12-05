@@ -153,14 +153,13 @@ function statusPill(page) {
 // first_launch.label is the researched phrase ("Jan 16, 2025",
 // "Late 2026 (likely 2027)"). An actual debut is just that phrase.
 // A projected one adds the word, because the index would otherwise
-// read a company target as a date that already happened. The label
-// is the citation: cite() links it online and leaves the words once
-// the offline bundle has stripped source_url. withSep is the index,
-// where the line sits on the same row as the rocket name.
-function firstLaunchLine(page, withSep) {
+// read a company target as a date that already happened. On the
+// rocket report, cite() links the label; the Updates index shows plain
+// text so the row link stays the only interactive control there.
+function firstLaunchLine(page, withSep, plainLabel) {
   const f = page && page.first_launch;
   if (!f || !f.label) return '';
-  const when = cite(f.label, f.source_url);
+  const when = plainLabel ? esc(f.label) : cite(f.label, f.source_url);
   const projected = f.kind === 'projected' ? ', projected' : '';
   const sep = withSep ? '· ' : '';
   return `<span class="op-debut">${sep}First launch ${when}${projected}</span>`;
@@ -526,7 +525,7 @@ function renderPage(page) {
 
 function renderIndex() {
   const cards = pageList().map(p => {
-    const debut = firstLaunchLine(p, true);
+    const debut = firstLaunchLine(p, true, true);
     return `<li class="op-index-item">
     <a class="op-index-row" href="#/one-pagers/${esc(p.slug)}">
       <span class="op-index-name">${esc(p.name || '')}</span>
