@@ -1610,15 +1610,15 @@ tbody tr[data-set]:focus-visible {
 .op-fairing-fig {
   margin: 0.5rem 0 0.75rem;
   max-width: 100%;
-  overflow: hidden;
 }
 
 .op-fairing-svg {
   display: block;
   height: auto;
   margin: 0 auto;
+  max-height: 360px;
   max-width: 100%;
-  width: 100%;
+  width: auto;
 }
 
 .op-fairing-env {
@@ -1629,16 +1629,14 @@ tbody tr[data-set]:focus-visible {
 
 .op-fairing-shell {
   fill: none;
-  opacity: 0.45;
   stroke: var(--muted);
-  stroke-dasharray: 4 3;
-  stroke-width: 1.2;
+  stroke-width: 1.35;
 }
 
-.op-fairing-outer-path {
-  fill: color-mix(in srgb, var(--muted) 10%, transparent);
+.op-fairing-split {
   stroke: var(--muted);
-  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  stroke-width: 1;
 }
 
 .op-fairing-dim line {
@@ -1652,8 +1650,8 @@ tbody tr[data-set]:focus-visible {
   text-anchor: middle;
 }
 
-.op-fairing-dim-vert .op-fairing-dim-label {
-  text-anchor: end;
+.op-fairing-dim-label-right {
+  text-anchor: start;
 }
 
 .op-fairing-caption {
