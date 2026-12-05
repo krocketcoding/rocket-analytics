@@ -3,8 +3,8 @@
   "company": "Rocket Lab",
   "slug": "neutron",
   "ll2_id": 476,
-  "status": "in development (Stage 1 tank rebuild; Stage 2 and thrust module at LC-3)",
-  "updated": "2026-11-29",
+  "status": "in development (Stage 1 tank being assembled for hydrostatic testing; Stage 2 and thrust module at LC-3)",
+  "updated": "2026-12-05",
   "first_launch": {
     "label": "2027 (no date yet)",
     "kind": "projected",
@@ -68,8 +68,14 @@
     "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
     "note": "No payload has been named for flight 1. Rocket Lab will set a date only after Stage 1 hydrostatic and cryogenic tests, which it expects to finish in Q1 2027."
   },
-  "take": "Neutron is sold out before it flies, but Stage 1 is the critical path. The Stage 1 tank ruptured in qualification in January, and a rebuilt forward dome then showed voids, pushing first launch to 2027 with no date until Stage 1 passes testing (Q1 2027 at the earliest). Rocket Lab lists Stage 2, the fairing, the engine and LC-3 as qualified or complete.",
+  "take": "Neutron is sold out before it flies, and Stage 1 is still the critical path. The replacement forward dome has now passed post-cure inspection and is being joined to the tank's forward assembly, with mid and aft assemblies being readied for lift-and-stack and hydrostatic testing next. First launch remains 2027, with no date until those Stage 1 tests are done, which Rocket Lab expects to finish in the first quarter of 2027. Stage 2, the fairing, the engine, and LC-3 are listed as qualified or complete.",
   "updates": [
+    {
+      "date": "2026-12-03",
+      "text": "The replacement Stage 1 forward dome passed its post-cure inspection and is being joined to the forward assembly. Rocket Lab said it is finishing the mid and aft assemblies for lift-and-stack, and that all three assemblies together will complete the Stage 1 tank structure. No new first-launch date was given.",
+      "source_url": "https://x.com/RocketLab/status/2128603397821706548",
+      "source_label": "Rocket Lab"
+    },
     {
       "date": "2026-11-10",
       "text": "The Pentagon's Office of Strategic Capital made a conditional $150M loan commitment to scale Neutron production, processing and sea recovery.",
@@ -181,10 +187,10 @@
   ],
   "manifest_total": 16,
   "manifest_total_source": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
-  "manifest_total_note": "As of 2026-11-09: 8 named Q3 bookings plus 8 earlier bookings that Rocket Lab has not itemized. Prior public announcements account for 3 of those 8 (confidential operator x2, AFRL REGAL x1). No newer count was found as of 2026-11-29.",
+  "manifest_total_note": "As of 2026-11-09: 8 named Q3 bookings plus 8 earlier bookings that Rocket Lab has not itemized. Prior public announcements account for 3 of those 8 (confidential operator x2, AFRL REGAL x1). No newer count was found as of 2026-12-05.",
   "demand_analysis": [
     {
-      "text": "Rocket Lab's own count, from Nov 9, 2026, is a Neutron backlog of 16 missions. Eight of them were signed in Q3 for more than $515M across five customers: ICEYE (3, from late 2028), Muon Space (2, in 2029 and 2030), Starcloud (1, 2029), Kepler Communications (1) and the U.S. Space Force SB-AMTI program (1). The other 8 have not been itemized. Earlier public announcements account for only 3 of those 8: two launches for a still-confidential constellation operator (Nov 2024, ) and an AFRL REGAL cargo flight (May 2025, ). That leaves roughly 5 with no public customer. No newer count was found as of Nov 29.",
+      "text": "Rocket Lab's own count, from Nov 9, 2026, is a Neutron backlog of 16 missions. Eight of them were signed in Q3 for more than $515M across five customers: ICEYE (3, from late 2028), Muon Space (2, in 2029 and 2030), Starcloud (1, 2029), Kepler Communications (1) and the U.S. Space Force SB-AMTI program (1). The other 8 have not been itemized. Earlier public announcements account for only 3 of those 8: two launches for a still-confidential constellation operator (Nov 2024) and an AFRL REGAL cargo flight (May 2025). That leaves roughly 5 with no public customer. No newer count was found as of 2026-12-05.",
       "source_urls": [
         "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
         "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-signs-multi-launch-contract-neutron-confidential",
@@ -206,6 +212,10 @@
     }
   ],
   "sources": [
+    {
+      "label": "x.com",
+      "url": "https://x.com/RocketLab/status/2128603397821706548"
+    },
     {
       "label": "www.techtimes.com",
       "url": "https://www.techtimes.com/articles/330465/20261111/rocket-lab-stoke-space-secure-pentagon-loans-strengthen-americas-space-launch-industry.htm"

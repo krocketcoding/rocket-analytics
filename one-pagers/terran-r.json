@@ -3,8 +3,8 @@
   "company": "Relativity Space",
   "slug": "terran-r",
   "ll2_id": 482,
-  "status": "in development (flight-1 integration and stage testing)",
-  "updated": "2026-11-29",
+  "status": "in development (Stage 1 mated and headed to Stennis; Stage 2 mission-duty-cycle test complete)",
+  "updated": "2026-12-05",
   "first_launch": {
     "label": "Late 2026 (likely 2027)",
     "kind": "projected",
@@ -57,19 +57,31 @@
     "source_url": "https://www.relativityspace.com/terran-r",
     "note": "No flight-1 payload has been named. LL2's earliest Terran R entry is Intelsat-1, NET 2027 (year precision), from LC-16 (LL2 id 2e37a196-f5f8-4496-96ae-63f4b6b27912), but it is not labeled as the maiden flight."
   },
-  "take": "Of the three unflown vehicles, Terran R has the most finished hardware. All flight-1 primary structures are qualified, Stage 2 has run a full 400+ second mission-duty-cycle burn, and all 13 Aeon R engines are integrated. Relativity still says 'late 2026', but booster mating, a Stage 1 hot fire and LC-16 work were still outstanding in mid-November, so a 2027 debut is the realistic read.",
+  "take": "Of the unflown vehicles, Terran R still has the most finished hardware. Stage 2 has closed its first integrated test campaign with a 420-second mission-duty-cycle burn at Stennis, and the flight-1 first stage is now mated with all 13 Aeon R engines and bound for Stennis. Relativity still says first launch is late 2026, but the Stage 1 hot fire, shipping, and pad assembly remain, so a 2027 debut is the realistic read.",
   "updates": [
+    {
+      "date": "2026-12-03",
+      "text": "Stage 2 completed a 420-second mission-duty-cycle test at NASA Stennis on the A2 stand: a full-duration burn, coast, and igniter hotfire, on the first attempt with no aborts. Relativity said the test closes the first integrated stage test campaign (two cryogenic proof tests, two wet dress rehearsals, and two full-duration hotfires).",
+      "source_url": "https://www.relativityspace.com/press-release/s2mdc",
+      "source_label": "Relativity Space"
+    },
+    {
+      "date": "2026-11-25",
+      "text": "Relativity finished mating Terran R's first stage, with all 13 Aeon R engines, calling it the largest integrated piece of hardware in the program, and said the booster is headed to NASA Stennis for testing. No date was given for the Stage 1 hot fire.",
+      "source_url": "https://thetechsignal.co/2026/11/26/relativity-terran-r-first-stage-mated/",
+      "source_label": "The Tech Signal, citing Relativity"
+    },
+    {
+      "date": "2026-11-23",
+      "text": "Space Florida's Investment Committee recommended completing negotiations with Relativity (Project Forge) on a 30-year sublease, with renewal options, for 200-plus acres at Kennedy Space Center's Block 6. Florida Today, which Relativity did not comment to, reported an initial $565 million expansion phase projected to create 590 jobs. The Space Florida board is scheduled to vote on December 10, 2026; as of this research the vote had not been held.",
+      "source_url": "https://www.tcpalm.com/story/tech/science/space/2026/11/30/relativity-space-stoke-space-prepping-to-launch-rockets-from-florida-top-321-launch-space-newsletter/93015145007/",
+      "source_label": "Florida Today"
+    },
     {
       "date": "2026-11-16",
       "text": "October update: the thrust structure with all 13 Aeon R engines went through breakover and is being mated to Stage 1. The interstage finished protoflight testing, which completes structural testing of all flight-1 primary structures. Stage 2 ran a 10 s hot fire on Stennis A2. LC-16 launch-table framing and the lightning towers are done.",
       "source_url": "https://www.relativityspace.com/press-release/2026/11/16/october-2026-company-update",
       "source_label": "Relativity Space"
-    },
-    {
-      "date": "2026-11-16",
-      "text": "Stage 2 then completed a 400+ second mission-duty-cycle burn and coast, including an igniter hot fire, on its first attempt.",
-      "source_url": "https://scibeat.com/articles/relativity-completes-400-plus-second-terran-r-second-stage-hot-fire",
-      "source_label": "SciBeat, citing Relativity"
     },
     {
       "date": "2026-11-07",
@@ -142,16 +154,17 @@
   "manifest_total_source": "Relativity publishes no mission count. Its site claims 'more than $3 billion in launch service agreements': https://www.relativityspace.com/terran-r",
   "demand_analysis": [
     {
-      "text": "Relativity gives no mission count. Its only backlog figure is 'more than $3 billion in launch service agreements'. Named demand includes multi-launch GEO/MEO deals with Intelsat and SES (the SES deal was expanded in Nov 2025 with an undisclosed number of launches: ), NASA's Aeolus Mars orbiter for 2028 (which Relativity is also building), and an Impulse Space Helios/lander Moon Base mission from 2028. Press reports also cite OneWeb/Eutelsat and government customers, but no individual missions are disclosed. Most of the $3B therefore cannot be tied to specific flights, and no pricing is public.",
+      "text": "Relativity gives no mission count. Its only backlog figure is 'more than $3 billion in launch service agreements'. Named demand includes multi-launch GEO/MEO deals with Intelsat and SES (the SES deal was expanded in Nov 2025 with an undisclosed number of launches), NASA's Aeolus Mars orbiter for 2028 (which Relativity is also building), and an Impulse Space Helios/lander Moon Base mission from 2028. Press reports also cite OneWeb/Eutelsat and government customers, but no individual missions are disclosed. Most of the $3B therefore cannot be tied to specific flights, and no pricing is public. Space Florida's investment committee has recommended a 30-year KSC sublease for a $565 million expansion phase, with a board vote still pending as of 5 December.",
       "source_urls": [
         "https://www.relativityspace.com/terran-r",
         "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp",
         "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/",
-        "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm"
+        "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm",
+        "https://www.tcpalm.com/story/tech/science/space/2026/11/30/relativity-space-stoke-space-prepping-to-launch-rockets-from-florida-top-321-launch-space-newsletter/93015145007/"
       ]
     },
     {
-      "text": "On timing, the company still says first launch is 'late 2026', but none of its named customer missions is dated earlier than 2027 (Intelsat-1, per LL2) or 2028 (Aeolus, Impulse). That gives Relativity a demo-flight cushion. The exception is Aeolus, which is tied to a fixed 2028 Mars window and will be a hard schedule test.",
+      "text": "On timing, Stage 1 is now mated and headed to test, but the company still says first launch is 'late 2026'. None of its named customer missions is dated earlier than 2027 (Intelsat-1, per Launch Library) or 2028 (Aeolus, Impulse). That gives Relativity a demo-flight cushion. The exception is Aeolus, which is tied to a fixed 2028 Mars window and will be a hard schedule test.",
       "source_urls": [
         "https://www.relativityspace.com/terran-r"
       ]
@@ -167,10 +180,6 @@
     {
       "label": "www.relativityspace.com",
       "url": "https://www.relativityspace.com/press-release/2026/11/16/october-2026-company-update"
-    },
-    {
-      "label": "scibeat.com",
-      "url": "https://scibeat.com/articles/relativity-completes-400-plus-second-terran-r-second-stage-hot-fire"
     },
     {
       "label": "www.nasa.gov",
@@ -199,6 +208,18 @@
     {
       "label": "ll.thespacedevs.com",
       "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/482/"
+    },
+    {
+      "label": "www.relativityspace.com",
+      "url": "https://www.relativityspace.com/press-release/s2mdc"
+    },
+    {
+      "label": "thetechsignal.co",
+      "url": "https://thetechsignal.co/2026/11/26/relativity-terran-r-first-stage-mated/"
+    },
+    {
+      "label": "www.tcpalm.com",
+      "url": "https://www.tcpalm.com/story/tech/science/space/2026/11/30/relativity-space-stoke-space-prepping-to-launch-rockets-from-florida-top-321-launch-space-newsletter/93015145007/"
     }
   ],
   "order": 2,

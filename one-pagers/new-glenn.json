@@ -4,7 +4,7 @@
   "slug": "new-glenn",
   "ll2_id": 138,
   "status": "limited operations (awaiting return to flight after May 2026 pad explosion)",
-  "updated": "2026-11-29",
+  "updated": "2026-12-05",
   "first_launch": {
     "label": "Jan 16, 2025",
     "kind": "actual",
@@ -32,7 +32,7 @@
       "value": 45000,
       "unit": "kg",
       "source_url": "https://www.blueorigin.com/new-glenn",
-      "note": "7x2 configuration."
+      "note": "7x2 configuration. The 9x4 variant, not yet flown, is rated over 70 metric tons to LEO."
     },
     "gto": {
       "value": 13000,
@@ -67,10 +67,28 @@
     "status": "To Be Determined",
     "ll2_launch_id": "a5e81552-ecdd-4d89-b6bd-b594e22ca891",
     "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
-    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC (https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html). Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1."
+    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC (https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html). Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January (https://www.usatoday.com/story/tech/space/2026/12/02/blue-origin-new-glenn-2027-flight-explosion/93030146007/)."
   },
-  "take": "New Glenn has reached orbit and recovered and reflown a booster, but 2026 went badly. NG-3 left AST SpaceMobile's BlueBird 7 in an unusable orbit after a BE-3U thrust shortfall, and on May 28 a hot-fire explosion wrecked LC-36. Return to flight is now targeted for January 2027, and a large backlog is waiting behind it. GS3 and Northstar are long-range upgrades; in the near term, the thing to watch is how fast New Glenn can fly from one rebuilt pad.",
+  "take": "New Glenn has reached orbit and recovered and reflown a booster, but 2026 went badly: NG-3 left AST SpaceMobile's BlueBird 7 in an unusable orbit, and a May 28 hot-fire explosion wrecked LC-36. Return to flight is still targeted for January 2027. In early December the second stage passed its first acceptance hotfire at Stennis, and Amazon Leo booked 120 more New Glenn flights from 2029, including the first 9x4 missions. The near-term test is still cadence from one rebuilt pad; the book is no longer the question.",
   "updates": [
+    {
+      "date": "2026-12-04",
+      "text": "New Glenn's second stage completed its first hotfire acceptance test at the B-2 position of the Thad Cochran Test Stand at NASA Stennis. Blue Origin said the tanks were filled and pressurized, the two BE-3U engines were ignited, and the test met its pre-launch objectives. The next GS2 is already at Stennis, another is in transit, and 11 are in production. CEO Dave Limp said the engines fired for 15 seconds at a peak thrust of 175k, as reported by SciBeat, and that earlier in the week a BE-3U set a program record with a 1,004-second hotfire in Huntsville at its 150,000-pound-thrust low-power setting.",
+      "source_url": "https://www.blueorigin.com/news/new-glenn-second-stage-completes-first-hotfire-at-stennis",
+      "source_label": "Blue Origin"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "Amazon Leo ordered 120 incremental New Glenn launches beginning in 2029, making Amazon the first New Glenn 9x4 customer. Amazon said the flights are on top of 24 New Glenn launches already on contract, split as 50 on 7x2 and 70 on 9x4, with enough capacity for more than 5,000 next-generation satellites. The agreement includes a new Cape Canaveral pad for Leo missions on 9x4 and expanded production and recovery infrastructure. Blue Origin listed an 8.7-meter 9x4 fairing with 29,000 cubic feet of payload volume.",
+      "source_url": "https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches",
+      "source_label": "Blue Origin"
+    },
+    {
+      "date": "2026-09-01",
+      "text": "NASA selected Blue Origin for the Mars Telecommunications Network, a firm-fixed-price contract with a maximum potential value of about $700 million to design, develop, integrate, launch, and operate the network, delivering an orbiter to NASA no later than December 31, 2028. NASA did not name the rocket. Launch Library lists a New Glenn mission for the orbiter in the fourth quarter of 2028.",
+      "source_url": "https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-mars-telecommunications-network-provider/",
+      "source_label": "NASA"
+    },
     {
       "date": "2026-11-25",
       "text": "EnduroSat booked two dedicated New Glenn 7x2 launches for its customers. The first is scheduled for 2029.",
@@ -139,10 +157,10 @@
     },
     {
       "customer": "Amazon (Amazon Leo)",
-      "mission": "LN-01 (48 sats); LN-02 also listed for 2027",
+      "mission": "LN-01 (48 sats); LN-02 through LN-24",
       "net": "2027",
       "net_precision": "Year",
-      "notes": "Planned for 2026-06-04 before the explosion",
+      "notes": "LN-01 at 2027 (year) per LL2; LN-02 through LN-24 listed by LL2 at 2029 (decade precision). Planned for 2026-06-04 before the explosion for LN-01.",
       "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed"
     },
     {
@@ -202,6 +220,22 @@
       "source_url": "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3"
     },
     {
+      "customer": "NASA / Blue Origin",
+      "mission": "Mars Telecommunications Network / Mars Telecommunications Orbiter",
+      "net": "2028-Q4",
+      "net_precision": "Quarter",
+      "notes": "NASA contract includes launch but does not name the rocket; LL2 lists New Glenn Q4 2028.",
+      "source_url": "https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-mars-telecommunications-network-provider/"
+    },
+    {
+      "customer": "Amazon (Amazon Leo)",
+      "mission": "120 incremental launches (50 on 7x2, 70 on 9x4); first 9x4 customer",
+      "net": "2029",
+      "net_precision": "Year",
+      "notes": "Announced 2026-12-03; not in LL2's 31-launch pending count.",
+      "source_url": "https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches"
+    },
+    {
       "customer": "Google",
       "mission": "Project Suncatcher",
       "net": "2029-Q1",
@@ -235,28 +269,34 @@
     }
   ],
   "manifest_total": null,
-  "manifest_total_source": "Blue Origin publishes no backlog count. LL2 lists 31 pending New Glenn launches: https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
+  "manifest_total_source": "Blue Origin publishes no backlog count. LL2 lists 31 pending New Glenn launches as of December 2026; that count does not include Amazon's 120 incremental flights announced 2026-12-03: https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
   "demand_analysis": [
     {
-      "text": "Blue Origin does not publish a backlog count. LL2 lists 31 pending New Glenn launches. Nearly all named demand is anchored by a handful of large customers: Amazon Leo (48 satellites per launch), AST SpaceMobile (BlueBird Block 2), NASA lunar work (Blue Moon MK1 CLPS landings including VIPER and PROMISE, the Artemis MK2 demo, and Nov 2026 VADR Moon Base orders), and national security work (an NRO Lane 1 task order). NASA Moon Base orders and the New Glenn launch list are secondary sources for the NRO and AST slots.",
+      "text": "Blue Origin still publishes no backlog count. Launch Library lists 31 pending New Glenn launches and does not yet include Amazon's 120 incremental flights announced on December 3. Named demand is now dominated by Amazon Leo: 24 launches already on contract plus 120 incremental flights from 2029 (50 on 7x2 and 70 on 9x4, the first 9x4 customer), with enough capacity for more than 5,000 next-generation satellites. Other large customers remain AST SpaceMobile (BlueBird Block 2), NASA lunar work (Blue Moon MK1 CLPS landings including VIPER and PROMISE, the Artemis MK2 demo, and November 2026 VADR Moon Base orders), and national security work (an NRO Lane 1 task order). NASA also selected Blue Origin in September to design, develop, integrate, launch, and operate the Mars Telecommunications Network under a contract with a maximum potential value of about $700 million and a delivery date no later than December 31, 2028; NASA did not name the rocket, and Launch Library lists it as a New Glenn mission in the fourth quarter of 2028.",
       "source_urls": [
         "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
+        "https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches",
+        "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal",
         "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/",
+        "https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-mars-telecommunications-network-provider/",
         "https://en.wikipedia.org/wiki/List_of_New_Glenn_launches"
       ]
     },
     {
-      "text": "New commercial demand kept arriving during the grounding. Google booked Project Suncatcher for Q1 2029, EnduroSat booked two 7x2 flights from 2029, and an unnamed government customer booked a 2028 GS3 cislunar flight. Blue Origin has not published prices.",
+      "text": "Other commercial demand continued during the grounding and after it. Google booked Project Suncatcher for the first quarter of 2029, EnduroSat booked two 7x2 flights from 2029, and an unnamed government customer booked a 2028 GS3 cislunar flight. Blue Origin has not published prices. For 9x4, Blue Origin previously rated the vehicle at over 70 metric tons to LEO, and the December order also covers a new Cape pad for Leo missions on 9x4 plus added production and recovery hardware, including a plant Blue Origin says can build up to 150 second stages a year.",
       "source_urls": [
         "https://blog.google/innovation-and-ai/models-and-research/google-research/blue-origin-project-suncatcher-partnership/",
         "https://www.blueorigin.com/news/endurosat-signs-multi-launch-agreement",
-        "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3"
+        "https://www.blueorigin.com/news/new-glenn-expands-reach-with-gs3",
+        "https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches",
+        "https://www.blueorigin.com/news/new-glenn-upgraded-engines-subcooled-components-drive-enhanced-performance"
       ]
     },
     {
-      "text": "The constraint is supply, not demand. The vehicle has flown 3 times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and all of them depend on a single rebuilt pad, LC-36. Expect 2027 dates to slide unless cadence ramps quickly.",
+      "text": "The constraint is still supply, not demand. The vehicle has flown three times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and they depend on a single rebuilt pad, LC-36. The December second-stage hotfire at Stennis is progress on the hardware that failed in April, but 2027 dates should still be expected to slide unless cadence ramps quickly. Amazon's 120 new flights do not start until 2029.",
       "source_urls": [
-        "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html"
+        "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
+        "https://www.blueorigin.com/news/new-glenn-second-stage-completes-first-hotfire-at-stennis"
       ]
     }
   ],
@@ -304,6 +344,38 @@
     {
       "label": "ll.thespacedevs.com",
       "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/138/"
+    },
+    {
+      "label": "www.blueorigin.com",
+      "url": "https://www.blueorigin.com/news/new-glenn-second-stage-completes-first-hotfire-at-stennis"
+    },
+    {
+      "label": "scibeat.com",
+      "url": "https://scibeat.com/articles/blue-origin-fires-first-new-glenn-second-stage-on-saturn-v-era-stand"
+    },
+    {
+      "label": "www.blueorigin.com",
+      "url": "https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches"
+    },
+    {
+      "label": "www.aboutamazon.com",
+      "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal"
+    },
+    {
+      "label": "www.nasa.gov",
+      "url": "https://www.nasa.gov/news-release/nasa-selects-blue-origin-as-mars-telecommunications-network-provider/"
+    },
+    {
+      "label": "www.blueorigin.com",
+      "url": "https://www.blueorigin.com/mars-telecommunications-orbiter"
+    },
+    {
+      "label": "www.usatoday.com",
+      "url": "https://www.usatoday.com/story/tech/space/2026/12/02/blue-origin-new-glenn-2027-flight-explosion/93030146007/"
+    },
+    {
+      "label": "www.blueorigin.com",
+      "url": "https://www.blueorigin.com/news/new-glenn-upgraded-engines-subcooled-components-drive-enhanced-performance"
     }
   ],
   "order": 1,
@@ -315,7 +387,7 @@
     "total_height_m": 18.5,
     "cone_height_m": null,
     "generic_cone": true,
-    "caption": "Usable envelope from the October 2018 Payload User's Guide (Rev C); Blue Origin's current guide is on request. The website cites a 7 m fairing shell only.",
+    "caption": "Usable envelope from the October 2018 Payload User's Guide (Rev C); Blue Origin's current guide is on request. The website cites a 7 m fairing shell only. New Glenn 9x4 uses a separate 8.7-meter fairing with 29,000 cubic feet of payload volume, and no interior envelope for that fairing has been published (Blue Origin, 3 December 2026 Amazon Leo announcement).",
     "as_of": "2026-12-05",
     "sources": [
       {
