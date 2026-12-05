@@ -200,8 +200,7 @@ function renderLift(page) {
     const kg = cell.value == null ? '—' : esc(num(cell.value, 'kg'));
     const note = cell.note ? `<div class="op-note">${esc(cell.note)}</div>` : '';
     const diff = cell.differs
-      ? `<div class="op-note">${cite('Launch Library', ll2FootnoteUrl(page))}` +
-        ` lists ${esc(num(cell.ll2, 'kg'))}.</div>`
+      ? `<div class="op-note">Launch Library: ${esc(num(cell.ll2, 'kg'))}</div>`
       : '';
     const source = cell.fromCompany ? liftSource(cell.sourceUrl) : '—';
     return `<tr><th scope="row">${label}</th><td>${kg}${note}${diff}</td><td>${source}</td></tr>`;

@@ -22,13 +22,13 @@
       "value": 23500,
       "unit": "kg",
       "source_url": "https://www.relativityspace.com/terran-r",
-      "note": "Relativity: 23,500 kg reusable (downrange landing) and 33,500 kg expendable. LL2 leo_capacity is 20,000."
+      "note": "Reusable (downrange landing); 33,500 kg expendable."
     },
     "gto": {
       "value": 5500,
       "unit": "kg",
       "source_url": "https://www.relativityspace.com/terran-r",
-      "note": "Relativity: 5,500 kg reusable (downrange landing). LL2 gto_capacity is null."
+      "note": "Reusable (downrange landing)."
     },
     "geo": {
       "value": null,

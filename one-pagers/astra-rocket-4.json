@@ -27,7 +27,7 @@
       "value": 1000,
       "unit": "kg",
       "source_url": "https://astra.com/launch-services",
-      "note": "Astra: 1 tonne is the target payload capacity to mid-inclination LEO over the product's lifecycle. LL2 lists 750 kg. Astra's 2023 plan was about 600 kg (Chris Kemp, Ars Technica, 2023-08-21)."
+      "note": "Mid-inclination LEO target over the product lifecycle. Astra's 2023 plan was about 600 kg (Chris Kemp, Ars Technica, 2023-08-21)."
     },
     "gto": {
       "value": null,

@@ -24,7 +24,7 @@
       "value": 20000,
       "unit": "kg",
       "source_url": "https://ast-science.com/blacklift/",
-      "note": "AST: a 20-ton rocket, up to five stacked BlueBirds per launch. CEO Avellan said the design target is a 550 km orbit. AST does not say metric or short ton; Space.com reports 20 tons to LEO. Design target, not demonstrated."
+      "note": "Up to five stacked BlueBirds per launch; CEO Avellan cites a 550 km design orbit. Metric vs short ton not stated. Design target, not demonstrated."
     },
     "gto": {
       "value": null,
