@@ -164,16 +164,27 @@ def _validate(page, path):
         if not isinstance(update, dict) or not update.get("date") or not update.get("text"):
             raise ValueError(f"{path.name}: updates[{i}] needs date and text")
         _https(update.get("source_url"), path, f"updates[{i}].source_url")
-    # Prose paragraphs. Citations are inline https URLs, not a separate
-    # source_url on each paragraph, because one paragraph often cites
-    # several pages. manifest is intentionally not checked: the page
-    # never renders it.
+    # Prose paragraphs. Each entry is a string or {text, source_urls[]}.
+    # Several https citations per paragraph are normal; they render as
+    # icon links, not inline URLs. manifest is intentionally not checked.
     analysis = page.get("demand_analysis")
     if not isinstance(analysis, list) or not analysis:
         raise ValueError(f"{path.name}: demand_analysis must be a non-empty list of paragraphs")
     for i, para in enumerate(analysis):
-        if not isinstance(para, str) or not para.strip():
-            raise ValueError(f"{path.name}: demand_analysis[{i}] must be a paragraph")
+        if isinstance(para, str):
+            if not para.strip():
+                raise ValueError(f"{path.name}: demand_analysis[{i}] must be a paragraph")
+            continue
+        if not isinstance(para, dict) or not str(para.get("text") or "").strip():
+            raise ValueError(f"{path.name}: demand_analysis[{i}] needs text")
+        urls = para.get("source_urls")
+        if urls is not None:
+            if not isinstance(urls, list):
+                raise ValueError(f"{path.name}: demand_analysis[{i}].source_urls must be a list")
+            for j, url in enumerate(urls):
+                _https(url, path, f"demand_analysis[{i}].source_urls[{j}]")
+        if para.get("source_url"):
+            _https(para.get("source_url"), path, f"demand_analysis[{i}].source_url")
 
 
 def load_pages():

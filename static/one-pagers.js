@@ -166,10 +166,18 @@ function firstLaunchLine(page, withSep) {
   return `<span class="op-debut">${sep}First launch ${when}${projected}</span>`;
 }
 
-// Demand paragraphs cite by pasting https URLs into the sentence.
-function linkify(text) {
-  return String(text || '').split(/(https?:\/\/[^\s)]+)/)
-    .map((part, i) => i % 2 ? cite(part, part) : esc(part)).join('');
+function demandSources(para) {
+  if (!para || typeof para !== 'object') return '';
+  const urls = Array.isArray(para.source_urls) ? para.source_urls
+    : (para.source_url ? [para.source_url] : []);
+  return urls.map(u => liftSource(u)).join(' ');
+}
+
+function renderDemandPara(p) {
+  if (typeof p === 'string') return `<p>${esc(p)}</p>`;
+  const icons = demandSources(p);
+  const tail = icons ? ` ${icons}` : '';
+  return `<p>${esc(p.text || '')}${tail}</p>`;
 }
 
 // External-link mark for the lift table's Source column. The column
@@ -325,13 +333,16 @@ function fairingDimHoriz(x1, x2, y, label) {
   </g>`;
 }
 
-function fairingDimVert(x, yBot, yTop, label) {
+function fairingDimVert(x, yBot, yTop, label, side) {
   const my = (yBot + yTop) / 2;
+  const right = side !== 'left';
+  const tx = right ? x + 4 : x - 4;
+  const anchor = right ? 'op-fairing-dim-label-right' : 'op-fairing-dim-label-left';
   return `<g class="op-fairing-dim op-fairing-dim-vert">
     <line x1="${x}" y1="${yBot}" x2="${x}" y2="${yTop}"/>
     <line x1="${x - 3}" y1="${yBot}" x2="${x + 3}" y2="${yBot}"/>
     <line x1="${x - 3}" y1="${yTop}" x2="${x + 3}" y2="${yTop}"/>
-    <text x="${x + 4}" y="${my + 4}" class="op-fairing-dim-label op-fairing-dim-label-right">${esc(label)}</text>
+    <text x="${tx}" y="${my + 4}" class="op-fairing-dim-label ${anchor}">${esc(label)}</text>
   </g>`;
 }
 
@@ -361,24 +372,29 @@ function fairingLayout(f, kind) {
   const scale = Math.min(drawW / (2 * maxR), 190 / total);
   const bodyW = 2 * maxR * scale;
   const bodyH = total * scale;
-  const cx = padL + maxR * scale;
   const toY = y => padT + (total - y) * scale;
+  let padL2 = padL;
   if (kind === 'envelope') {
     const envR = Number(f.envelope_diameter_m) / 2 * scale;
-    const xH = cx + envR + 34;
+    const cx0 = padL + maxR * scale;
+    const xH = cx0 + envR + 34;
     const heightLbl = `Height ${fmtMeters(total)}`;
     const cylLbl = f.cylinder_height_m != null ? `Cylinder ${fmtMeters(f.cylinder_height_m)}` : '';
-    const dimRight = f.cylinder_height_m != null
-      ? xH + 16 + 4 + fairingLabelWidth(cylLbl)
-      : xH + 4 + fairingLabelWidth(heightLbl);
+    if (f.cylinder_height_m != null) {
+      // Cylinder dim sits left of the envelope; pad so its label clears the edge.
+      const need = 46 + envR + fairingLabelWidth(cylLbl) + 8 - maxR * scale;
+      padL2 = Math.max(padL, need);
+    }
+    const dimRight = xH + 4 + fairingLabelWidth(heightLbl);
     padR = Math.max(padR, dimRight - (padL + bodyW) + 14);
   }
   const xDimY = toY(0) + 28;
   const padBneed = xDimY + 18 - (padT + bodyH);
   const padB2 = Math.max(padB, padBneed + 10);
-  const vw = padL + bodyW + padR;
+  const cx2 = padL2 + maxR * scale;
+  const vw = padL2 + bodyW + padR;
   const vh = padT + bodyH + padB2;
-  return {envPts, shellPts, total, maxR, scale, vw, vh, cx, toY, padL, padR, padT, padB: padB2, bodyH};
+  return {envPts, shellPts, total, maxR, scale, vw, vh, cx: cx2, toY, padL: padL2, padR, padT, padB: padB2, bodyH};
 }
 
 function fairingSvg(f) {
@@ -401,10 +417,10 @@ function fairingSvg(f) {
     dims.push(fairingDimHoriz(cx - r, cx + r, xDimY,
       `Envelope Ø ${fmtMeters(f.envelope_diameter_m)}`));
     const xH = cx + r + 34;
-    dims.push(fairingDimVert(xH, yBase, yTop, `Height ${fmtMeters(total)}`));
+    dims.push(fairingDimVert(xH, yBase, yTop, `Height ${fmtMeters(total)}`, 'right'));
     if (f.cylinder_height_m != null) {
-      dims.push(fairingDimVert(xH + 16, yBase, toY(f.cylinder_height_m),
-        `Cylinder ${fmtMeters(f.cylinder_height_m)}`));
+      dims.push(fairingDimVert(cx - r - 34, yBase, toY(f.cylinder_height_m),
+        `Cylinder ${fmtMeters(f.cylinder_height_m)}`, 'left'));
     }
   } else {
     const od = Number(f.outer_diameter_m);
@@ -475,9 +491,7 @@ function renderDemand(page) {
   // Strings are the research paragraphs. Objects are the older
   // {text, source_url} shape, still accepted so a one-field edit works.
   const paras = page.demand_analysis || page.demand || [];
-  const html = paras.map(p => typeof p === 'string'
-    ? `<p>${linkify(p)}</p>`
-    : `<p>${linkify(p.text || '')} ${cite('Source', p.source_url)}</p>`).join('');
+  const html = paras.map(renderDemandPara).join('');
   return `<h3>Market demand</h3><div class="op-prose">${html}</div>`;
 }
 
@@ -493,7 +507,7 @@ function renderPage(page) {
   const updated = page.updated ? `<p class="update-meta">Page updated ${fmtDay(page.updated)}</p>` : '';
   const debut = firstLaunchLine(page);
   return `<article class="op">
-    <p class="op-nav"><a href="#/one-pagers">Updates</a></p>
+    <p class="op-nav"><a class="op-back" href="#/one-pagers" aria-label="Back to rocket list">← Back</a></p>
     ${img}
     ${credit}
     <h2>${esc(page.name || '')}</h2>
@@ -512,14 +526,16 @@ function renderPage(page) {
 }
 
 function renderIndex() {
-  const cards = pageList().map(p => `<li>
-    <span class="op-index-title">
-      <a href="#/one-pagers/${esc(p.slug)}">${esc(p.name || '')}</a>
-      ${firstLaunchLine(p, true)}
-    </span>
-    <span class="op-company">${esc(p.company || '')}</span>
-    ${statusPill(p)}
-  </li>`).join('');
+  const cards = pageList().map(p => {
+    const debut = firstLaunchLine(p, true);
+    return `<li class="op-index-item">
+    <a class="op-index-row" href="#/one-pagers/${esc(p.slug)}">
+      <span class="op-index-name">${esc(p.name || '')}</span>
+      <span class="op-company">${esc(p.company || '')}</span>
+      ${statusPill(p)}
+    </a>${debut ? `<span class="op-index-debut">${debut}</span>` : ''}
+  </li>`;
+  }).join('');
   const empty = cards ? '' : `<p class="muted">No rockets yet.</p>`;
   return `<article class="op">
     <h2>Updates</h2>
@@ -531,15 +547,11 @@ function renderIndex() {
 
 function renderMissing(slug) {
   return `<article class="op">
-    <p class="op-nav"><a href="#/one-pagers">Updates</a></p>
+    <p class="op-nav"><a class="op-back" href="#/one-pagers" aria-label="Back to rocket list">← Back</a></p>
     <h2>Not in Updates</h2>
     <p class="muted">No one-pager for ${esc(slug)}.</p>
   </article>`;
 }
-
-// workspace.js owns STORAGE_KEY and calls this after both scripts have
-// loaded. Reading the key here is safe; reading it at parse time is not.
-const UPDATES_HASH_KEY = 'ra-updates';
 
 function goDashboard(event) {
   if (event) event.preventDefault();
@@ -556,15 +568,13 @@ function goAnalytics(event) {
   goDashboard(event);
 }
 
-// Updates returns to the last one-pager hash when we have one, and to
-// the index otherwise. Already being in Updates leaves the hash alone.
+// Updates always opens the rocket list. A report's Back control returns
+// here too; the header button must not restore a last-viewed slug.
 function goUpdates(event) {
   if (event) event.preventDefault();
-  if (onePagerRoute()) return;
-  let stored = '';
-  try { stored = localStorage.getItem(UPDATES_HASH_KEY) || ''; } catch {}
-  const hash = stored.charAt(0) === '#' ? stored : (stored ? '#' + stored : '');
-  location.hash = onePagerRoute(hash) ? hash : '#/one-pagers';
+  const route = onePagerRoute();
+  if (route && !route.slug) return;
+  location.hash = '#/one-pagers';
 }
 
 function onModeKey(event) {
@@ -617,7 +627,6 @@ function syncOnePager() {
     document.title = 'Rocket Analytics';
     return;
   }
-  try { localStorage.setItem(UPDATES_HASH_KEY, location.hash); } catch {}
   if (typeof workspaceEl !== 'undefined') workspaceEl.hidden = true;
   panel.hidden = false;
   if (!route.slug) {

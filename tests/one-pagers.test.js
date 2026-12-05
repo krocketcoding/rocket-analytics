@@ -138,7 +138,7 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
   assert.match(html, /Payload not published/);
   assert.match(html, /Market demand/);
   assert.match(html, /Sixteen missions, eight of them named/);
-  assert.match(html, /href="#\/one-pagers">Updates</);
+  assert.match(html, /class="op-back" href="#\/one-pagers" aria-label="Back to rocket list">← Back</);
   assert.doesNotMatch(html, /data-dashboard/);
   assert.doesNotMatch(html, /<th[^>]*>Customer/);
   assert.doesNotMatch(html, /DoNotRender/);
@@ -162,11 +162,15 @@ test('the Updates index shows each rocket first-launch label', () => {
   const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
   assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
-  const names = [...html.matchAll(/op-index-title">\s*<a [^>]*>([^<]+)/g)].map(m => m[1]);
+  const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
     'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',
   ]);
-  assert.match(html, /First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
+  assert.match(html, /op-index-debut[^>]*>[\s\S]*First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
+  assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
+  for (const row of html.matchAll(/<a class="op-index-row"[\s\S]*?<\/a>/g)) {
+    assert.doesNotMatch(row[0], /href="https:/);
+  }
   assert.doesNotMatch(html, /Jan 16, 2025<\/a>, projected/);
   assert.match(html, /First launch <a href="https:\/\/www\.relativityspace\.com\/terran-r" target="_blank" rel="noopener">Late 2026 \(likely 2027\)<\/a>, projected/);
   assert.match(html, /2027 \(no date yet\)<\/a>, projected/);
@@ -286,9 +290,9 @@ test('fairing sections render inline SVG or a text-only note', () => {
   const sym = fairingSymmetricPath(layout.envPts, 100, 10, y => 200 - y);
   assert.match(sym, /L 1[0-9]{2}(\.[0-9]+)? /);
   assert.match(sym, /L [0-9]{1,2}(\.[0-9]+)? /);
-  const cylText = /x="([\d.]+)"[^>]*>Cylinder [\d.]+ m/.exec(nSvg);
-  assert.ok(cylText, 'cylinder dimension label');
-  assert.ok(Number(cylText[1]) + 110 < layout.vw, 'cylinder label fits in viewBox');
+  const cylText = /op-fairing-dim-label-left[^>]*>Cylinder [\d.]+ m/.exec(nSvg);
+  assert.ok(cylText, 'cylinder dimension label on the left');
+  assert.match(nSvg, /op-fairing-dim-label-right[^>]*>Height [\d.]+ m/);
   assert.ok(layout.toY(neutron.fairing.total_height_m) >= layout.padT, 'tip inside viewBox');
   const r4 = fairingSvg(pages.find(p => p.slug === 'astra-rocket-4').fairing);
   assert.match(r4, /Envelope Ø 1\.715 m/);
@@ -308,6 +312,38 @@ test('fairing caption source icons lose hrefs offline', () => {
   assert.match(html, /Payload User Guide/);
   assert.match(html, /aria-label="Source"/);
   assert.doesNotMatch(html, /href="https?:/);
+});
+
+test('market demand cites with source icons, not inline URLs', () => {
+  const pages = loadPages();
+  const neutronPage = pages.find(p => p.slug === 'neutron');
+  const {renderPage} = load({meta: {offline: false}, images: [], rockets: {}});
+  const html = renderPage(neutronPage);
+  const start = html.indexOf('<h3>Market demand</h3>');
+  const end = html.indexOf('</div>', html.indexOf('<div class="op-prose">', start));
+  const demand = html.slice(start, end);
+  assert.match(demand, /class="op-src"/);
+  assert.doesNotMatch(demand, />https:\/\//);
+});
+
+test('goUpdates always opens the list from analytics or a report', () => {
+  const sandbox = {
+    DATA: {images: [], meta: {}},
+    esc: s => s,
+    num: (v, u) => v + u,
+    isWebUrl: () => true,
+    imgSrc: () => null,
+    location: {hash: '#/one-pagers/neutron'},
+    document: {title: '', querySelector: () => null},
+    localStorage: {getItem: () => '#/one-pagers/neutron', setItem: () => {}},
+    $: () => null,
+    STORAGE_KEY: 'x',
+    DEFAULT_VIEWS: ['a', 'b'],
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(SRC + '; this.__go = goUpdates;', sandbox);
+  sandbox.__go();
+  assert.equal(sandbox.location.hash, '#/one-pagers');
 });
 
 test('the offline page keeps the words and drops citation links', () => {

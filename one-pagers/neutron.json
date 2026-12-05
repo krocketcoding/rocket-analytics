@@ -183,9 +183,27 @@
   "manifest_total_source": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
   "manifest_total_note": "As of 2026-11-09: 8 named Q3 bookings plus 8 earlier bookings that Rocket Lab has not itemized. Prior public announcements account for 3 of those 8 (confidential operator x2, AFRL REGAL x1). No newer count was found as of 2026-11-29.",
   "demand_analysis": [
-    "Rocket Lab's own count, from Nov 9, 2026, is a Neutron backlog of 16 missions. Eight of them were signed in Q3 for more than $515M across five customers: ICEYE (3, from late 2028), Muon Space (2, in 2029 and 2030), Starcloud (1, 2029), Kepler Communications (1) and the U.S. Space Force SB-AMTI program (1). The other 8 have not been itemized (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation). Earlier public announcements account for only 3 of those 8: two launches for a still-confidential constellation operator (Nov 2024, https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-signs-multi-launch-contract-neutron-confidential) and an AFRL REGAL cargo flight (May 2025, https://rocketlabcorp.com/updates/rocket-lab-partners-with-u-s-air-force-for-neutron-launch-for-re-entry-mission/). That leaves roughly 5 with no public customer. No newer count was found as of Nov 29.",
-    "Pricing is moving up. The base price rose from $55M to $70M for several Q3 deals, and Rocket Lab says the next open slots are in the 2030s (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation). Beck also said capacity is being held for Rocket Lab's own future space-services missions (https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/), so some early flights may carry Rocket Lab payloads rather than third-party customers. At more than $515M for 8 flights, the Q3 deals average roughly $64M per launch (our arithmetic).",
-    "There is a timing gap that helps Rocket Lab. First flight is NET 2027 with no date yet (https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts), while the dated customer missions start in 2028 (Kepler, ICEYE). That leaves 2027 for the debut and early flights, which plausibly includes the unnamed 2024 and 2025 bookings. The risk is concentrated in Stage 1: another tank slip pushes into ICEYE's and Kepler's 2028 slots."
+    {
+      "text": "Rocket Lab's own count, from Nov 9, 2026, is a Neutron backlog of 16 missions. Eight of them were signed in Q3 for more than $515M across five customers: ICEYE (3, from late 2028), Muon Space (2, in 2029 and 2030), Starcloud (1, 2029), Kepler Communications (1) and the U.S. Space Force SB-AMTI program (1). The other 8 have not been itemized. Earlier public announcements account for only 3 of those 8: two launches for a still-confidential constellation operator (Nov 2024, ) and an AFRL REGAL cargo flight (May 2025, ). That leaves roughly 5 with no public customer. No newer count was found as of Nov 29.",
+      "source_urls": [
+        "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+        "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-signs-multi-launch-contract-neutron-confidential",
+        "https://rocketlabcorp.com/updates/rocket-lab-partners-with-u-s-air-force-for-neutron-launch-for-re-entry-mission/"
+      ]
+    },
+    {
+      "text": "Pricing is moving up. The base price rose from $55M to $70M for several Q3 deals, and Rocket Lab says the next open slots are in the 2030s. Beck also said capacity is being held for Rocket Lab's own future space-services missions, so some early flights may carry Rocket Lab payloads rather than third-party customers. At more than $515M for 8 flights, the Q3 deals average roughly $64M per launch (our arithmetic).",
+      "source_urls": [
+        "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-lands-over-515m-neutron-launch-deals-constellation",
+        "https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/"
+      ]
+    },
+    {
+      "text": "There is a timing gap that helps Rocket Lab. First flight is NET 2027 with no date yet, while the dated customer missions start in 2028 (Kepler, ICEYE). That leaves 2027 for the debut and early flights, which plausibly includes the unnamed 2024 and 2025 bookings. The risk is concentrated in Stage 1: another tank slip pushes into ICEYE's and Kepler's 2028 slots.",
+      "source_urls": [
+        "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts"
+      ]
+    }
   ],
   "sources": [
     {

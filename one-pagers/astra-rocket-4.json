@@ -98,9 +98,31 @@
   ],
   "manifest": [],
   "demand_analysis": [
-    "Astra has a small, mostly government book and no named commercial customer for Rocket 4. The anchors are an $11.45M Space Force Orbital Services Program task order for the STP-S29B mission, awarded in April 2023, current status not confirmed (https://astra.com/news/space-force-launch-rocket-4), and, as reported in April 2025, a $44M Defense Innovation Unit contract that supports Rocket 4 development for rapid point-to-point cargo delivery of up to about 1,300 lb (https://spacenews.com/astra-targets-cargo-delivery-with-rocket-4-in-pentagon-backed-plan/). Kemp is also pitching the vehicle as a Golden Dome interceptor-test target (https://payloadspace.com/astra-targets-golden-dome-with-small-rockets-says-ceo-chris-kemp/).",
-    "The sales pitch is price and responsiveness. Astra quotes about $5M per launch (https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html), a 1-tonne lifecycle target (https://astra.com/launch-services) and a weekly cadence target from mobile pads, against competitors Kemp says charge $25-35k per kg (https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch). The timing helps: operators booking 2027-2030 launches do not know which new vehicles will be ready (https://arstechnica.com/space/2026/10/does-anyone-actually-want-to-win-the-medium-lift-race-in-the-united-states/).",
-    "Execution is the open question. Astra has not flown since 2022, was taken private in 2024 at $11.25M, and is raising $250M at a $1B valuation (https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html). Its satellite-engine business, with a $45M 2025 revenue forecast and 110 systems shipped (https://astra.com/news/astra-ships-110), helps fund the rocket. The first-flight date also depends on a free pad, which Kemp himself named as the likelier source of delay (https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch)."
+    {
+      "text": "Astra has a small, mostly government book and no named commercial customer for Rocket 4. The anchors are an $11.45M Space Force Orbital Services Program task order for the STP-S29B mission, awarded in April 2023, current status not confirmed, and, as reported in April 2025, a $44M Defense Innovation Unit contract that supports Rocket 4 development for rapid point-to-point cargo delivery of up to about 1,300 lb. Kemp is also pitching the vehicle as a Golden Dome interceptor-test target.",
+      "source_urls": [
+        "https://astra.com/news/space-force-launch-rocket-4",
+        "https://spacenews.com/astra-targets-cargo-delivery-with-rocket-4-in-pentagon-backed-plan/",
+        "https://payloadspace.com/astra-targets-golden-dome-with-small-rockets-says-ceo-chris-kemp/"
+      ]
+    },
+    {
+      "text": "The sales pitch is price and responsiveness. Astra quotes about $5M per launch, a 1-tonne lifecycle target and a weekly cadence target from mobile pads, against competitors Kemp says charge $25-35k per kg. The timing helps: operators booking 2027-2030 launches do not know which new vehicles will be ready.",
+      "source_urls": [
+        "https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html",
+        "https://astra.com/launch-services",
+        "https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch",
+        "https://arstechnica.com/space/2026/10/does-anyone-actually-want-to-win-the-medium-lift-race-in-the-united-states/"
+      ]
+    },
+    {
+      "text": "Execution is the open question. Astra has not flown since 2022, was taken private in 2024 at $11.25M, and is raising $250M at a $1B valuation. Its satellite-engine business, with a $45M 2025 revenue forecast and 110 systems shipped, helps fund the rocket. The first-flight date also depends on a free pad, which Kemp himself named as the likelier source of delay.",
+      "source_urls": [
+        "https://finance.yahoo.com/technology/articles/us-rocket-company-astra-space-100908866.html",
+        "https://astra.com/news/astra-ships-110",
+        "https://thedebrief.org/defense/astra-space-looks-poised-to-rewrite-the-commercial-rocket-equation-with-its-2027-rocket-4-launch"
+      ]
+    }
   ],
   "sources": [
     {

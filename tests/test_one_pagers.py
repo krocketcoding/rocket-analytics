@@ -106,7 +106,16 @@ class OnePagerContentTest(unittest.TestCase):
                 self.assertNotIn(marker, blob, slug)
 
     def test_neutron_order_book_names_the_published_subset(self):
-        text = " ".join(self.pages["neutron"]["demand_analysis"])
+        def demand_text(paras):
+            out = []
+            for p in paras:
+                if isinstance(p, str):
+                    out.append(p)
+                else:
+                    out.append(p.get("text") or "")
+            return " ".join(out)
+
+        text = demand_text(self.pages["neutron"]["demand_analysis"])
         for needle in ("16 missions", "ICEYE", "Muon Space", "Starcloud",
                        "Kepler", "SB-AMTI", "$515", "$70", "$55"):
             self.assertIn(needle, text)

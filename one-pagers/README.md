@@ -50,7 +50,10 @@ list booked flights. `manifest` stays in the file as background and is not rende
      "source_url": "https://example.com/news", "source_label": "Rocket Lab"}
   ],
   "demand_analysis": [
-    "One paragraph. Cite with an https URL in the sentence (https://example.com/news)."
+    {
+      "text": "One paragraph without raw URLs in the prose.",
+      "source_urls": ["https://example.com/news"]
+    }
   ]
 }
 ```
@@ -83,6 +86,8 @@ list booked flights. `manifest` stays in the file as background and is not rende
 - `next_launch.net_precision` is the words to show (`Month (January 2027)`). Do not rely on `net`: a month
   is often stored as the last day of that month, and the page must not present that as a real day.
 - `updates` use `YYYY-MM-DD`, or `YYYY-MM` when the day was not published. The build sorts newest first.
-- `take` is the short analyst note. `demand_analysis` is the market-demand prose. `manifest` is not shown.
+- `take` is the short analyst note. `demand_analysis` is the market-demand prose: each paragraph is
+  `{"text": "...", "source_urls": ["https://..."]}` (several icons per paragraph are fine). Do not
+  paste raw URLs into `text`. `manifest` is not shown.
 
-Every `source_url` is `https`. The offline bundle drops those fields and keeps the words.
+Every `source_url` is `https`. The offline bundle drops citation URL fields and keeps the words.
