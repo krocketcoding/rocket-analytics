@@ -110,3 +110,6 @@ list booked flights. `manifest` stays in the file as background and is not rende
   paste raw URLs into `text`. `manifest` is not shown.
 
 Every `source_url` is `https`. The offline bundle drops citation URL fields and keeps the words.
+
+`image_url` is normally `https://…`. For sources that block hotlinking in the offline bundle, commit a file under
+`static/one-pagers/` and set `image_url` to that repo-relative path (for example `static/one-pagers/starship-flight-15.jpg`).
