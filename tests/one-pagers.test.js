@@ -65,7 +65,7 @@ test('the Updates index does not call itself a watchlist', () => {
   const {renderIndex} = load({meta: {}, images: [], rockets: {}, one_pagers: []});
   const html = renderIndex();
   assert.match(html, /<h2>Updates<\/h2>/);
-  assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
+  assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   assert.doesNotMatch(html, /data-dashboard/);
   assert.doesNotMatch(html, /being watched/);
   assert.doesNotMatch(html, /Watchlist/);
@@ -160,7 +160,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   const pages = loadPages();
   const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
-  assert.match(html, /Short analyst briefs on the next wave of US launch vehicles\./);
+  assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
     'New Glenn', 'Terran R', 'Neutron', 'Nova', 'Blacklift', 'Big Iron', 'Rocket 4',

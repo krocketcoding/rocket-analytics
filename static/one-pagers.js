@@ -537,7 +537,7 @@ function renderIndex() {
   const empty = cards ? '' : `<p class="muted">No rockets yet.</p>`;
   return `<article class="op">
     <h2>Updates</h2>
-    <p class="op-lead">Short analyst briefs on the next wave of US launch vehicles.</p>
+    <p class="op-lead">Short AI analyst briefs on the next wave of US launch vehicles.</p>
     <ul class="op-index">${cards}</ul>
     ${empty}
   </article>`;
