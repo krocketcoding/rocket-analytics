@@ -182,9 +182,8 @@ def _validate_next_flight(page, path):
     _https(nxt.get("source_url"), path, "next_flight.source_url")
     _validate_date(nxt.get("as_of"), path, "next_flight.as_of")
     expected = nxt.get("expected")
-    if not expected:
-        raise ValueError(f"{path.name}: next_flight.expected is required when next_flight is set")
-    _validate_expected(expected, path, "next_flight.expected")
+    if expected is not None:
+        _validate_expected(expected, path, "next_flight.expected")
 
 
 def _validate(page, path):

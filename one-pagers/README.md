@@ -80,10 +80,11 @@ list booked flights. `manifest` stays in the file as background and is not rende
 - `next_flight` is optional. Use it on the Updates index only, after `first_launch`, for vehicles that have
   already flown and are grounded or recovering (omit or leave absent for unflown rockets). `label` is the phrase
   (`Jan 2027 (Blue Ring-1)`). `kind` is `return_to_flight` or `next_flight` and sets the prefix words. Same
-  `source_url` and `as_of` rules as `first_launch`. Optional `expected` sorts the Updates index (required when
-  `next_flight` is set). The index shows plain text; the rocket report does not render `next_flight` yet. The build
-  orders watchlist rockets soonest upcoming flight first (`next_flight.expected`, else projected `first_launch.expected`,
-  else last; ties alphabetically by name).
+  `source_url` and `as_of` rules as `first_launch`. Optional `expected` sorts the Updates index when ULA or another
+  source has published a realistic month; omit it when the label is "no date yet" and grounded vehicles sort last. The
+  index shows plain text; the rocket report does not render `next_flight` yet. The build orders watchlist rockets
+  soonest upcoming flight first (`next_flight.expected`, else projected `first_launch.expected`, else last; ties
+  alphabetically by name).
 - `image_credit` is the optional photo credit under the picture. Company renders often have no open license;
   keep the credit with the URL.
 - `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.

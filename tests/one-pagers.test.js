@@ -181,7 +181,7 @@ test('the Updates index lists rockets soonest flight first', () => {
   const pages = loadPages();
   const slugs = pages.map(p => p.slug);
   assert.deepEqual(slugs, [
-    'neutron', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'blacklift', 'big-iron',
+    'neutron', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'blacklift', 'big-iron', 'vulcan',
   ]);
 });
 
@@ -192,7 +192,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'Neutron', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Blacklift', 'Big Iron',
+    'Neutron', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Blacklift', 'Big Iron', 'Vulcan',
   ]);
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
@@ -218,6 +218,20 @@ test('the rocket report still links the first-launch label when online', () => {
   const {renderPage} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
   const html = renderPage(ng);
   assert.match(html, /class="op-debut-line"[^>]*>[\s\S]*First launch <a href="https:\/\/ll\.thespacedevs\.com\/[^"]+" target="_blank" rel="noopener">Jan 16, 2025<\/a>/);
+});
+
+test('vulcan renders VC6 lift table and Launch Library GTO footnote', () => {
+  const vulcan = loadPages().find(p => p.slug === 'vulcan');
+  const {renderPage} = load({meta: {offline: false}, images: [], rockets: {479: {leo_capacity: 27200, gto_capacity: 15300}}});
+  const html = renderPage(vulcan);
+  assert.match(html, /27,200 kg/);
+  assert.match(html, /14,500 kg/);
+  assert.match(html, /Launch Library: 15,300 kg/);
+  assert.match(html, /First launch <a[^>]+>Jan 8, 2024<\/a>/);
+  assert.match(html, /U\.S\. Space Force photo/);
+  const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: loadPages()});
+  const index = renderIndex();
+  assert.match(index, /· First launch Jan 8, 2024 · Return to flight No date yet/);
 });
 
 test('the Updates index shows return-to-flight when next_flight is set', () => {
@@ -329,6 +343,7 @@ test('fairing diagram kinds match published numbers', () => {
     blacklift: 'text',
     'big-iron': 'outer',
     'astra-rocket-4': 'envelope',
+    vulcan: 'envelope',
   });
   const nPts = fairingProfilePoints(pages.find(p => p.slug === 'neutron').fairing);
   assert.equal(nPts.length, 6);
