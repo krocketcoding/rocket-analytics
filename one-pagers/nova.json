@@ -218,5 +218,35 @@
       "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/533/"
     }
   ],
-  "order": 4
+  "order": 4,
+  "fairing": {
+    "name": "Nova Block 2 5-meter fairing",
+    "outer_diameter_m": 5.0,
+    "envelope_diameter_m": 4.57,
+    "cylinder_height_m": 6.71,
+    "total_height_m": 11.0,
+    "cone_height_m": 4.29,
+    "ogive_stations": [
+      {
+        "height_m": 8.85,
+        "diameter_m": 3.42
+      },
+      {
+        "height_m": 11.0,
+        "diameter_m": 1.45
+      }
+    ],
+    "caption": "This page tracks Nova Pathfinder. The diagram uses Nova Block 2 static envelope figures (Payload User's Guide v2.1, Figure 13). Stoke publishes no Pathfinder interior dimensions.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "Nova Block 2 PUG",
+        "url": "https://cdn.sanity.io/files/9rxb7bkm/production/9594f5989ce39cc787221bc24bc6596cbcfae31e.pdf"
+      },
+      {
+        "label": "Stoke Pathfinder",
+        "url": "https://www.stokespace.com/pathfinder"
+      }
+    ]
+  }
 }

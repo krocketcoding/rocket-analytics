@@ -148,5 +148,43 @@
       "url": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/"
     }
   ],
-  "order": 7
+  "order": 7,
+  "fairing": {
+    "name": "Rocket 4 payload fairing",
+    "outer_diameter_m": 1.8,
+    "envelope_diameter_m": 1.715,
+    "cylinder_height_m": 0.838,
+    "total_height_m": 3.378,
+    "cone_height_m": 2.54,
+    "ogive_stations": [
+      {
+        "height_m": 0.838,
+        "diameter_m": 1.715
+      },
+      {
+        "height_m": 1.397,
+        "diameter_m": 1.651
+      },
+      {
+        "height_m": 2.515,
+        "diameter_m": 1.092
+      },
+      {
+        "height_m": 3.378,
+        "tip_width_m": 0.211
+      }
+    ],
+    "caption": "Usable volume from Rocket 4 Payload User's Guide v1.1 (Figure 8), still linked on astra.com as of July 2026.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "Rocket 4 PUG v1.1",
+        "url": "https://wp.astra.com/wp-content/uploads/2022/11/Rocket-4-Payload-Users-Guide-v1.1-November-22.pdf"
+      },
+      {
+        "label": "astra.com launch services",
+        "url": "https://astra.com/launch-services"
+      }
+    ]
+  }
 }

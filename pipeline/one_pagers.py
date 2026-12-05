@@ -25,6 +25,13 @@ name on the Updates index, ``kind`` is ``actual`` or ``projected``,
 ``source_url`` is the https page that phrase came from, and ``as_of``
 is the ``YYYY-MM-DD`` it was checked.
 
+``fairing`` drives the inline SVG after the lift table. Meters only; use
+``null`` when unpublished. ``cylinder_steps`` and ``ogive_stations`` are
+optional profile overrides (Neutron, Nova Block 2, Rocket 4). Set
+``diagram`` to ``"none"`` when no numbers exist (Blacklift). ``sources``
+use ``label`` and ``url`` (https). ``sources`` are not stripped in the
+offline bundle; the page uses ``meta.offline`` and omits hrefs.
+
 ``manifest`` is kept in the file as background for the next edit. The
 page does not render it.
 """
@@ -44,6 +51,61 @@ def _require(page, key, path):
 def _https(url, path, where):
     if not isinstance(url, str) or not url.startswith("https://"):
         raise ValueError(f"{path.name}: {where} needs an https URL")
+
+
+_FAIRING_NUMS = (
+    "outer_diameter_m",
+    "envelope_diameter_m",
+    "cylinder_height_m",
+    "total_height_m",
+    "cone_height_m",
+)
+
+
+def _validate_fairing(page, path):
+    fairing = page.get("fairing")
+    if not isinstance(fairing, dict):
+        raise ValueError(f"{path.name}: fairing object is required")
+    caption = fairing.get("caption")
+    if not isinstance(caption, str) or not caption.strip():
+        raise ValueError(f"{path.name}: fairing.caption is required")
+    as_of = fairing.get("as_of")
+    parts = as_of.split("-") if isinstance(as_of, str) else []
+    if not (len(parts) == 3 and len(parts[0]) == 4 and all(part.isdigit() for part in parts)):
+        raise ValueError(f"{path.name}: fairing.as_of must be YYYY-MM-DD")
+    for key in _FAIRING_NUMS:
+        val = fairing.get(key)
+        if val is not None and not isinstance(val, (int, float)):
+            raise ValueError(f"{path.name}: fairing.{key} must be a number in meters or null")
+    for key in ("cylinder_steps", "ogive_stations"):
+        arr = fairing.get(key)
+        if arr is None:
+            continue
+        if not isinstance(arr, list):
+            raise ValueError(f"{path.name}: fairing.{key} must be a list")
+    steps = fairing.get("cylinder_steps") or []
+    for i, step in enumerate(steps):
+        if not isinstance(step, dict):
+            raise ValueError(f"{path.name}: fairing.cylinder_steps[{i}] must be an object")
+        for sk in ("diameter_m", "height_m"):
+            if not isinstance(step.get(sk), (int, float)):
+                raise ValueError(f"{path.name}: fairing.cylinder_steps[{i}].{sk} must be a number")
+    og = fairing.get("ogive_stations") or []
+    for i, st in enumerate(og):
+        if not isinstance(st, dict) or not isinstance(st.get("height_m"), (int, float)):
+            raise ValueError(f"{path.name}: fairing.ogive_stations[{i}] needs height_m")
+        if st.get("diameter_m") is None and st.get("tip_width_m") is None:
+            raise ValueError(f"{path.name}: fairing.ogive_stations[{i}] needs diameter_m or tip_width_m")
+    sources = fairing.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise ValueError(f"{path.name}: fairing.sources must be a non-empty list")
+    for i, src in enumerate(sources):
+        if not isinstance(src, dict):
+            raise ValueError(f"{path.name}: fairing.sources[{i}] must be an object")
+        label = src.get("label")
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError(f"{path.name}: fairing.sources[{i}] needs label")
+        _https(src.get("url"), path, f"fairing.sources[{i}].url")
 
 
 def _validate_first_launch(page, path):
@@ -74,6 +136,7 @@ def _validate(page, path):
     if "ll2_id" not in page or not (ll2_id is None or isinstance(ll2_id, int)):
         raise ValueError(f"{path.name}: ll2_id must be an integer launcher configuration id or null")
     _validate_first_launch(page, path)
+    _validate_fairing(page, path)
     payloads = page.get("payloads_kg")
     if not isinstance(payloads, dict) or set(payloads) != set(ORBITS):
         raise ValueError(f"{path.name}: payloads_kg must have exactly {', '.join(ORBITS)}")

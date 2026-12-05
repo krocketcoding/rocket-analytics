@@ -72,6 +72,14 @@ list booked flights. `manifest` stays in the file as background and is not rende
 - `ll2_capacity` is Launch Library's LEO and GTO snapshot. When it disagrees with a company figure, the page
   footnotes it. A later launch in the dataset replaces the snapshot with the live row. GEO and TLI are not
   Launch Library fields.
+- `fairing` drives the Fairing section after the lift table. Dimensions are meters; use `null` when the company
+  did not publish a figure. `outer_diameter_m`, `envelope_diameter_m`, `cylinder_height_m`, `total_height_m`, and
+  `cone_height_m` are the published scalars. Optional `cylinder_steps` (Neutron stepped cylinder) and
+  `ogive_stations` (Nova Block 2, Rocket 4 nose profile) trace the usable envelope in the inline SVG.
+  `generic_cone` means only total height and envelope diameter are known (draw an undimensioned nose sketch).
+  `outer_only` means only a shell diameter is published (Terran R, Big Iron). `diagram: "none"` skips the SVG
+  when nothing is published (Blacklift). `caption` is the short basis line under the diagram, and `sources` is a
+  list of `{label, url}` entries shown as source icons (`url` is https).
 - `next_launch.net_precision` is the words to show (`Month (January 2027)`). Do not rely on `net`: a month
   is often stored as the last day of that month, and the page must not present that as a real day.
 - `updates` use `YYYY-MM-DD`, or `YYYY-MM` when the day was not published. The build sorts newest first.

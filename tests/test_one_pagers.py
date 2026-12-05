@@ -64,6 +64,30 @@ class OnePagerContentTest(unittest.TestCase):
             self.assertTrue(debut["source_url"].startswith("https://"))
             self.assertEqual(debut["as_of"], "2026-12-05")
 
+    def test_every_page_has_fairing_data(self):
+        for slug, page in self.pages.items():
+            f = page["fairing"]
+            self.assertIsInstance(f.get("caption"), str)
+            self.assertTrue(f["caption"].strip())
+            self.assertEqual(f.get("as_of"), "2026-12-05")
+            self.assertGreaterEqual(len(f.get("sources") or []), 1)
+            for src in f["sources"]:
+                self.assertTrue(src["url"].startswith("https://"))
+        ng = self.pages["new-glenn"]["fairing"]
+        self.assertEqual(ng["envelope_diameter_m"], 6.35)
+        self.assertEqual(ng["total_height_m"], 18.5)
+        self.assertTrue(ng.get("generic_cone"))
+        neutron = self.pages["neutron"]["fairing"]
+        self.assertEqual(len(neutron["cylinder_steps"]), 2)
+        self.assertEqual(neutron["cylinder_steps"][0]["diameter_m"], 4.7915)
+        nova = self.pages["nova"]["fairing"]
+        self.assertIn("Pathfinder", nova["caption"])
+        self.assertIn("Block 2", nova["caption"])
+        self.assertEqual(self.pages["blacklift"]["fairing"].get("diagram"), "none")
+        self.assertIsNone(self.pages["blacklift"]["fairing"]["envelope_diameter_m"])
+        self.assertTrue(self.pages["terran-r"]["fairing"].get("outer_only"))
+        self.assertTrue(self.pages["big-iron"]["fairing"].get("outer_only"))
+
     def test_new_pages_keep_photo_credits_and_drop_draft_markers(self):
         for slug in ("blacklift", "big-iron", "astra-rocket-4"):
             page = self.pages[slug]

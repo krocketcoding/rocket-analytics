@@ -287,5 +287,26 @@
       "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/138/"
     }
   ],
-  "order": 1
+  "order": 1,
+  "fairing": {
+    "name": "New Glenn 7-meter fairing (7x2)",
+    "outer_diameter_m": 7.0,
+    "envelope_diameter_m": 6.35,
+    "cylinder_height_m": null,
+    "total_height_m": 18.5,
+    "cone_height_m": null,
+    "generic_cone": true,
+    "caption": "Usable envelope from the October 2018 Payload User's Guide (Rev C); Blue Origin's current guide is on request. The website cites a 7 m fairing shell only.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "PUG Rev C via ResearchGate",
+        "url": "https://www.researchgate.net/publication/338397991_Orb2_Spherical_Space_Station_Designed_for_Single_Launch_and_On-Orbit_Assembly"
+      },
+      {
+        "label": "Blue Origin New Glenn",
+        "url": "https://www.blueorigin.com/new-glenn"
+      }
+    ]
+  }
 }
