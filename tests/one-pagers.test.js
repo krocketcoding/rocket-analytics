@@ -26,7 +26,10 @@ function load(data) {
   };
   vm.createContext(sandbox);
   vm.runInContext(SRC + `
-    this.__x = {onePagerRoute, modeFromHash, liftCell, renderPage, renderIndex, pagePhoto};
+    this.__x = {
+      onePagerRoute, modeFromHash, liftCell, renderPage, renderIndex, pagePhoto,
+      fairingDiagramKind, fairingProfilePoints, fairingSvg, renderFairing,
+    };
   `, sandbox);
   return sandbox.__x;
 }
@@ -229,6 +232,64 @@ test('Rocket 4 footnotes Launch Library only where the figures disagree', () => 
   assert.match(table, /<th scope="row">GTO<\/th><td>—/);
   assert.doesNotMatch(html, /CONFLICT:/);
   assert.doesNotMatch(html, /DoNotRender/);
+});
+
+test('fairing diagram kinds match published numbers', () => {
+  const pages = loadPages();
+  const {fairingDiagramKind, fairingProfilePoints} = load({meta: {offline: false}, images: []});
+  const kinds = Object.fromEntries(pages.map(p => [p.slug, fairingDiagramKind(p.fairing)]));
+  assert.deepEqual(kinds, {
+    'new-glenn': 'envelope',
+    'terran-r': 'outer',
+    neutron: 'envelope',
+    nova: 'envelope',
+    blacklift: 'text',
+    'big-iron': 'outer',
+    'astra-rocket-4': 'envelope',
+  });
+  const nPts = fairingProfilePoints(pages.find(p => p.slug === 'neutron').fairing);
+  assert.equal(nPts.length, 6);
+  const rocket = pages.find(p => p.slug === 'astra-rocket-4').fairing;
+  assert.equal(rocket.ogive_stations.length, 4);
+});
+
+test('fairing sections render inline SVG or a text-only note', () => {
+  const pages = loadPages();
+  const {renderPage, renderFairing, fairingSvg} = load({meta: {offline: false}, images: []});
+  const neutronPage = pages.find(p => p.slug === 'neutron');
+  const full = renderPage(neutronPage);
+  const liftAt = full.indexOf('<h3>Lift mass</h3>');
+  const fairAt = full.indexOf('<h3>Fairing</h3>');
+  const updatesAt = full.indexOf('<h3>Recent updates</h3>');
+  assert.ok(fairAt > liftAt && fairAt < updatesAt, 'Fairing sits between lift and updates');
+  const blacklift = pages.find(p => p.slug === 'blacklift');
+  const ng = pages.find(p => p.slug === 'new-glenn');
+  const neutron = pages.find(p => p.slug === 'neutron');
+  const tr = pages.find(p => p.slug === 'terran-r');
+  const bl = renderFairing(blacklift);
+  assert.match(bl, /<h3>Fairing<\/h3>/);
+  assert.doesNotMatch(bl, /op-fairing-svg/);
+  assert.match(bl, /not published/i);
+  const ngHtml = renderFairing(ng);
+  assert.match(ngHtml, /October 2018 Payload User/);
+  assert.match(ngHtml, /Envelope Ø 6\.35 m/);
+  assert.match(ngHtml, /Height 18\.5 m/);
+  assert.doesNotMatch(ngHtml, /Cone /);
+  const nSvg = fairingSvg(neutron.fairing);
+  assert.match(nSvg, /Cylinder 6\.319 m|6\.3187 m|6\.319 m/);
+  assert.match(nSvg, /class="op-fairing-env"/);
+  const trHtml = renderFairing(tr);
+  assert.match(trHtml, /Outer Ø 5\.4 m/);
+  assert.match(trHtml, /interior envelope/i);
+});
+
+test('fairing caption source icons lose hrefs offline', () => {
+  const neutron = loadPages().find(p => p.slug === 'neutron');
+  const {renderFairing} = load({meta: {offline: true}, images: []});
+  const html = renderFairing(neutron);
+  assert.match(html, /Payload User Guide/);
+  assert.match(html, /aria-label="Source"/);
+  assert.doesNotMatch(html, /href="https?:/);
 });
 
 test('the offline page keeps the words and drops citation links', () => {

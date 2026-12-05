@@ -122,5 +122,27 @@
       "url": "https://www.defensesignals.com/signals/noaa-cowboy-space-partner-to-test-in-orbit-satellite-edge-processing"
     }
   ],
-  "order": 6
+  "order": 6,
+  "fairing": {
+    "name": "Integrated outer shell (becomes on-orbit radiators)",
+    "outer_diameter_m": 4.7,
+    "envelope_diameter_m": null,
+    "cylinder_height_m": null,
+    "total_height_m": null,
+    "cone_height_m": null,
+    "outer_only": true,
+    "integrated_shell": true,
+    "caption": "Big Iron does not jettison a conventional fairing; the 4.7 m stainless outer shell becomes orbital radiators. No published keep-in envelope.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "Cowboy Space Big Iron",
+        "url": "https://www.cowboyspace.com/news/introducing-big-iron"
+      },
+      {
+        "label": "Aviation Week",
+        "url": "https://aviationweek.com/space/launch-vehicles-propulsion/cowboy-space-details-big-iron-launcher-plans"
+      }
+    ]
+  }
 }

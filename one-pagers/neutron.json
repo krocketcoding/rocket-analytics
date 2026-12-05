@@ -245,5 +245,41 @@
       "url": "https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/"
     }
   ],
-  "order": 3
+  "order": 3,
+  "fairing": {
+    "name": "Hungry Hippo (captive reusable fairing)",
+    "outer_diameter_m": 5.5,
+    "envelope_diameter_m": 5.5799,
+    "cylinder_height_m": 6.3187,
+    "total_height_m": 11.6497,
+    "cone_height_m": 5.331,
+    "cylinder_steps": [
+      {
+        "diameter_m": 4.7915,
+        "height_m": 4.5632
+      },
+      {
+        "diameter_m": 5.5799,
+        "height_m": 6.3187
+      }
+    ],
+    "ogive_stations": [
+      {
+        "height_m": 9.1698,
+        "diameter_m": 3.7067
+      },
+      {
+        "height_m": 11.6497,
+        "tip_width_m": 0.3248
+      }
+    ],
+    "caption": "Static usable envelope from Neutron Payload User Guide V1.0 (Figure 13). PUG text rounds fairing diameter to 5.5 m; the drawing peaks at 5.58 m.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "Rocket Lab Neutron PUG",
+        "url": "https://rocketlabcorp.com/assets/Uploads/Rocket-Lab-Neutron-PUG-reduced-final.pdf"
+      }
+    ]
+  }
 }

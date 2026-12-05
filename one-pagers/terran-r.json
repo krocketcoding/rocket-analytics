@@ -183,5 +183,22 @@
       "url": "https://ll.thespacedevs.com/2.2.0/config/launcher/482/"
     }
   ],
-  "order": 2
+  "order": 2,
+  "fairing": {
+    "name": "Terran R payload fairing",
+    "outer_diameter_m": 5.4,
+    "envelope_diameter_m": null,
+    "cylinder_height_m": null,
+    "total_height_m": null,
+    "cone_height_m": null,
+    "outer_only": true,
+    "caption": "Relativity lists a 5.4 m diameter fairing on its Terran R page. No usable interior envelope or heights are published.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "Relativity Space Terran R",
+        "url": "https://www.relativityspace.com/terran-r"
+      }
+    ]
+  }
 }

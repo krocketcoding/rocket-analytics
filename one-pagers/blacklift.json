@@ -118,5 +118,26 @@
       "url": "https://spaceaffairs.eu/ast-spacemobile-vows-reusable-blacklift-by-late-2028-am/"
     }
   ],
-  "order": 5
+  "order": 5,
+  "fairing": {
+    "name": null,
+    "outer_diameter_m": null,
+    "envelope_diameter_m": null,
+    "cylinder_height_m": null,
+    "total_height_m": null,
+    "cone_height_m": null,
+    "diagram": "none",
+    "caption": "AST confirms a fairing for stacked BlueBirds but has not published outer diameter, usable envelope, or interior heights.",
+    "as_of": "2026-12-05",
+    "sources": [
+      {
+        "label": "AST Blacklift",
+        "url": "https://ast-science.com/blacklift/"
+      },
+      {
+        "label": "Blacklift unveiling transcript",
+        "url": "https://stockanalysis.com/stocks/asts/transcripts/798130-blacklift-unveiling-event/"
+      }
+    ]
+  }
 }

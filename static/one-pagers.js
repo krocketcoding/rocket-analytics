@@ -204,6 +204,183 @@ function renderLift(page) {
   </table>`;
 }
 
+// Fairing diagrams are side-view usable-envelope profiles in meters.
+// Numbers come from each JSON ``fairing`` object; nothing is guessed beyond
+// a generic ogive sketch when only total height and max diameter are known
+// (New Glenn Rev C envelope with unpublished cone height).
+function fmtMeters(m) {
+  if (m == null || Number.isNaN(Number(m))) return '';
+  const n = Number(m);
+  let s = n.toFixed(3).replace(/\.?0+$/, '');
+  if (s.indexOf('.') === -1 && n % 1 !== 0) s = n.toFixed(3);
+  return s + ' m';
+}
+
+function fairingDiagramKind(f) {
+  if (!f || f.diagram === 'none') return 'text';
+  if (f.envelope_diameter_m != null && f.total_height_m != null) return 'envelope';
+  if (f.outer_diameter_m != null && f.envelope_diameter_m == null) return 'outer';
+  return 'text';
+}
+
+function fairingProfilePoints(f) {
+  const pts = [];
+  if (!f || fairingDiagramKind(f) !== 'envelope') return pts;
+  const envR = Number(f.envelope_diameter_m) / 2;
+  const total = Number(f.total_height_m);
+  const steps = f.cylinder_steps;
+  if (Array.isArray(steps) && steps.length) {
+    const first = steps[0];
+    pts.push({y: 0, r: Number(first.diameter_m) / 2});
+    pts.push({y: Number(first.height_m), r: Number(first.diameter_m) / 2});
+    for (let i = 1; i < steps.length; i++) {
+      const prev = steps[i - 1];
+      const step = steps[i];
+      const yShoulder = Number(prev.height_m);
+      const rWide = Number(step.diameter_m) / 2;
+      pts.push({y: yShoulder, r: rWide});
+      pts.push({y: Number(step.height_m), r: rWide});
+    }
+  } else {
+    pts.push({y: 0, r: envR});
+    const cyl = f.cylinder_height_m;
+    if (cyl != null) pts.push({y: Number(cyl), r: envR});
+    else if (f.generic_cone) pts.push({y: total * 0.78, r: envR});
+  }
+  const og = f.ogive_stations;
+  if (Array.isArray(og)) {
+    for (const st of og) {
+      const y = Number(st.height_m);
+      const r = st.tip_width_m != null ? Number(st.tip_width_m) / 2 : Number(st.diameter_m) / 2;
+      const last = pts[pts.length - 1];
+      if (last && y < last.y + 1e-6) continue;
+      if (last && Math.abs(y - last.y) < 1e-6) {
+        if (r < last.r) last.r = r;
+        continue;
+      }
+      pts.push({y, r});
+    }
+  } else if (f.cone_height_m != null && f.cylinder_height_m != null) {
+    pts.push({y: total, r: Math.max(0.04, envR * 0.06)});
+  } else if (f.generic_cone) {
+    pts.push({y: total, r: 0.06});
+  } else if (pts.length === 1 || pts[pts.length - 1].y < total) {
+    pts.push({y: total, r: Math.max(0.04, envR * 0.05)});
+  }
+  return pts;
+}
+
+function fairingSourceIcons(f) {
+  const srcs = (f && f.sources) || [];
+  return srcs.map(s => liftSource(s.url)).join(' ');
+}
+
+function fairingDimLine(x1, y1, x2, y2, label, cls) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const horiz = Math.abs(y2 - y1) < Math.abs(x2 - x1);
+  const lx = horiz ? mx : x1 - 6;
+  const ly = horiz ? y1 - 5 : my;
+  return `<g class="op-fairing-dim ${cls || ''}">
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>
+    <line x1="${x1}" y1="${y1 - 3}" x2="${x1}" y2="${y1 + 3}"/>
+    <line x1="${x2}" y1="${y2 - 3}" x2="${x2}" y2="${y2 + 3}"/>
+    <text x="${lx}" y="${ly}" class="op-fairing-dim-label">${esc(label)}</text>
+  </g>`;
+}
+
+function fairingSvgPath(pts, scale, ox, oy, flipY) {
+  if (!pts.length) return '';
+  const toX = r => ox + r * scale;
+  const toY = y => flipY(y);
+  let d = `M ${toX(0)} ${toY(0)}`;
+  for (const p of pts) d += ` L ${toX(p.r)} ${toY(p.y)}`;
+  const top = pts[pts.length - 1];
+  d += ` L ${toX(0)} ${toY(top.y)} Z`;
+  return d;
+}
+
+function fairingSvg(f) {
+  const kind = fairingDiagramKind(f);
+  if (kind === 'text') return '';
+  const padL = 52;
+  const padR = 28;
+  const padT = 18;
+  const padB = 42;
+  const drawW = 260;
+  if (kind === 'outer') {
+    const od = Number(f.outer_diameter_m);
+    const visualH = od * 2.6;
+    const scale = drawW / od;
+    const hPx = visualH * scale;
+    const w = padL + drawW + padR;
+    const h = padT + hPx + padB;
+    const ox = padL;
+    const oy = padT + hPx;
+    const toY = y => oy - y * scale;
+    const r = od / 2 * scale;
+    const arcY = toY(visualH) + r;
+    const body = `M ${ox} ${oy} L ${ox} ${arcY} A ${r} ${r} 0 0 1 ${ox + 2 * r} ${arcY} L ${ox + 2 * r} ${oy} Z`;
+    return `<svg class="op-fairing-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Fairing outline">
+      <path class="op-fairing-outer-path" d="${body}"/>
+      ${fairingDimLine(ox, oy + 14, ox + 2 * r, oy + 14, `Outer Ø ${fmtMeters(od)}`, 'op-fairing-dim-outer')}
+    </svg>`;
+  }
+  const pts = fairingProfilePoints(f);
+  const total = Number(f.total_height_m);
+  const maxR = Math.max(
+    Number(f.outer_diameter_m || 0) / 2,
+    Number(f.envelope_diameter_m) / 2,
+    ...pts.map(p => p.r),
+  );
+  const scale = Math.min(drawW / (2 * maxR), (drawW * 1.15) / total);
+  const hPx = total * scale;
+  const w = padL + maxR * 2 * scale + padR;
+  const h = padT + hPx + padB;
+  const ox = padL;
+  const oy = padT + hPx;
+  const flipY = y => oy - y * scale;
+  const envPath = fairingSvgPath(pts, scale, ox, oy, flipY);
+  let outerPath = '';
+  const outerR = f.outer_diameter_m != null ? Number(f.outer_diameter_m) / 2 : null;
+  if (outerR != null && outerR > Number(f.envelope_diameter_m) / 2 + 0.01) {
+    const outerPts = pts.map(p => ({y: p.y, r: outerR}));
+    outerPath = `<path class="op-fairing-shell" d="${fairingSvgPath(outerPts, scale, ox, oy, flipY)}"/>`;
+  }
+  const envRpx = Number(f.envelope_diameter_m) / 2 * scale;
+  const dims = [
+    fairingDimLine(ox + 2 * envRpx, oy + 12, ox, oy + 12,
+      `Envelope Ø ${fmtMeters(f.envelope_diameter_m)}`, ''),
+    fairingDimLine(ox - 10, oy, ox - 10, oy - hPx,
+      `Height ${fmtMeters(total)}`, 'op-fairing-dim-vert'),
+  ];
+  const cyl = f.cylinder_height_m;
+  if (cyl != null) {
+    const cy = oy - cyl * scale;
+    dims.push(fairingDimLine(ox - 24, oy, ox - 24, cy,
+      `Cylinder ${fmtMeters(cyl)}`, 'op-fairing-dim-vert'));
+  }
+  return `<svg class="op-fairing-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Fairing envelope diagram">
+    ${outerPath}
+    <path class="op-fairing-env" d="${envPath}"/>
+    ${dims.join('')}
+  </svg>`;
+}
+
+function renderFairing(page) {
+  const f = page.fairing;
+  if (!f) return '';
+  const kind = fairingDiagramKind(f);
+  const title = f.name ? `<p class="op-fairing-name">${esc(f.name)}</p>` : '';
+  const diagram = kind === 'text'
+    ? ''
+    : `<div class="op-fairing-fig">${fairingSvg(f)}</div>`;
+  const caption = f.caption
+    ? `<p class="op-fairing-caption">${esc(f.caption)} ${fairingSourceIcons(f)}</p>`
+    : '';
+  return `<h3>Fairing</h3><div class="op-fairing">${title}${diagram}${caption}</div>`;
+}
+
 // net_precision is the researched label ("January 2027", "NET 2027").
 // The stored net is often a month-end placeholder (2027-01-31) and must
 // not be shown as a calendar day.
@@ -274,6 +451,7 @@ function renderPage(page) {
     ${updated}
     <h3>Lift mass</h3>
     ${renderLift(page)}
+    ${renderFairing(page)}
     ${renderUpdates(page)}
     ${renderTake(page)}
     ${renderDemand(page)}

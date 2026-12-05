@@ -1597,6 +1597,77 @@ tbody tr[data-set]:focus-visible {
   margin: 0;
 }
 
+.op-fairing {
+  margin: 0.25rem 0 1.25rem;
+}
+
+.op-fairing-name {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.op-fairing-fig {
+  margin: 0.5rem 0 0.75rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.op-fairing-svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.op-fairing-env {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.op-fairing-shell {
+  fill: none;
+  opacity: 0.45;
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.2;
+}
+
+.op-fairing-outer-path {
+  fill: color-mix(in srgb, var(--muted) 10%, transparent);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.op-fairing-dim line {
+  stroke: var(--text-soft);
+  stroke-width: 1;
+}
+
+.op-fairing-dim-label {
+  fill: var(--muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.op-fairing-dim-vert .op-fairing-dim-label {
+  text-anchor: end;
+}
+
+.op-fairing-caption {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.op-fairing-caption .op-src {
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
 .op .status { white-space: normal; }
 
 .status-development { background: #1e3a5f; color: #93c5fd; }
