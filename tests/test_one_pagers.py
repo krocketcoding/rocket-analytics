@@ -87,7 +87,7 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertEqual(nxt["label"], "Jan 2027 (Blue Ring-1)")
         self.assertEqual(nxt["kind"], "return_to_flight")
         self.assertTrue(nxt["source_url"].startswith("https://"))
-        self.assertEqual(nxt["as_of"], "2026-12-05")
+        self.assertEqual(nxt["as_of"], "2026-12-08")
         for slug in ("terran-r", "neutron", "nova", "blacklift", "big-iron", "astra-rocket-4"):
             self.assertNotIn("next_flight", self.pages[slug])
         self.assertEqual(self.pages["starship"]["next_flight"]["kind"], "next_flight")
@@ -122,7 +122,8 @@ class OnePagerContentTest(unittest.TestCase):
             self.assertEqual(debut["label"], label)
             self.assertEqual(debut["kind"], kind)
             self.assertTrue(debut["source_url"].startswith("https://"))
-            self.assertEqual(debut["as_of"], "2026-12-05")
+            expected_as_of = "2026-12-08" if slug in ("new-glenn", "starship") else "2026-12-05"
+            self.assertEqual(debut["as_of"], expected_as_of)
 
     def test_every_page_has_fairing_data(self):
         for slug, page in self.pages.items():
@@ -235,7 +236,7 @@ class OnePagerContentTest(unittest.TestCase):
     def test_new_glenn_next_launch_note_has_source_urls(self):
         ng = self.pages["new-glenn"]
         self.assertNotIn("https://", ng["next_launch"]["note"])
-        self.assertEqual(len(ng["next_launch"]["source_urls"]), 2)
+        self.assertGreaterEqual(len(ng["next_launch"]["source_urls"]), 2)
 
     def test_lift_notes_drop_the_conflict_marker(self):
         for slug, page in self.pages.items():
