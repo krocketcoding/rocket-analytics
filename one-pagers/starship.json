@@ -4,7 +4,7 @@
   "slug": "starship",
   "ll2_id": 522,
   "status": "flight test (V3); first ship catch on Flight 15; Flight 16 date not announced; first Florida launch targeted Jan 2027",
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "first_launch": {
     "label": "Apr 20, 2023",
     "kind": "actual",
@@ -15,7 +15,7 @@
     "label": "Flight 16 (no official date)",
     "kind": "next_flight",
     "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
-    "as_of": "2026-12-08"
+    "as_of": "2026-12-11"
   },
   "image_url": "static/one-pagers/starship-flight-15.jpg",
   "image_credit": "SpaceX. Official mission photo; no open license stated.",
@@ -70,14 +70,21 @@
     "pad": null,
     "status": "To Be Determined",
     "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
-    "note": "SpaceX has not named a date, pad, or payload for Flight 16. Ship 43, the upper stage expected for that flight, completed a full-duration six-engine static fire on 6 December. An FAA air-traffic planning slide dated 3 December lists the flight no earlier than 16 December; Launch Library lists Starlink Group 31-3, December 2026, Pad 2. Both are planning or library entries, not SpaceX announcements. The Flight 15 booster root cause is still under investigation, and a ship-to-ship propellant transfer has not yet flown.",
+    "note": "SpaceX has not named a date, pad, or payload. Ship 43 completed its six-engine static fire on 6 December; Booster 23 had not yet reported a static fire as of 11 December. An FAA air-traffic planning slide (3 December) listed NET 16 December, and trackers citing NASASpaceflight now report NET 20 December. Launch Library lists Starlink Group 31-3, December 2026, Pad 2. These are planning, tracker, or library entries, not SpaceX announcements.",
     "source_urls": [
       "https://behindtheblack.com/behind-the-black/points-of-information/spacex-targeting-december-16-for-16th-starship-superheavy-test-flight/",
-      "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=522&mode=detailed"
+      "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=522&mode=detailed",
+      "https://starshipdesk.com/flights/F16/"
     ]
   },
   "take": "Starship has now flown 15 integrated tests. Version 3, flying from Pad 2 since May 2026, reached orbit on Flight 14, put Starlink V3 satellites into operational orbits on Flights 14 and 15, and on 14 November caught a returning ship at Starbase for the first time. The Flight 15 booster aborted its catch after an early boostback and was expended; SpaceX is still investigating. Ship 43 has completed its Flight 16 static fire, but SpaceX has not announced a date for that launch. SpaceX is shipping the first Super Heavy booster to Kennedy for propellant tests at LC-39A, and Elon Musk is targeting the first Cape Canaveral Starship launch in January 2027. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028.",
   "updates": [
+    {
+      "date": "2026-12-11",
+      "text": "Flight 16 trackers now report a target of no earlier than 20 December, moved from 16 December, after the Hawaii contingency airspace notice was replaced with one starting 20 December. NASASpaceflight reported the Pad 2 deluge system is back in service, setting up a static fire of Booster 23 as early as 11 December. SpaceX has not announced a date, and the flight is expected to launch from Starbase, with the first Florida launch coming on a later flight. These tracker dates are unofficial and are not a SpaceX date.",
+      "source_url": "https://starshipdesk.com/flights/F16/",
+      "source_label": "Starship Desk (citing NASASpaceflight)"
+    },
     {
       "date": "2026-12-07",
       "text": "SpaceX said the Super Heavy booster for the first Florida Starship launch is preparing to sail from the Port of Brownsville to Kennedy Space Center on its new barge, You'll Thank Me Later. The booster ships without engines. It will go through tanking tests at LC-39A, then receive its 33 Raptor 3 engines and a static fire there. The matching ship will finish static fires at Starbase and ship in January, and the flight will carry Starlink V3 satellites. A second barge is under construction. Elon Musk said the first Cape Canaveral launch is targeted for January 2027.",
@@ -298,6 +305,14 @@
     {
       "label": "behindtheblack.com",
       "url": "https://behindtheblack.com/behind-the-black/points-of-information/spacex-targeting-december-16-for-16th-starship-superheavy-test-flight/"
+    },
+    {
+      "label": "starshipdesk.com",
+      "url": "https://starshipdesk.com/flights/F16/"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/NASASpaceflight/status/2131243899498705207"
     }
   ],
   "order": 9,

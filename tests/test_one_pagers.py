@@ -87,7 +87,7 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertEqual(nxt["label"], "Jan 2027 (Blue Ring-1)")
         self.assertEqual(nxt["kind"], "return_to_flight")
         self.assertTrue(nxt["source_url"].startswith("https://"))
-        self.assertEqual(nxt["as_of"], "2026-12-08")
+        self.assertEqual(nxt["as_of"], "2026-12-11")
         for slug in ("terran-r", "neutron", "nova", "blacklift", "big-iron", "astra-rocket-4"):
             self.assertNotIn("next_flight", self.pages[slug])
         self.assertEqual(self.pages["starship"]["next_flight"]["kind"], "next_flight")
@@ -122,7 +122,12 @@ class OnePagerContentTest(unittest.TestCase):
             self.assertEqual(debut["label"], label)
             self.assertEqual(debut["kind"], kind)
             self.assertTrue(debut["source_url"].startswith("https://"))
-            expected_as_of = "2026-12-08" if slug in ("new-glenn", "starship") else "2026-12-05"
+            if slug == "terran-r":
+                expected_as_of = "2026-12-11"
+            elif slug in ("new-glenn", "starship"):
+                expected_as_of = "2026-12-08"
+            else:
+                expected_as_of = "2026-12-05"
             self.assertEqual(debut["as_of"], expected_as_of)
 
     def test_every_page_has_fairing_data(self):
