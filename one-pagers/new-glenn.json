@@ -4,7 +4,7 @@
   "slug": "new-glenn",
   "ll2_id": 138,
   "status": "limited operations (awaiting return to flight after May 2026 pad explosion)",
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "first_launch": {
     "label": "Jan 16, 2025",
     "kind": "actual",
@@ -15,7 +15,7 @@
     "label": "Jan 2027 (Blue Ring-1)",
     "kind": "return_to_flight",
     "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-11",
     "expected": "2027-01"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
@@ -74,16 +74,23 @@
     "status": "To Be Determined",
     "ll2_launch_id": "a5e81552-ecdd-4d89-b6bd-b594e22ca891",
     "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
-    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC. Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January. An FAA air-traffic planning deck dated 3 December 2026 lists targets of 22 January 2027 for the next flight (\"New Glenn 4.1\") and 20 February 2027 for the following one (\"New Glenn 5\"). Those are airspace planning dates, not Blue Origin announcements, and the slide names no payloads.",
+    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC. Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January. An FAA air-traffic planning deck dated 3 December 2026 lists targets of 22 January 2027 for the next flight (\"New Glenn 4.1\") and 20 February 2027 for the following one (\"New Glenn 5\"). Those are airspace planning dates, not Blue Origin announcements, and the slide names no payloads. Limp told reporters on 8 December the company is targeting the second half of January (Ars Technica, 9 December); Blue Origin has still not posted a date.",
     "source_urls": [
       "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
       "https://www.usatoday.com/story/tech/space/2026/12/02/blue-origin-new-glenn-2027-flight-explosion/93030146007/",
       "https://behindtheblack.com/behind-the-black/points-of-information/spacex-targeting-december-16-for-16th-starship-superheavy-test-flight/",
-      "https://compass.atfm.aero/public_svcdynamic/getfile?download=false&fileuuid=0b72ef19-79ff-4246-9f6d-123e559d59ec"
+      "https://compass.atfm.aero/public_svcdynamic/getfile?download=false&fileuuid=0b72ef19-79ff-4246-9f6d-123e559d59ec",
+      "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/"
     ]
   },
   "take": "New Glenn has reached orbit and recovered and reflown a booster, but 2026 went badly: NG-3 left AST SpaceMobile's BlueBird 7 in an unusable orbit, and a May 28 hot-fire explosion wrecked LC-36. Return to flight is still targeted for January 2027. In early December the second stage passed its first acceptance hotfire at Stennis, Amazon Leo booked 120 more New Glenn flights from 2029, and Blue Origin closed a first outside funding round of more than $10 billion at a valuation above $140 billion, which the company says will accelerate high-cadence launches and constellation build-out. The near-term test is still cadence from one rebuilt pad; capital and backlog are less of a question than pad and flight rate.",
   "updates": [
+    {
+      "date": "2026-12-09",
+      "text": "After a tour of Launch Complex 36A on 8 December, CEO Dave Limp told reporters Blue Origin is targeting the second half of January for return to flight, Ars Technica reported; the same report said other credible sources suggested March is reasonable. Limp said most major construction at LC-36A should be done by the end of December, followed by pad activation and qualification, and that Blue Origin is aiming for more than 20 New Glenn launches in 2027. Ars also reported upper stages are being built about every 22 days and BE-4 engines about every four days, a New Glenn backlog above $30 billion, and that LC-36B (for the 9x4 variant) could be complete by the end of 2027.",
+      "source_url": "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/",
+      "source_label": "Ars Technica"
+    },
     {
       "date": "2026-12-07",
       "text": "Blue Origin raised more than $10 billion in its first external funding round, a Series A led by Coatue and Jeff Bezos that values the company at more than $140 billion. Amazon, NVIDIA and OpenAI also took part. Blue Origin said the money will speed up high-cadence New Glenn launches and the build-out of its TeraWave and Project Sunrise constellations.",
@@ -315,11 +322,12 @@
       ]
     },
     {
-      "text": "The constraint is still supply, not demand. The vehicle has flown three times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and they depend on a single rebuilt pad, LC-36. The December second-stage hotfire at Stennis is progress on the hardware that failed in April, and the Series A funding announced on 7 December is explicitly aimed at higher launch cadence and expanded production and recovery infrastructure, but 2027 dates should still be expected to slide unless flight rate ramps quickly. Amazon's 120 new flights do not start until 2029.",
+      "text": "The constraint is still supply, not demand. The vehicle has flown three times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and they depend on a single rebuilt pad, LC-36. Blue Origin says it is aiming for more than 20 launches in 2027 and is producing stages and engines ahead of the pad (company statements to Ars Technica), but cadence depends on the rebuilt pad. The December second-stage hotfire at Stennis is progress on the hardware that failed in April, and the Series A funding announced on 7 December is explicitly aimed at higher launch cadence and expanded production and recovery infrastructure, but 2027 dates should still be expected to slide unless flight rate ramps quickly. Amazon's 120 new flights do not start until 2029.",
       "source_urls": [
         "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
         "https://www.blueorigin.com/news/new-glenn-second-stage-completes-first-hotfire-at-stennis",
-        "https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a"
+        "https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a",
+        "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/"
       ]
     }
   ],
@@ -415,6 +423,10 @@
     {
       "label": "compass.atfm.aero",
       "url": "https://compass.atfm.aero/public_svcdynamic/getfile?download=false&fileuuid=0b72ef19-79ff-4246-9f6d-123e559d59ec"
+    },
+    {
+      "label": "arstechnica.com",
+      "url": "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/"
     }
   ],
   "order": 1,
