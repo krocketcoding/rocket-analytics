@@ -1,11 +1,11 @@
 {
-  "api_count": 7683,
+  "api_count": 7688,
   "complete": true,
   "format_version": 1,
-  "generated_at": "2026-12-06T13:53:51.792555+00:00",
-  "launch_count": 7683,
+  "generated_at": "2026-12-13T19:27:48.958007+00:00",
+  "launch_count": 7688,
   "ll2_version": "2.2.0",
-  "max_last_updated": "2026-12-06T00:39:20Z",
+  "max_last_updated": "2026-12-13T14:31:44Z",
   "source": {
     "name": "Launch Library 2 (The Space Devs)",
     "terms": "https://github.com/TheSpaceDevs/Tutorials/blob/main/faqs/faq_TSD.md",
