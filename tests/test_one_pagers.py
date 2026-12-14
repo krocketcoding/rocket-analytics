@@ -124,6 +124,8 @@ class OnePagerContentTest(unittest.TestCase):
             self.assertTrue(debut["source_url"].startswith("https://"))
             if slug == "terran-r":
                 expected_as_of = "2026-12-11"
+            elif slug == "nova":
+                expected_as_of = "2026-12-14"
             elif slug in ("new-glenn", "starship"):
                 expected_as_of = "2026-12-08"
             else:

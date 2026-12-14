@@ -42,6 +42,9 @@ jobs:
         run: python main.py build --fetch --max-cache-age 3
         env:
           LL2_API_KEY: ${{ secrets.LL2_API_KEY }}
+          # Umami analytics is opt-in: the site only gets the tracker
+          # when the UMAMI_WEBSITE_ID repo variable is set.
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
       # Pin Node for the JS tests — runner images drift over time.
       - uses: actions/setup-node@v7
         with:

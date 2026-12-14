@@ -3,8 +3,8 @@
   "company": "SpaceX",
   "slug": "starship",
   "ll2_id": 522,
-  "status": "flight test (V3); first ship catch on Flight 15; Flight 16 date not announced; first Florida launch targeted Jan 2027",
-  "updated": "2026-12-11",
+  "status": "Flight test (V3); first ship catch on Flight 15; Flight 16 date not announced; first Florida launch targeted Jan 2027",
+  "updated": "2026-12-14",
   "first_launch": {
     "label": "Apr 20, 2023",
     "kind": "actual",
@@ -15,7 +15,7 @@
     "label": "Flight 16 (no official date)",
     "kind": "next_flight",
     "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
-    "as_of": "2026-12-11"
+    "as_of": "2026-12-14"
   },
   "image_url": "static/one-pagers/starship-flight-15.jpg",
   "image_credit": "SpaceX. Official mission photo; no open license stated.",
@@ -70,15 +70,28 @@
     "pad": null,
     "status": "To Be Determined",
     "source_url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
-    "note": "SpaceX has not named a date, pad, or payload. Ship 43 completed its six-engine static fire on 6 December; Booster 23 had not yet reported a static fire as of 11 December. An FAA air-traffic planning slide (3 December) listed NET 16 December, and trackers citing NASASpaceflight now report NET 20 December. Launch Library lists Starlink Group 31-3, December 2026, Pad 2. These are planning, tracker, or library entries, not SpaceX announcements.",
+    "note": "SpaceX has not named a date, pad, or payload. Ship 43 completed its six-engine static fire on 6 December; Booster 23 completed a full-duration, 33-engine static fire on 11 December (SpaceX confirmed 12 December). An FAA air-traffic planning slide (3 December) listed NET 16 December, and trackers and press now report NET 20 December. Launch Library lists Starlink Group 31-3, December 2026, Pad 2. These are planning, tracker, or library entries, not SpaceX announcements.",
     "source_urls": [
       "https://behindtheblack.com/behind-the-black/points-of-information/spacex-targeting-december-16-for-16th-starship-superheavy-test-flight/",
       "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=522&mode=detailed",
-      "https://starshipdesk.com/flights/F16/"
+      "https://starshipdesk.com/flights/F16/",
+      "https://x.com/SpaceX/status/2131794819584491979"
     ]
   },
-  "take": "Starship has now flown 15 integrated tests. Version 3, flying from Pad 2 since May 2026, reached orbit on Flight 14, put Starlink V3 satellites into operational orbits on Flights 14 and 15, and on 14 November caught a returning ship at Starbase for the first time. The Flight 15 booster aborted its catch after an early boostback and was expended; SpaceX is still investigating. Ship 43 has completed its Flight 16 static fire, but SpaceX has not announced a date for that launch. SpaceX is shipping the first Super Heavy booster to Kennedy for propellant tests at LC-39A, and Elon Musk is targeting the first Cape Canaveral Starship launch in January 2027. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028.",
+  "take": "Starship has now flown 15 integrated tests. Version 3, flying from Pad 2 since May 2026, reached orbit on Flight 14, put Starlink V3 satellites into operational orbits on Flights 14 and 15, and on 14 November caught a returning ship at Starbase for the first time. The Flight 15 booster aborted its catch after an early boostback and was expended; SpaceX is still investigating. Ship 43 and Booster 23 have both completed Flight 16 static fires, but SpaceX has not announced a launch date. The first Florida Super Heavy (Booster 24 in press reports) arrived at Kennedy on 12 December and rolled to Gigabay on 13 December for LC-39A tanking tests; the matching ship is expected in January, and Kennedy leadership has said a late-January Florida launch is possible if the next Texas flight goes well. Musk still targets January 2027 for the first Cape Starship launch. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028.",
   "updates": [
+    {
+      "date": "2026-12-13",
+      "text": "The Super Heavy booster for the first Florida Starship launch (Booster 24 in press reports) arrived at Kennedy Space Center's turn basin on 12 December aboard the barge You'll Thank Me Later and was rolled to SpaceX's Gigabay on 13 December; it travelled without its 33 Raptor engines. SpaceX said it brings the company one step closer to launching Starship from Florida. Spaceflight Now reported the matching ship is expected at Kennedy in January, and Kennedy Director Brian Hughes said on 9 December a late-January Florida launch is possible if the next Texas flight goes well.",
+      "source_url": "https://x.com/SpaceX/status/2132196745656356975",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "Booster 23 completed a full-duration, 33-engine static fire at Starbase Pad 2 ahead of Flight 16 (SpaceX confirmed it in a 12 December post). Flight 16 is tentatively targeted for 20 December per trackers and press, but SpaceX has not announced a date.",
+      "source_url": "https://x.com/SpaceX/status/2131794819584491979",
+      "source_label": "SpaceX"
+    },
     {
       "date": "2026-12-11",
       "text": "Flight 16 trackers now report a target of no earlier than 20 December, moved from 16 December, after the Hawaii contingency airspace notice was replaced with one starting 20 December. NASASpaceflight reported the Pad 2 deluge system is back in service, setting up a static fire of Booster 23 as early as 11 December. SpaceX has not announced a date, and the flight is expected to launch from Starbase, with the first Florida launch coming on a later flight. These tracker dates are unofficial and are not a SpaceX date.",
@@ -148,7 +161,7 @@
   ],
   "demand_analysis": [
     {
-      "text": "Near-term demand is SpaceX's own Starlink V3 constellation. Flight 13 first deployed 20 V3 satellites on a suborbital path. Flights 14 and 15 each placed 26 V3 satellites into orbit, with contact confirmed on both missions. The current vehicle page and a June 2026 investor deck also name Starlink Mobile V2 and AI compute satellites as Starship V3 use cases. SpaceX has talked about reaching weekly Starship flights by early 2027; that is a company goal, not a published manifest. As of 8 December, Flight 16 still has no official date, while the first Starship launch from LC-39A is being prepared with Starlink V3 payloads and Musk has pointed to January 2027.",
+      "text": "Near-term demand is SpaceX's own Starlink V3 constellation. Flight 13 first deployed 20 V3 satellites on a suborbital path. Flights 14 and 15 each placed 26 V3 satellites into orbit, with contact confirmed on both missions. The current vehicle page and a June 2026 investor deck also name Starlink Mobile V2 and AI compute satellites as Starship V3 use cases. SpaceX has talked about reaching weekly Starship flights by early 2027; that is a company goal, not a published manifest. As of 14 December, Flight 16 still has no official date despite pad static fires on both stages, while the first Florida Super Heavy is at Kennedy for LC-39A propellant tests ahead of a Starlink V3 flight Musk has pointed to in January 2027.",
       "source_urls": [
         "https://www.spacex.com/launches/starship-flight-13",
         "https://www.spacex.com/launches/starship-flight-14",
@@ -157,7 +170,9 @@
         "https://content.spacex.com/cms-assets/assets/SpaceX%20IPO%20Roadshow.pdf",
         "https://thespaceroad.com/articles/when-is-starship-flight-16/",
         "https://www.spacex.com/updates/starship-to-florida",
-        "https://www.clickorlando.com/news/local/2026/12/08/spacex-starship-will-launch-from-florida-in-january-2027-elon-musk-says/"
+        "https://www.clickorlando.com/news/local/2026/12/08/spacex-starship-will-launch-from-florida-in-january-2027-elon-musk-says/",
+        "https://x.com/SpaceX/status/2132196745656356975",
+        "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/"
       ]
     },
     {
@@ -167,13 +182,14 @@
       ]
     },
     {
-      "text": "Third-party demand is still thin compared with Starlink. In January 2024, Starlab Space selected Starship to launch its commercial station on a single flight, with the company then aiming to fly before the International Space Station is decommissioned. Launch Library lists that mission no earlier than 2029 from Kennedy Space Center's Launch Complex 39A. Operational Version 3 flights have all used Pad 2 at Starbase; SpaceX is now moving hardware to 39A for its first Florida Starship launch, which press and Launch Library treat as a follow-on flight after Flight 16, with Musk targeting January 2027. The near-term limit is still how fast both stages can be flown and reused \u2014 only one ship has been caught, and the Flight 15 booster was lost.",
+      "text": "Third-party demand is still thin compared with Starlink. In January 2024, Starlab Space selected Starship to launch its commercial station on a single flight, with the company then aiming to fly before the International Space Station is decommissioned. Launch Library lists that mission no earlier than 2029 from Kennedy Space Center's Launch Complex 39A. Operational Version 3 flights have all used Pad 2 at Starbase; SpaceX has the first Florida Super Heavy at Kennedy for LC-39A checkouts, which press and Launch Library treat as a follow-on flight after Flight 16, with Musk targeting January 2027 and Kennedy leadership citing late January as possible if the next Texas flight succeeds. The near-term limit is still how fast both stages can be flown and reused \u2014 only one ship has been caught, and the Flight 15 booster was lost.",
       "source_urls": [
         "https://spacenews.com/starlab-commercial-space-station-to-launch-on-starship/",
         "https://www.spacex.com/launches/starship-flight-15/",
         "https://www.spacex.com/vehicles/starship",
         "https://www.spacex.com/updates/starship-to-florida",
-        "https://aviationweek.com/space/operations-safety/spacex-targets-first-starship-flight-ksc-january-musk"
+        "https://aviationweek.com/space/operations-safety/spacex-targets-first-starship-flight-ksc-january-musk",
+        "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/"
       ]
     }
   ],
@@ -313,6 +329,22 @@
     {
       "label": "x.com",
       "url": "https://x.com/NASASpaceflight/status/2131243899498705207"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2132196745656356975"
+    },
+    {
+      "label": "spaceflightnow.com",
+      "url": "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2131794819584491979"
+    },
+    {
+      "label": "starshipdesk.com",
+      "url": "https://starshipdesk.com/tests/static-fires/"
     }
   ],
   "order": 9,

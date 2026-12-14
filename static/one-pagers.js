@@ -144,10 +144,14 @@ function shortStatus(page) {
   return page.status || '';
 }
 
-function statusPill(page) {
+function statusPill(page, titled) {
   const kind = statusKind(page);
   const cls = kind ? ` status-${kind}` : '';
-  return `<span class="status${cls}">${esc(shortStatus(page))}</span>`;
+  const label = shortStatus(page);
+  // The index truncates long statuses with an ellipsis — a title keeps
+  // the clipped text reachable on hover.
+  const title = titled ? ` title="${esc(label)}"` : '';
+  return `<span class="status${cls}"${title}>${esc(label)}</span>`;
 }
 
 // first_launch.label is the researched phrase ("Jan 16, 2025",
@@ -565,7 +569,7 @@ function renderIndex() {
     <a class="op-index-row" href="#/one-pagers/${esc(p.slug)}">
       <span class="op-index-name">${esc(p.name || '')}</span>
       <span class="op-company">${esc(p.company || '')}</span>
-      ${statusPill(p)}
+      ${statusPill(p, true)}
     </a>${debut ? `<span class="op-index-debut">${debut}</span>` : ''}
   </li>`;
   }).join('');
@@ -667,6 +671,7 @@ function syncOnePager() {
     document.title = 'Updates — Rocket Analytics';
   } else {
     const page = pageBySlug(route.slug);
+    trackEvent('rocket-update-open', {rocket: route.slug});
     panel.innerHTML = page ? renderPage(page) : renderMissing(route.slug);
     document.title = page ? `${page.name} — Rocket Analytics` : 'Rocket Analytics';
   }

@@ -1720,6 +1720,18 @@ tbody tr[data-set]:focus-visible {
 
 .op .status { white-space: normal; }
 
+/* Index rows stay one line: a long status clips with an ellipsis
+   instead of wrapping its text or forcing a break. The full status
+   still shows on the rocket's page; the pill's title attribute reveals
+   it on hover. */
+.op-index-row .status {
+  max-width: 9rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .status-development { background: #1e3a5f; color: #93c5fd; }
 .status-limited { background: #431407; color: #fb923c; }
 .status-operational { background: #14532d; color: #4ade80; }

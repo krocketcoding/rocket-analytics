@@ -81,6 +81,10 @@ Two automated workflows:
 - `deploy.yml` rebuilds the site on every push to `master`, every 4 hours on a schedule, and on dispatch; 
 - `archive.yml` runs `update-archive` weekly and commits the result. Both run the test suites before deploying.
 
+Analytics are opt-in: setting the `UMAMI_WEBSITE_ID` repository variable makes the build inject an
+[Umami](https://umami.is/) tracker. It counts page views plus custom events for view-picker changes, rocket
+update-page opens, and offline-bundle downloads. The offline single-file build never includes it.
+
 ## Useful Links
 
 - Launch Library 2 API: [Documentation](https://ll.thespacedevs.com/docs/) ·

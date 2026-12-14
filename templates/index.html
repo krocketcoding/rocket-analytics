@@ -14,6 +14,14 @@
   <style>{{ inline_css | safe }}</style>
   {% else %}
   <link rel="stylesheet" href="{{ css_href }}">
+  {# Umami analytics is opt-in: build.py passes umami_src only when the
+     build was configured with a website id (UMAMI_WEBSITE_ID), so the
+     tag — and all tracking — is absent otherwise and always in the
+     offline build. defer like the app scripts; their trackEvent helper
+     no-ops when window.umami never shows up. #}
+  {% if umami_src %}
+  <script defer src="{{ umami_src }}" data-website-id="{{ umami_id }}"></script>
+  {% endif %}
   {# Online scripts go in <head> with defer: the preload scanner finds
      them immediately and downloads them while the large data block
      streams. defer preserves order and runs after parsing, so app.js
@@ -44,7 +52,7 @@
          it hides on phones, leaving just the buttons. #}
       <span class="hdr-updated">Updated <span class="data-updated"></span></span>
       <button id="reset-layout" class="hdr-btn hdr-accent" type="button" aria-label="Reset layout" title="Reset layout">⟲</button>
-      {% if not offline %}<a class="hdr-btn" href="{{ offline_href }}" download aria-label="Download offline copy" title="Download offline copy">↓</a>{% endif %}
+      {% if not offline %}<a id="dl-offline" class="hdr-btn" href="{{ offline_href }}" download aria-label="Download offline copy" title="Download offline copy">↓</a>{% endif %}
       <div class="hdr-info pick-filter">
         <button id="hdr-info-btn" class="hdr-btn" type="button" aria-label="About this data" title="About this data">ⓘ</button>
         {# The old footer copy lives in this popover — the pick-pop class

@@ -438,6 +438,7 @@ function makePane() {
 
   pane.select.addEventListener('change', () => {
     pane.defId = pane.select.value;
+    trackEvent('view-select', {view: pane.defId});
     // Keep the year scope when swapping between charts — comparing the
     // same year across views is the common case. Table panes get a
     // fresh {q} filter shape instead.
@@ -787,6 +788,11 @@ addEventListener('hashchange', () => {
 $('hdr-info-btn').addEventListener('click', () => {
   $('hdr-pop').hidden = !$('hdr-pop').hidden;
 });
+
+// The offline-bundle download is a plain anchor, so a click listener is
+// the only hook its event needs. The link doesn't exist in the offline
+// build — $('dl-offline') is null there.
+$('dl-offline')?.addEventListener('click', () => trackEvent('offline-download'));
 
 $('reset-layout').addEventListener('click', () => {
   try { localStorage.removeItem(STORAGE_KEY); } catch {}

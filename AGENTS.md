@@ -59,6 +59,10 @@
 - Update text loads lazily online via `launch-updates.js`
   (`DATA.meta.updates_src`); `renderUpdates` handles loading/error states.
   Offline keeps updates inline.
+- Umami analytics is opt-in: `UMAMI_WEBSITE_ID` at build time (a
+  deploy.yml repo variable) injects the tracker into the online page.
+  `trackEvent(name, data)` in app.js no-ops whenever `window.umami`
+  is absent — always true in the offline build.
 
 ## Verifying changes
 
