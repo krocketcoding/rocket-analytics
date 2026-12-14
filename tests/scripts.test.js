@@ -22,7 +22,11 @@ test('concatenated scripts compile', t => {
   if (!fs.existsSync(HTML)) return t.skip('requires site/index.html — run python main.py first');
   // Srcs are relative to site/ ("static/app.js?v=…"); the repo's static/
   // has the same layout, so read the current sources, not the build copy.
-  const srcs = [...fs.readFileSync(HTML, 'utf8').matchAll(/<script defer src="([^"?]+)/g)].map(m => m[1]);
+  const srcs = [...fs.readFileSync(HTML, 'utf8').matchAll(/<script defer src="([^"?]+)/g)]
+    .map(m => m[1])
+    // External scripts (the opt-in Umami tracker) aren't repo files —
+    // the collision check only covers what the build copies from static/.
+    .filter(src => !src.includes('://'));
   assert.ok(srcs.length, 'no <script defer src> tags found in site/index.html');
   const bundle = srcs.map(src => fs.readFileSync(path.join(ROOT, src), 'utf8')).join('\n');
   assert.doesNotThrow(() => new vm.Script(bundle, {filename: 'bundle.js'}));

@@ -48,4 +48,10 @@ JS_FILES = [STATIC_DIR / name for name in (
 PATCH_IMAGE_PX = 128   # mission patches render at 72px
 ROCKET_IMAGE_PX = 640  # rocket photos render full-width in the modal
 IMAGE_QUALITY = 65     # WebP quality for embedded images
+
+# Optional Umami analytics: the site only gets the tracker when the
+# build sees a website id — deploy.yml feeds it from a repo variable.
+# The offline build never includes the tracker.
+UMAMI_ID_ENV = "UMAMI_WEBSITE_ID"
+UMAMI_SCRIPT_URL = "https://cloud.umami.is/script.js"
 IMAGE_CACHE_DIR = ROOT / "image-cache"

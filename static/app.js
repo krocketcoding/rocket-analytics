@@ -43,6 +43,13 @@ const isWebUrl = url => /^https?:\/\//i.test(url || '');
 const extLink = (label, url) => isWebUrl(url)
   ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
 
+// Umami custom events. window.umami only exists when the build was
+// configured with a website id (UMAMI_WEBSITE_ID — see build.py) and
+// the tracker script loaded, so every call safely no-ops in the
+// offline bundle, in unconfigured builds, and when a blocker strips
+// the script.
+const trackEvent = (name, data) => window.umami?.track(name, data);
+
 // ISO 8601 durations ("P3DT12H" as stored by the API) -> "3d 12h"
 const fmtDuration = s => {
   const m = s && s.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:[\d.]+S)?)?$/);

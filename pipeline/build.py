@@ -2,11 +2,13 @@
 
 import hashlib
 import json
+import os
 import shutil
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .config import CSS_FILE, JS_FILES, OFFLINE_FILE, SITE_DIR, STATIC_DIR, TEMPLATES_DIR
+from .config import (CSS_FILE, JS_FILES, OFFLINE_FILE, SITE_DIR, STATIC_DIR,
+                     TEMPLATES_DIR, UMAMI_ID_ENV, UMAMI_SCRIPT_URL)
 from .dataset import build_dataset, split_updates
 from .offline_bundle import build_offline_bundle
 from .one_pagers import attach_one_pagers
@@ -66,11 +68,18 @@ def build_site(upcoming, previous, data_updated, complete=True):
     updates_file.write_text(updates_js, encoding="utf-8")
     core["meta"]["updates_src"] = versioned(updates_file.name, updates_js.encode("utf-8"))
 
+    # Umami is opt-in — the deploy workflow feeds the website id from a
+    # repo variable, and the template only emits the tracker tag when a
+    # build had one. The offline render below never sees these.
+    umami_id = os.environ.get(UMAMI_ID_ENV) or None
+    umami_src = umami_id and UMAMI_SCRIPT_URL
+
     template = env.get_template("index.html")
     (SITE_DIR / "index.html").write_text(
         template.render(data=core, css_href=asset_url(CSS_FILE),
                         js_srcs=[asset_url(f) for f in JS_FILES],
-                        offline_href=OFFLINE_HREF),
+                        offline_href=OFFLINE_HREF,
+                        umami_id=umami_id, umami_src=umami_src),
         encoding="utf-8")
     print(f"Site built in {SITE_DIR}/")
 

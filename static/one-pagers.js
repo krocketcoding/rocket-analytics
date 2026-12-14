@@ -667,6 +667,7 @@ function syncOnePager() {
     document.title = 'Updates — Rocket Analytics';
   } else {
     const page = pageBySlug(route.slug);
+    trackEvent('rocket-update-open', {rocket: route.slug});
     panel.innerHTML = page ? renderPage(page) : renderMissing(route.slug);
     document.title = page ? `${page.name} — Rocket Analytics` : 'Rocket Analytics';
   }
