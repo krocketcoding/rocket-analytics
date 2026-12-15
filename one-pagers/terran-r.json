@@ -3,13 +3,13 @@
   "company": "Relativity Space",
   "slug": "terran-r",
   "ll2_id": 482,
-  "status": "in development (Stage 1 mated and headed to Stennis; Stage 2 mission-duty-cycle test complete)",
-  "updated": "2026-12-05",
+  "status": "in development (first LC-16 pad advancing; Amazon Leo 70-plus-launch deal; KSC factory sublease approved; flight-1 Stage 1 nearly complete)",
+  "updated": "2026-12-11",
   "first_launch": {
     "label": "Late 2026 (likely 2027)",
     "kind": "projected",
     "source_url": "https://www.relativityspace.com/terran-r",
-    "as_of": "2026-12-05",
+    "as_of": "2026-12-11",
     "expected": "2027-01"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/terran_r_image_20220912002151.png",
@@ -56,10 +56,25 @@
     "payload": null,
     "pad": "LC-16, Cape Canaveral SFS",
     "source_url": "https://www.relativityspace.com/terran-r",
-    "note": "No flight-1 payload has been named. LL2's earliest Terran R entry is Intelsat-1, NET 2027 (year precision), from LC-16 (LL2 id 2e37a196-f5f8-4496-96ae-63f4b6b27912), but it is not labeled as the maiden flight."
+    "note": "No flight-1 payload has been named. LL2's earliest Terran R entry is Intelsat-1, NET 2027 (year precision), from LC-16 (LL2 id 2e37a196-f5f8-4496-96ae-63f4b6b27912), but it is not labeled as the maiden flight. Ars Technica on 10 December reported the first stage is expected to ship from Long Beach to Stennis this month for a test firing and that Relativity targets a 2027 first launch from Florida; FlightGlobal and the Orlando Sentinel also point to 2027.",
+    "source_urls": [
+      "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/"
+    ]
   },
-  "take": "Of the unflown vehicles, Terran R still has the most finished hardware. Stage 2 has closed its first integrated test campaign with a 420-second mission-duty-cycle burn at Stennis, and the flight-1 first stage is now mated with all 13 Aeon R engines and bound for Stennis. Relativity still says first launch is late 2026, but the Stage 1 hot fire, shipping, and pad assembly remain, so a 2027 debut is the realistic read.",
+  "take": "Of the unflown vehicles, Terran R still has the most finished hardware and the freshest commercial momentum: Amazon Leo committed to 70-plus Terran R launches (28 already ordered, flights from 2028), and Relativity is doubling down on Florida with a second LC-16 pad, a second-stage test stand at Kennedy, and a second factory beside Long Beach after Space Florida approved the KSC sublease. Stage 2 has closed its first integrated campaign with a 400-plus-second hotfire, flight-one engines are acceptance-tested, and final integration of the first stage is nearly complete ahead of shipment to Stennis. Relativity still says late 2026 publicly, but Stage 1 hot fire, pad completion, and logistics still point to a 2027 debut as the realistic read.",
   "updates": [
+    {
+      "date": "2026-12-10",
+      "text": "Relativity announced a launch agreement with Amazon Leo: Relativity will make more than 70 Terran R launches available to Amazon Leo, 28 of which are already ordered, with launches beginning in 2028, building on a smaller 2024 agreement. Relativity also announced Florida expansion: a second launch pad at LC-16 (Space Force right of entry), a second-stage test stand at Kennedy Space Center (right of entry and NEPA approval), and a second Terran R factory at KSC alongside Long Beach (environmental review in its final stages). Buildout of the first LC-16 pad is rapidly advancing (horizontal integration facility, lightning protection, propellant tanks). Relativity said it has qualified all primary structures, acceptance-tested all flight-one engines, and completed a more than 400-second second-stage hotfire; final integration of the first stage is nearly complete ahead of shipment to NASA Stennis; flight-two engines are all built and flight-three engines are in rapid production.",
+      "source_url": "https://www.relativityspace.com/press-release/amazon-leo",
+      "source_label": "Relativity"
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Space Florida's board voted unanimously to complete negotiations and enter a 30-year sublease, with renewal options, for about 239 acres at Kennedy Space Center (Project Forge) for the Terran R factory site. Space Florida said the initial $565 million expansion phase would create 590 jobs.",
+      "source_url": "https://www.usatoday.com/story/tech/space/2026/12/11/relativity-space-kennedy-space-center-expansion/93180559007/",
+      "source_label": "USA Today"
+    },
     {
       "date": "2026-12-03",
       "text": "Stage 2 completed a 420-second mission-duty-cycle test at NASA Stennis on the A2 stand: a full-duration burn, coast, and igniter hotfire, on the first attempt with no aborts. Relativity said the test closes the first integrated stage test campaign (two cryogenic proof tests, two wet dress rehearsals, and two full-duration hotfires).",
@@ -74,7 +89,7 @@
     },
     {
       "date": "2026-11-23",
-      "text": "Space Florida's Investment Committee recommended completing negotiations with Relativity (Project Forge) on a 30-year sublease, with renewal options, for 200-plus acres at Kennedy Space Center's Block 6. Florida Today, which Relativity did not comment to, reported an initial $565 million expansion phase projected to create 590 jobs. The Space Florida board is scheduled to vote on December 10, 2026; as of this research the vote had not been held.",
+      "text": "Space Florida's Investment Committee recommended completing negotiations with Relativity (Project Forge) on a 30-year sublease, with renewal options, for 200-plus acres at Kennedy Space Center's Block 6. Florida Today, which Relativity did not comment to, reported an initial $565 million expansion phase projected to create 590 jobs. The board vote followed on December 10, 2026.",
       "source_url": "https://www.tcpalm.com/story/tech/science/space/2026/11/30/relativity-space-stoke-space-prepping-to-launch-rockets-from-florida-top-321-launch-space-newsletter/93015145007/",
       "source_label": "Florida Today"
     },
@@ -158,13 +173,16 @@
   ],
   "demand_analysis": [
     {
-      "text": "Relativity gives no mission count. Its only backlog figure is 'more than $3 billion in launch service agreements'. Named demand includes multi-launch GEO/MEO deals with Intelsat and SES (the SES deal was expanded in Nov 2025 with an undisclosed number of launches), NASA's Aeolus Mars orbiter for 2028 (which Relativity is also building), and an Impulse Space Helios/lander Moon Base mission from 2028. Press reports also cite OneWeb/Eutelsat and government customers, but no individual missions are disclosed. Most of the $3B therefore cannot be tied to specific flights, and no pricing is public. Space Florida's investment committee has recommended a 30-year KSC sublease for a $565 million expansion phase, with a board vote still pending as of 5 December.",
+      "text": "Relativity gives no mission count. Its only backlog figure is 'more than $3 billion in launch service agreements'. Amazon Leo is now the largest named customer: Relativity made more than 70 Terran R launches available to Amazon Leo, 28 of which are already ordered, with flights beginning in 2028, building on a smaller 2024 agreement. That buy signals demand for reusable heavy-lift capacity as Amazon's other rockets are constrained, and Relativity is funding a second pad, a second factory, and a second-stage test stand to match it. Other named demand includes multi-launch GEO/MEO deals with Intelsat and SES (the SES deal was expanded in Nov 2025 with an undisclosed number of launches), NASA's Aeolus Mars orbiter for 2028 (which Relativity is also building), and an Impulse Space Helios/lander Moon Base mission from 2028. Press reports also cite OneWeb/Eutelsat and government customers, but no individual missions are disclosed. Most of the published backlog therefore cannot be tied to specific flights, and no pricing is public. Space Florida approved the KSC sublease on 10 December.",
       "source_urls": [
         "https://www.relativityspace.com/terran-r",
+        "https://www.relativityspace.com/press-release/amazon-leo",
+        "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+        "https://spaceflightnow.com/2026/12/11/amazon-secures-at-least-70-launches-on-relativitys-unflown-terran-r-rocket/",
         "https://www.relativityspace.com/press-release/2025/11/6/ses-relativity-space-expand-multi-launch-agreement-for-terran-rnbsp",
         "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-technology-science-projects/",
         "https://www.techtimes.com/articles/327236/20260910/nasa-approves-relativity-space-terran-r-bidding-rocket-holds-confirmed-mars-mission.htm",
-        "https://www.tcpalm.com/story/tech/science/space/2026/11/30/relativity-space-stoke-space-prepping-to-launch-rockets-from-florida-top-321-launch-space-newsletter/93015145007/"
+        "https://www.usatoday.com/story/tech/space/2026/12/11/relativity-space-kennedy-space-center-expansion/93180559007/"
       ]
     },
     {
@@ -224,6 +242,26 @@
     {
       "label": "www.tcpalm.com",
       "url": "https://www.tcpalm.com/story/tech/science/space/2026/11/30/relativity-space-stoke-space-prepping-to-launch-rockets-from-florida-top-321-launch-space-newsletter/93015145007/"
+    },
+    {
+      "label": "www.relativityspace.com",
+      "url": "https://www.relativityspace.com/press-release/amazon-leo"
+    },
+    {
+      "label": "www.aboutamazon.com",
+      "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches"
+    },
+    {
+      "label": "spaceflightnow.com",
+      "url": "https://spaceflightnow.com/2026/12/11/amazon-secures-at-least-70-launches-on-relativitys-unflown-terran-r-rocket/"
+    },
+    {
+      "label": "www.usatoday.com",
+      "url": "https://www.usatoday.com/story/tech/space/2026/12/11/relativity-space-kennedy-space-center-expansion/93180559007/"
+    },
+    {
+      "label": "arstechnica.com",
+      "url": "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/"
     }
   ],
   "order": 2,
