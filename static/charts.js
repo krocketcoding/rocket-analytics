@@ -341,16 +341,22 @@ const makeToggle = (text, key) => (slot, reload) => {
 
 // Filter builders keyed by the names in each def's `filters` list; each
 // returns a control that updates the pane's filter state on change.
-// (workspace.js adds 'q', the table search box.) `slot` is the pane
-// object — defId, filters, and refreshPager are the fields it reads.
+// tables.js adds the table controls (search, launch year, columns,
+// active-only) and wraps `country` so a table pane lists its own
+// countries. `slot` is the pane object — defId, filters, and
+// refreshPager are the fields it reads.
+// ALL_TIME is always a legal scope even though it is not in the year
+// list — it heads the drop-down. Anything else outside `scopes` (a hash
+// from a build whose data no longer has that year) falls back. The
+// past-launches table uses the same rule with its own year list.
+const resolveScope = (year, scopes, fallback) =>
+  year === ALL_TIME || scopes.includes(year) ? year : fallback;
+
 const FILTER_BUILDERS = {
   year: (slot, reload) => {
-    // A stale scope — a year that isn't in the data (e.g. an old saved
-    // hash) — resets to the newest year. All time is always valid;
-    // it heads the drop-down but never joins the ‹/› stepping.
-    if (slot.filters.year !== ALL_TIME
-        && !ALL_SCOPES.includes(slot.filters.year))
-      slot.filters.year = DEFAULT_SCOPE;
+    // A stale scope resets to the newest year. All time stays valid and
+    // never joins the ‹/› stepping.
+    slot.filters.year = resolveScope(slot.filters.year, ALL_SCOPES, DEFAULT_SCOPE);
     return makeScopeSelect(slot.filters.year, year => {
       slot.filters.year = year;
       reload();

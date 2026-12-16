@@ -46,6 +46,12 @@ const windowedNames = key =>
 const ROCKET_COUNTRIES = STATS.rocketCountries;
 const MFR_COUNTRIES = STATS.manufacturerCountries;
 
+// Empty selection matches everything. Otherwise the code is in the set,
+// flipped when Exclude is on. The table row filter uses the same test on
+// the row's whole country string, so 'FRA,RUS' stays one option.
+const countryMatches = (sel, code) =>
+  !sel?.codes?.size || sel.codes.has(code) !== sel.negate;
+
 // Restrict a {name: counts} dataset to labels whose country is (or, when
 // negated, is not) among the selected codes. An empty selection filters
 // nothing. map resolves each label to a code — rockets by name,
@@ -53,7 +59,7 @@ const MFR_COUNTRIES = STATS.manufacturerCountries;
 const applyCountryFilter = (data, sel, map = ROCKET_COUNTRIES) => {
   if (!sel || !sel.codes.size) return data;
   return Object.fromEntries(Object.entries(data)
-    .filter(([name]) => sel.codes.has(map[name]) !== sel.negate));
+    .filter(([name]) => countryMatches(sel, map[name])));
 };
 
 // Restrict {name: counts} rows to names in a STATS set — the shared
@@ -134,8 +140,7 @@ const siteRows = (rows, sel) => familyRows(siteNested(rows, sel), false);
 const countryNested = (rows, sel) => Object.fromEntries(
   Object.entries(rows).map(([g, perRocket]) => [g, Object.fromEntries(
     Object.entries(perRocket).filter(([name]) =>
-      !sel?.codes.size
-      || sel.codes.has(ROCKET_COUNTRIES[name]) !== sel.negate))])
+      countryMatches(sel, ROCKET_COUNTRIES[name])))])
     .filter(([, perRocket]) => Object.keys(perRocket).length));
 
 // {mfr: {rocket: cats}} — re-slices the flat rockets rows through the

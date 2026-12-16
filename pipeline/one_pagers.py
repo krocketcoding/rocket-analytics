@@ -79,10 +79,7 @@ def _validate_fairing(page, path):
     caption = fairing.get("caption")
     if not isinstance(caption, str) or not caption.strip():
         raise ValueError(f"{path.name}: fairing.caption is required")
-    as_of = fairing.get("as_of")
-    parts = as_of.split("-") if isinstance(as_of, str) else []
-    if not (len(parts) == 3 and len(parts[0]) == 4 and all(part.isdigit() for part in parts)):
-        raise ValueError(f"{path.name}: fairing.as_of must be YYYY-MM-DD")
+    _validate_date(fairing.get("as_of"), path, "fairing.as_of")
     for key in _FAIRING_NUMS:
         val = fairing.get(key)
         if val is not None and not isinstance(val, (int, float)):

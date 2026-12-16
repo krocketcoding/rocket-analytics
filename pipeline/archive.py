@@ -30,6 +30,25 @@ from .config import ARCHIVE_DIR
 # never need their own table.
 ENTITY_TABLES = ("agencies", "rockets", "pads", "programs")
 
+# Nested entities a launch points at. slim, rehydrate, and the ref scan
+# all walk this list: a slot edited in only one of them either leaks an
+# entity after prune or drops the field when a record is loaded back.
+# parent is the nested object (None = the launch itself). optional means
+# the key is rewritten only when it is already present — program is
+# absent on some records, while provider and pad are always written.
+# many means a list; rehydrate drops entries that don't resolve.
+# (parent, key, table, many, optional)
+ENTITY_SLOTS = (
+    (None, "launch_service_provider", "agencies", False, False),
+    ("rocket", "configuration", "rockets", False, True),
+    (None, "pad", "pads", False, False),
+    ("mission", "agencies", "agencies", True, True),
+    (None, "program", "programs", True, True),
+)
+
+# Returned by a slot transform that only reads (the ref scan).
+_SKIP = object()
+
 META_FILE = "meta.json"
 SWEEP_FILE = "sweep.json"
 # Merged into meta so readers can tell a finished archive from a
@@ -60,6 +79,31 @@ def _ref(value, table, entities):
     return {"id": value["id"]}
 
 
+def _apply_slots(record, transform, *, copy):
+    """Walk ENTITY_SLOTS. transform(table, many, value) returns the new field
+    value, or _SKIP when the caller is only reading.
+
+    Nested parents are copied when `copy` is set so slim and rehydrate don't
+    mutate the caller's rocket or mission. An empty copy becomes None — a
+    launch with no rocket object must not gain an empty dict."""
+    for parent, key, table, many, optional in ENTITY_SLOTS:
+        if parent is None:
+            host = record
+        elif copy:
+            host = dict(record.get(parent) or {})
+        else:
+            host = record.get(parent) or {}
+        if optional and key not in host:
+            if parent is not None and copy:
+                record[parent] = host or None
+            continue
+        new = transform(table, many, host.get(key))
+        if new is not _SKIP:
+            host[key] = new
+        if parent is not None and copy:
+            record[parent] = host or None
+
+
 def slim(launch, entities=None):
     """Size-reduced copy of a raw launch for the archive.
 
@@ -67,19 +111,22 @@ def slim(launch, entities=None):
     launcher_stage, spacecraft_stage, mission, timeline, vidURLs,
     updates, last_updated — is kept verbatim."""
     l = _scrub(launch)
-    l["launch_service_provider"] = _ref(l.get("launch_service_provider"), "agencies", entities)
-    rocket = dict(l.get("rocket") or {})
-    if "configuration" in rocket:
-        rocket["configuration"] = _ref(rocket["configuration"], "rockets", entities)
-    l["rocket"] = rocket or None
-    l["pad"] = _ref(l.get("pad"), "pads", entities)
-    mission = dict(l.get("mission") or {})
-    if "agencies" in mission:
-        mission["agencies"] = [_ref(a, "agencies", entities) for a in mission["agencies"] or []]
-    l["mission"] = mission or None
-    if "program" in l:
-        l["program"] = [_ref(p, "programs", entities) for p in l["program"] or []]
+
+    def to_ref(table, many, value):
+        if many:
+            return [_ref(item, table, entities) for item in value or []]
+        return _ref(value, table, entities)
+
+    _apply_slots(l, to_ref, copy=True)
     return l
+
+
+def _resolve(value, table, entities):
+    """Expand one {"id": N} ref. Anything else passes through; a missing
+    entity becomes None so the caller can drop it."""
+    if isinstance(value, dict) and set(value) == {"id"}:
+        return entities[table].get(value["id"])
+    return value
 
 
 def rehydrate(launch, entities):
@@ -90,23 +137,12 @@ def rehydrate(launch, entities):
     better a missing field than a stub {"id"} row in the entity tables."""
     l = dict(launch)
 
-    def resolve(value, table):
-        if isinstance(value, dict) and set(value) == {"id"}:
-            return entities[table].get(value["id"])
-        return value
+    def expand(table, many, value):
+        if many:
+            return [item for raw in value or [] if (item := _resolve(raw, table, entities))]
+        return _resolve(value, table, entities)
 
-    l["launch_service_provider"] = resolve(l.get("launch_service_provider"), "agencies")
-    rocket = dict(l.get("rocket") or {})
-    if "configuration" in rocket:
-        rocket["configuration"] = resolve(rocket["configuration"], "rockets")
-    l["rocket"] = rocket or None
-    l["pad"] = resolve(l.get("pad"), "pads")
-    mission = dict(l.get("mission") or {})
-    if "agencies" in mission:
-        mission["agencies"] = [a for x in mission["agencies"] if (a := resolve(x, "agencies"))]
-    l["mission"] = mission or None
-    if "program" in l:
-        l["program"] = [p for x in l["program"] if (p := resolve(x, "programs"))]
+    _apply_slots(l, expand, copy=True)
     return l
 
 
@@ -118,13 +154,15 @@ def _refs(rec):
         if isinstance(value, dict) and set(value) == {"id"}:
             out[table].add(value["id"])
 
-    add("agencies", rec.get("launch_service_provider"))
-    add("rockets", (rec.get("rocket") or {}).get("configuration"))
-    add("pads", rec.get("pad"))
-    for a in (rec.get("mission") or {}).get("agencies") or []:
-        add("agencies", a)
-    for p in rec.get("program") or []:
-        add("programs", p)
+    def collect(table, many, value):
+        if many:
+            for item in value or []:
+                add(table, item)
+        else:
+            add(table, value)
+        return _SKIP
+
+    _apply_slots(rec, collect, copy=False)
     return out
 
 

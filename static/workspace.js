@@ -7,194 +7,15 @@
 // FILTER_BUILDERS, attachPager, freshFilters, rowTotal, renderTable,
 // tableCsv); load order is JS_FILES in pipeline/config.py.
 
-// Table views join CHART_DEFS in one registry — the picker's 'Tables'
-// group and each pane's controls come from these defs. 'q' is the
-// text-search filter wired below. Tables render per pane from
-// TABLE_SPECS in tables.js, so the same table can be open in both
-// panes (with independent sorts and searches).
-const TABLE_VIEWS = {
-  upcoming: {label: 'Upcoming launches', kind: 'Tables',
-             filters: ['country', 'q', 'cols']},
-  past:     {label: 'Previous launches', kind: 'Tables',
-             filters: ['launchYear', 'country', 'q', 'cols']},
-  rockets:  {label: 'Rockets',           kind: 'Tables',
-             filters: ['country', 'activeOnly', 'q', 'cols']},
-};
+// Table views and their filter controls live in tables.js, next to the
+// column specs. The picker merges them with the charts.
 const VIEW_DEFS = {...CHART_DEFS, ...TABLE_VIEWS};
 const isChart = id => id in CHART_DEFS;
-const DEFAULT_VIEWS = ['by-rocket', 'upcoming'];
 
 // Kinds are plural for the picker's optgroup headers, but the pane's
 // kind tag describes one view — the tag reads the singular form.
 const KIND_TAGS = {Bars: 'Bar', Donuts: 'Donut', Trends: 'Trend',
                    Tables: 'Table'};
-
-// Country options for the tables' shared picker — the same
-// makeCountryFilter popover the charts use, so every table offers
-// multi-select with Exclude and the charts' match semantics: a row's
-// whole country string is the key, so compound codes ('FRA,RUS') are
-// one option, not two.
-//
-// makeCountryFilter reads only a map's values, so countryStrings
-// reduces each table's country strings to {string: string} pairs.
-// ROCKET_TABLE_COUNTRIES covers every rocket in DATA — not just
-// charted ones, like STATS.rocketCountries — so rockets that never
-// flew still offer their country. launchTableCountries collects one
-// launch table's provider countries; upcoming and past can differ.
-const countryStrings = values => Object.fromEntries(
-  [...new Set(values.filter(Boolean))].map(c => [c, c]));
-
-const ROCKET_TABLE_COUNTRIES = countryStrings(
-  Object.values(DATA.rockets)
-    .filter(r => r.name)
-    .map(r => DATA.agencies[r.manufacturer_id]?.country));
-
-const launchTableCountries = defId => countryStrings(
-  (defId === 'upcoming' ? DATA.upcoming : DATA.previous)
-    .map(l => DATA.agencies[l.provider_id]?.country));
-
-// The 'country' filter reuses the charts' picker on table panes.
-// Chart defs resolve their own countryMap, but table rows filter via
-// the pane's applyFilter (owned by 'q'), so a change re-filters the
-// visible rows, then persists like any other filter edit.
-const chartCountryFilter = FILTER_BUILDERS.country;
-FILTER_BUILDERS.country = (pane, reload) => isChart(pane.defId)
-  ? chartCountryFilter(pane, reload)
-  : makeCountryFilter(pane.filters.country,
-      () => { pane.applyFilter?.(); reload(); },
-      pane.defId === 'rockets' ? ROCKET_TABLE_COUNTRIES
-                               : launchTableCountries(pane.defId));
-
-// The 'q' filter: search box plus live match count for table panes.
-// The apply routine is stored on the pane so mountPane can re-run it
-// after relocating a table or restoring a saved query — it reads the
-// 'country' pick too, so both filters share one match count.
-FILTER_BUILDERS.q = (pane, onChange) => {
-  const wrap = document.createElement('div');
-  wrap.className = 'pane-filter';
-
-  const input = document.createElement('input');
-  input.type = 'search';
-  input.placeholder = 'Filter…';
-  input.value = pane.filters.q || '';
-  const count = document.createElement('span');
-  count.className = 'pane-filter-count';
-
-  pane.applyFilter = () => {
-    pane.filters.q = input.value;
-    const q = input.value.trim().toLowerCase();
-    const sel = pane.filters.country;
-    const rows = [...pane.body.querySelectorAll('tbody tr')];
-    rows.forEach(tr => {
-      // Chart semantics (applyCountryFilter): the row's whole country
-      // string is the key — 'FRA,RUS' is one option, not two.
-      const countryMatches = !sel.codes.size
-        || sel.codes.has(tr.dataset.country || '') !== sel.negate;
-      const textMatches = q === '' || tr.textContent.toLowerCase().includes(q);
-      tr.hidden = !countryMatches || !textMatches;
-    });
-    count.textContent = (q || sel.codes.size > 0 || sel.negate)
-      ? `${rows.filter(tr => !tr.hidden).length} matches` : '';
-  };
-
-  input.addEventListener('input', () => { pane.applyFilter(); onChange(); });
-  wrap.append(input, count);
-  return wrap;
-};
-
-// Year scopes for the past-launches table: the distinct launch years
-// in its rows, newest first like the chart scopes.
-const netYear = d => d.net?.slice(0, 4);
-const netYears = list =>
-  [...new Set(list.map(netYear).filter(Boolean))].sort();
-const LAUNCH_SCOPES = {past: netYears(DATA.previous).reverse()};
-
-// The 'launchYear' filter: the same drop-down as the chart year
-// picker — all-time pick included — but scoped to the table's own
-// launches. A stale scope — a year the table doesn't contain — resets
-// to the newest; all time is always valid. Changing it rebuilds the
-// rows like a table sort does, so the search filter re-runs over the
-// new list.
-FILTER_BUILDERS.launchYear = (pane, onChange) => {
-  const scopes = LAUNCH_SCOPES[pane.defId];
-  const year = pane.filters.year === ALL_TIME
-      || scopes.includes(pane.filters.year)
-    ? pane.filters.year : scopes[0];
-  if (year !== pane.filters.year) {
-    pane.filters.year = year;
-    refreshTable(pane);
-  }
-  return makeScopeSelect(year, v => {
-    pane.filters.year = v;
-    refreshTable(pane);
-    onChange();
-  }, scopes, [[ALL_TIME, 'All time']]);
-};
-
-// The 'activeOnly' filter: an "Active only" checkbox on the rockets
-// table — charts.js's makeToggle, but a change also rebuilds the table
-// (re-running the search filter over the new rows) before persisting;
-// a chart-style reload alone wouldn't.
-FILTER_BUILDERS.activeOnly = (pane, onChange) =>
-  makeToggle('Active only', 'activeOnly')(pane,
-    () => { refreshTable(pane); onChange(); });
-
-// Table filter state: the search text, the chart-style country pick
-// ({codes, negate} — every table shares the 'c' hash token), the
-// optional-column pick, plus the year scope for tables that offer one
-// — seeded from a carried-over chart year (all time included) when the
-// table has it, else the newest.
-const freshTableFilters = (defId, year) => {
-  const scopes = LAUNCH_SCOPES[defId];
-  return {q: '', cols: new Set(),
-    country: {codes: new Set(), negate: false},
-    ...(scopes
-      ? {year: year === ALL_TIME || scopes.includes(year)
-          ? year : scopes[0]}
-      : {})};
-};
-
-// The 'cols' filter: a checkbox popover over the table spec's `opt`
-// and `hide` columns — filters.cols holds keys flipped away from their
-// default, so an `opt` row is checked when its key is present and a
-// `hide` row when it's absent. Toggling rebuilds the table (the CSV
-// export follows the same visible set). Picks that aren't options for
-// this table are pruned, like the entity pickers — a hash could name a
-// column another table doesn't have.
-FILTER_BUILDERS.cols = (pane, onChange) => {
-  const opts = TABLE_SPECS[pane.defId].cols.filter(c => c.opt || c.hide);
-  const sel = pane.filters.cols ??= new Set();
-  // Toggle key -> 'opt'|'hide'; checked means visible, so a `hide` row
-  // reads and writes its membership inverted.
-  const kind = new Map(opts.map(c => [c.opt || c.hide, c.opt ? 'opt' : 'hide']));
-  [...sel].forEach(v => { if (!kind.has(v)) sel.delete(v); });
-  const pop = makeCheckPopover({
-    title: 'Columns',
-    options: opts.map(c => [c.opt || c.hide, c.head]),
-    sel,
-    isOn: v => (kind.get(v) === 'hide' ? !sel.has(v) : sel.has(v)),
-    set: (v, on) => ((kind.get(v) === 'hide' ? !on : on)
-      ? sel.add(v) : sel.delete(v)),
-    summary: () => ({text: sel.size ? `Columns: ±${sel.size}` : 'Columns'}),
-    active: () => sel.size > 0,
-    onChange: () => { refreshTable(pane); onChange(); },
-    reset: () => {
-      if (!sel.size) return false;
-      sel.clear();
-      return true;
-    },
-  });
-  // The 'select a row' hint rides with Columns — filters run 'q' before
-  // 'cols' so the head reads search, count, columns, hint, and as one
-  // control the pair spills into the ⋯ pop together.
-  const wrap = document.createElement('div');
-  wrap.className = 'pane-cols';
-  const hint = document.createElement('span');
-  hint.className = 'pane-hint';
-  hint.textContent = 'Select a row for details';
-  wrap.append(pop, hint);
-  return wrap;
-};
 
 const workspaceEl = $('workspace');
 const divider = document.createElement('div');
@@ -542,61 +363,87 @@ function exportCsv(pane) {
 // Only non-default values are written, so the default layout hashes to
 // just #by-rocket|upcoming. Multi-value filters are comma lists of
 // percent-encoded names, which keeps ; | @ ^ and , safe as separators.
-// Token keys — y: year scope (charts and the past-launches table;
-// 'yall' is the all-time pick they share);
-// c: country codes (! = exclude; charts and every table);
-// cc: legacy table country pick — parses into 'c' on load;
-// e: entity picks; r: rocket picks;
-// so/cm/vs/oc: successes-only/cumulative/variant/orbit-capable toggles;
-// ps: bar-chart rows per page; q: table search; k: optional columns;
-// t: rockets sort as <key>.<dir>; ao: active-only toggle (rocket bar
-// chart and rockets table). The
-// same string is kept in
-// localStorage so the layout survives between visits; the hash wins
-// on load.
-const STORAGE_KEY = 'ra-workspace';
-
+// The same string is kept in localStorage (STORAGE_KEY, app.js) so the
+// layout survives between visits; the hash wins on load.
+//
+// Writers are listed in the order saved URLs already use, so a reload
+// doesn't rewrite a hash just because a filter was added to the table.
+// Readers run exact flags before prefixes: `cm` must not be parsed as a
+// country code. `cc` is read-only — the pre-picker single-country token
+// migrates into the shared {codes, negate} pick.
 const encList = set => [...set].map(encodeURIComponent).join(',');
 const decList = s =>
   s.split(',').filter(Boolean).map(v => decodeURIComponent(v));
 
-// The serialized filter tokens for one pane — shared by the hash
-// serializer and the overflow button's active-filter accent.
-const paneTokens = p => {
-  const f = p.filters, t = [];
-  if (isChart(p.defId)) {
-    const c = f.country ?? {codes: new Set(), negate: false};
-    if (f.year && f.year !== DEFAULT_SCOPE) t.push('y' + f.year);
-    if (c.codes.size || c.negate)
-      t.push('c' + (c.negate ? '!' : '') + encList([...c.codes].sort()));
-    if (f.successOnly) t.push('so');
-    if (f.cumulative) t.push('cm');
-    if (f.variantStack) t.push('vs');
-    if (f.orbitCapable) t.push('oc');
-    if (f.activeOnly) t.push('ao');
-    if (f.entities?.size) t.push('e' + encList(f.entities));
-    if (f.rockets?.size) t.push('r' + encList(f.rockets));
-    if (f.pageSize && f.pageSize !== PAGE_SIZE) t.push('ps' + f.pageSize);
-  } else {
-    // Every table shares the charts' 'c' token — sorted codes, '!'
-    // prefix for Exclude.
-    const c = f.country;
-    if (c && (c.codes.size || c.negate))
-      t.push('c' + (c.negate ? '!' : '') + encList([...c.codes].sort()));
-    if (f.q) t.push('q' + encodeURIComponent(f.q));
-    // The past table carries a year scope too — a non-default pick
-    // (default: newest year) serializes like the chart year.
-    const scopes = LAUNCH_SCOPES[p.defId];
-    if (scopes && f.year !== scopes[0]) t.push('y' + f.year);
-    // The rockets table's sort is per-pane filter state — tables.js
-    // writes {sort, dir} into it on each header click.
-    if (p.defId === 'rockets' && f.sort)
-      t.push('t' + f.sort + '.' + (f.dir || 'desc'));
-    if (p.defId === 'rockets' && f.activeOnly) t.push('ao');
-    if (f.cols?.size) t.push('k' + encList([...f.cols].sort()));
-  }
-  return t;
+const countryToken = c => {
+  if (!c || (!c.codes.size && !c.negate)) return null;
+  return 'c' + (c.negate ? '!' : '') + encList([...c.codes].sort());
 };
+const flagToken = (key, token) => p => p.filters[key] ? token : null;
+
+const CHART_TOKEN_WRITES = [
+  p => (p.filters.year && p.filters.year !== DEFAULT_SCOPE) ? 'y' + p.filters.year : null,
+  p => countryToken(p.filters.country ?? {codes: new Set(), negate: false}),
+  flagToken('successOnly', 'so'),
+  flagToken('cumulative', 'cm'),
+  flagToken('variantStack', 'vs'),
+  flagToken('orbitCapable', 'oc'),
+  flagToken('activeOnly', 'ao'),
+  p => p.filters.entities?.size ? 'e' + encList(p.filters.entities) : null,
+  p => p.filters.rockets?.size ? 'r' + encList(p.filters.rockets) : null,
+  p => (p.filters.pageSize && p.filters.pageSize !== PAGE_SIZE) ? 'ps' + p.filters.pageSize : null,
+];
+const TABLE_TOKEN_WRITES = [
+  p => countryToken(p.filters.country),
+  p => p.filters.q ? 'q' + encodeURIComponent(p.filters.q) : null,
+  // Past-launches year. Default is the newest year in that table, not
+  // the chart default, so a chart and a table can both omit `y` and
+  // still mean different years.
+  p => {
+    const scopes = LAUNCH_SCOPES[p.defId];
+    return scopes && p.filters.year !== scopes[0] ? 'y' + p.filters.year : null;
+  },
+  // tables.js writes {sort, dir} on each rockets header click.
+  p => (p.defId === 'rockets' && p.filters.sort)
+    ? 't' + p.filters.sort + '.' + (p.filters.dir || 'desc') : null,
+  p => (p.defId === 'rockets' && p.filters.activeOnly) ? 'ao' : null,
+  p => p.filters.cols?.size ? 'k' + encList([...p.filters.cols].sort()) : null,
+];
+
+const paneTokens = p =>
+  (isChart(p.defId) ? CHART_TOKEN_WRITES : TABLE_TOKEN_WRITES)
+    .map(write => write(p)).filter(Boolean);
+
+// First match wins. Exact flags precede the `c` prefix so `cm` stays
+// the cumulative toggle. A size outside PAGE_SIZES is ignored like any
+// other stale token.
+const FILTER_TOKEN_READS = [
+  {test: t => t === 'so', apply: f => { f.successOnly = true; }},
+  {test: t => t === 'cm', apply: f => { f.cumulative = true; }},
+  {test: t => t === 'vs', apply: f => { f.variantStack = true; }},
+  {test: t => t === 'oc', apply: f => { f.orbitCapable = true; }},
+  {test: t => t === 'ao', apply: f => { f.activeOnly = true; }},
+  {test: t => /^y(?:\d{4}|all)$/.test(t), apply: (f, t) => { f.year = t.slice(1); }},
+  {test: t => t.startsWith('cc'), apply: (f, t) => {
+    const code = decodeURIComponent(t.slice(2));
+    (f.country ??= {codes: new Set(), negate: false}).codes.add(code);
+  }},
+  {test: t => t.startsWith('c'), apply: (f, t) => {
+    const neg = t[1] === '!';
+    f.country = {codes: new Set(decList(t.slice(neg ? 2 : 1))), negate: neg};
+  }},
+  {test: t => t[0] === 'e', apply: (f, t) => { f.entities = new Set(decList(t.slice(1))); }},
+  {test: t => t[0] === 'r', apply: (f, t) => { f.rockets = new Set(decList(t.slice(1))); }},
+  {test: t => /^ps\d+$/.test(t) && PAGE_SIZES.includes(+t.slice(2)),
+   apply: (f, t) => { f.pageSize = +t.slice(2); }},
+  {test: t => t[0] === 'q', apply: (f, t) => { f.q = decodeURIComponent(t.slice(1)); }},
+  {test: t => t[0] === 'k', apply: (f, t) => { f.cols = new Set(decList(t.slice(1))); }},
+  {test: t => /^t\w+\.(asc|desc)$/.test(t), apply: (f, t) => {
+    const [k, d] = t.slice(1).split('.');
+    f.sort = k;
+    f.dir = d;
+  }},
+];
 
 // The ⋯ button accents when the pane has user-set filters.
 function updateFiltersBtn(pane) {
@@ -630,37 +477,8 @@ function parseState(str) {
     if (!VIEW_DEFS[id]) return {v: DEFAULT_VIEWS[i], f: {}};
     const f = {};
     for (const t of toks) {
-      if (t === 'so') f.successOnly = true;
-      else if (t === 'cm') f.cumulative = true;
-      else if (t === 'vs') f.variantStack = true;
-      else if (t === 'oc') f.orbitCapable = true;
-      else if (t === 'ao') f.activeOnly = true;
-      else if (/^y(?:\d{4}|all)$/.test(t)) f.year = t.slice(1);
-      else if (/^cc/.test(t)) {
-        // The pre-picker single-country token — migrate the pick into
-        // the shared {codes, negate} shape so it survives the swap.
-        const code = decodeURIComponent(t.slice(2));
-        (f.country ??= {codes: new Set(), negate: false})
-          .codes.add(code);
-      }
-      else if (/^c/.test(t)) {
-        const neg = t[1] === '!';
-        f.country = {codes: new Set(decList(t.slice(neg ? 2 : 1))),
-                     negate: neg};
-      }
-      else if (t[0] === 'e') f.entities = new Set(decList(t.slice(1)));
-      else if (t[0] === 'r') f.rockets = new Set(decList(t.slice(1)));
-      // Sizes outside the offered list are ignored like any other
-      // stale token.
-      else if (/^ps\d+$/.test(t) && PAGE_SIZES.includes(+t.slice(2)))
-        f.pageSize = +t.slice(2);
-      else if (t[0] === 'q') f.q = decodeURIComponent(t.slice(1));
-      else if (t[0] === 'k') f.cols = new Set(decList(t.slice(1)));
-      else if (/^t\w+\.(asc|desc)$/.test(t)) {
-        const [k, d] = t.slice(1).split('.');
-        f.sort = k;
-        f.dir = d;
-      }
+      const spec = FILTER_TOKEN_READS.find(s => s.test(t));
+      if (spec) spec.apply(f, t);
     }
     return {v: id, f};
   });

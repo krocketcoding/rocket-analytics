@@ -1,5 +1,6 @@
 // Boots nearly the whole front end in a vm sandbox — app.js, stats.js,
-// chart-factories.js, chart-defs.js, charts.js, one-pagers.js, workspace.js
+// chart-factories.js, chart-defs.js, charts.js, tables.js, fairing.js,
+// one-pagers.js, workspace.js
 // concatenated in real load order over a stub DOM — then exercises the
 // pure helpers and the URL-hash persistence (serialize/parseState). The
 // boot itself is the smoke test: any top-level ReferenceError or
@@ -94,8 +95,8 @@ function loadApp(data) {
   };
   vm.createContext(sandbox);
   const src = ['app.js', 'stats.js', 'chart-factories.js',
-               'chart-defs.js', 'charts.js', 'tables.js', 'one-pagers.js',
-               'workspace.js']
+               'chart-defs.js', 'charts.js', 'tables.js', 'fairing.js',
+               'one-pagers.js', 'workspace.js']
     .map(read).join('\n');
   vm.runInContext(src + `
 this.__x = {

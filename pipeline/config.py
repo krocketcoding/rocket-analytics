@@ -37,12 +37,14 @@ CSS_FILE = STATIC_DIR / "style.css"
 # Script files in load order: everything shares top-level bindings, so
 # the vendored library and app.js come first and each chart file gets
 # the globals its predecessors defined. stats.js computes STATS from the
-# dataset before the chart code reads it. one-pagers.js defines the
-# watchlist route before workspace.js, which calls it from boot and
-# hashchange. workspace.js does the wiring, so it loads last.
+# dataset before the chart code reads it. fairing.js is the diagram math
+# one-pagers.js calls, so it loads just before that file. one-pagers.js
+# defines the watchlist route before workspace.js, which calls it from
+# boot and hashchange. workspace.js does the wiring, so it loads last.
 JS_FILES = [STATIC_DIR / name for name in (
     "chart-library.min.js", "app.js", "stats.js", "chart-factories.js",
-    "chart-defs.js", "charts.js", "tables.js", "one-pagers.js", "workspace.js")]
+    "chart-defs.js", "charts.js", "tables.js", "fairing.js",
+    "one-pagers.js", "workspace.js")]
 
 # Images embedded in the offline build are downscaled to display size.
 PATCH_IMAGE_PX = 128   # mission patches render at 72px

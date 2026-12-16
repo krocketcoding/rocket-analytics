@@ -10,7 +10,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const SRC = fs.readFileSync(path.join(__dirname, '..', 'static', 'one-pagers.js'), 'utf8');
+const DIR = path.join(__dirname, '..', 'static');
+const SRC = ['fairing.js', 'one-pagers.js']
+  .map(name => fs.readFileSync(path.join(DIR, name), 'utf8')).join('\n');
 
 function load(data) {
   const sandbox = {

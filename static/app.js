@@ -50,6 +50,12 @@ const extLink = (label, url) => isWebUrl(url)
 // the script.
 const trackEvent = (name, data) => window.umami?.track(name, data);
 
+// Shared with one-pagers.js and workspace.js. They have to live in a
+// file that loads before one-pagers.js: goDashboard reads both, and that
+// file runs before the workspace shell.
+const STORAGE_KEY = 'ra-workspace';
+const DEFAULT_VIEWS = ['by-rocket', 'upcoming'];
+
 // ISO 8601 durations ("P3DT12H" as stored by the API) -> "3d 12h"
 const fmtDuration = s => {
   const m = s && s.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:[\d.]+S)?)?$/);

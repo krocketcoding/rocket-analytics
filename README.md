@@ -67,8 +67,9 @@ dataset; it does not emit separate HTML. The header's Updates control opens `#/o
 - `templates/index.html`: Jinja page shell; all view markup is built in JavaScript.
 - `static/`: Front-end JavaScript (load order in `config.py`'s `JS_FILES`) and `style.css`:
   `app.js` (dataset parsing, modals), `stats.js` (chart aggregations), `chart-defs.js`/`chart-factories.js`/
-  `charts.js` (chart registry, factories, controls), `tables.js` (tables + CSV export), `workspace.js` (two-pane
-  layout + persistence), `one-pagers.js` (watchlist routes), `chart-library.min.js` (vendored Chart.js).
+  `charts.js` (chart registry, factories, controls), `tables.js` (tables + CSV export), `fairing.js` (watchlist
+  fairing diagrams), `one-pagers.js` (watchlist routes), `workspace.js` (two-pane layout + persistence),
+  `chart-library.min.js` (vendored Chart.js).
 - `tests/`: Python unit tests (`test_*.py`: helpers, archive store, dataset invariants) and Node tests
   (`*.test.js`: stats, charts, UI helpers, plus `fixtures.js`).
 

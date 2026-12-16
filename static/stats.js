@@ -111,13 +111,16 @@ function computeStats(data) {
     if (!launchYear) continue;
     const cat = FAILED_ABBREVS.includes(data.statuses[launch.status_id]?.abbrev)
       ? 'failed' : launch.orbit === 'Sub' ? 'suborbital' : 'orbital';
-    const y = perYear[launchYear] ??= [{}, {}, {}, {}, {}];
-    const [rocketCounts, mfrCounts, countryCounts, siteCounts, famCounts] = y;
+    // Named the same way STATS.yearly returns them, so a new grouping is a
+    // key here and a key in the object built below — not a slot in a tuple.
+    const y = perYear[launchYear] ??= {
+      rockets: {}, manufacturers: {}, countries: {}, sites: {}, families: {},
+    };
     const bump = (row, key) => ((row[key] ??= newCat())[cat] += 1);
     const rocket = data.rockets[launch.rocket_id];
     const name = rocket?.name;
     if (name) {
-      bump(rocketCounts, name);
+      bump(y.rockets, name);
       if (launch.orbit !== 'Sub')
         orbitalTotals[name] = (orbitalTotals[name] || 0) + 1;
       // Configs with no family group under their own name; the
@@ -125,16 +128,16 @@ function computeStats(data) {
       // variant token merges distinct rockets ('A' spans several
       // Long Marches). Gated on name like sites, so family totals
       // can't out-count the rocket grouping.
-      bump(famCounts[rocket.family || name] ??= {}, name);
+      bump(y.families[rocket.family || name] ??= {}, name);
     }
     // The manufacturer is an id into the merged agencies table.
     const manufacturer = data.agencies[rocket?.manufacturer_id];
     if (manufacturer?.name) {
       const label = manufacturer.abbrev || manufacturer.name;
-      bump(mfrCounts, label);
+      bump(y.manufacturers, label);
       manufacturerNames[label] = manufacturer.name;
     }
-    if (manufacturer?.country) bump(countryCounts, manufacturer.country);
+    if (manufacturer?.country) bump(y.countries, manufacturer.country);
     // Site charts group by pad location ("Cape Canaveral SFS, FL, USA"
     // -> "Cape Canaveral SFS"), not individual pads. Short names are
     // unique in the data today; a future collision would merge two
@@ -144,7 +147,7 @@ function computeStats(data) {
     if (location?.name) {
       const site = location.name.split(',')[0].trim();
       siteNames[site] = location.name;
-      if (name) bump(siteCounts[site] ??= {}, name);
+      if (name) bump(y.sites[site] ??= {}, name);
     }
   }
 
@@ -164,13 +167,13 @@ function computeStats(data) {
 
   const yearly = {};
   for (const year of years) {
-    const [rocketC, mfrC, countryC, siteC, famC] = perYear[year];
+    const bucket = perYear[year];
     yearly[year] = {
-      rockets: topCat(rocketC),
-      manufacturers: topCat(mfrC),
-      countries: topCat(countryC),
-      sites: topNested(siteC),
-      families: topNested(famC),
+      rockets: topCat(bucket.rockets),
+      manufacturers: topCat(bucket.manufacturers),
+      countries: topCat(bucket.countries),
+      sites: topNested(bucket.sites),
+      families: topNested(bucket.families),
     };
   }
 
