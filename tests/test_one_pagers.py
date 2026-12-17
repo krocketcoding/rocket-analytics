@@ -75,8 +75,8 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertEqual(nxt["kind"], "next_flight")
         self.assertEqual(nxt["label"], "Dec 20, 2026 (Flight 16)")
         self.assertEqual(nxt["expected"], "2026-12-20")
-        self.assertEqual(nxt["as_of"], "2026-12-15")
-        self.assertEqual(len(ship["next_launch"]["source_urls"]), 4)
+        self.assertEqual(nxt["as_of"], "2026-12-17")
+        self.assertEqual(len(ship["next_launch"]["source_urls"]), 6)
         self.assertTrue(ship["image_url"].startswith("static/one-pagers/"))
 
     def test_projected_first_launch_requires_expected(self):
@@ -88,10 +88,10 @@ class OnePagerContentTest(unittest.TestCase):
     def test_new_glenn_next_flight_for_index(self):
         ng = self.pages["new-glenn"]
         nxt = ng["next_flight"]
-        self.assertEqual(nxt["label"], "Jan 2027 (Blue Ring-1)")
+        self.assertEqual(nxt["label"], "Jan 2027 (Raven-1)")
         self.assertEqual(nxt["kind"], "return_to_flight")
         self.assertTrue(nxt["source_url"].startswith("https://"))
-        self.assertEqual(nxt["as_of"], "2026-12-11")
+        self.assertEqual(nxt["as_of"], "2026-12-17")
         for slug in ("terran-r", "neutron", "nova", "blacklift", "big-iron", "astra-rocket-4"):
             self.assertNotIn("next_flight", self.pages[slug])
         self.assertEqual(self.pages["starship"]["next_flight"]["kind"], "next_flight")
@@ -129,7 +129,7 @@ class OnePagerContentTest(unittest.TestCase):
             if slug == "terran-r":
                 expected_as_of = "2026-12-11"
             elif slug == "nova":
-                expected_as_of = "2026-12-14"
+                expected_as_of = "2026-12-17"
             elif slug in ("new-glenn", "starship"):
                 expected_as_of = "2026-12-08"
             else:

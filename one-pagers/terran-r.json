@@ -4,7 +4,7 @@
   "slug": "terran-r",
   "ll2_id": 482,
   "status": "in development (first LC-16 pad advancing; Amazon Leo 70-plus-launch deal; KSC factory sublease approved; flight-1 Stage 1 nearly complete)",
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "first_launch": {
     "label": "Late 2026 (likely 2027)",
     "kind": "projected",
@@ -61,8 +61,14 @@
       "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/"
     ]
   },
-  "take": "Of the unflown vehicles, Terran R still has the most finished hardware and the freshest commercial momentum: Amazon Leo committed to 70-plus Terran R launches (28 already ordered, flights from 2028), and Relativity is doubling down on Florida with a second LC-16 pad, a second-stage test stand at Kennedy, and a second factory beside Long Beach after Space Florida approved the KSC sublease. Stage 2 has closed its first integrated campaign with a 400-plus-second hotfire, flight-one engines are acceptance-tested, and final integration of the first stage is nearly complete ahead of shipment to Stennis. Relativity still says late 2026 publicly, but Stage 1 hot fire, pad completion, and logistics still point to a 2027 debut as the realistic read.",
+  "take": "Of the unflown vehicles, Terran R still has the most finished hardware and the freshest commercial momentum: Amazon Leo committed to 70-plus Terran R launches (28 already ordered, flights from 2028), and Relativity is doubling down on Florida with a second LC-16 pad, a second-stage test stand at Kennedy, and a second factory beside Long Beach after Space Florida approved the KSC sublease. Stage 2 has closed its first integrated campaign with a 400-plus-second hotfire, flight-one engines are acceptance-tested, and final integration of the first stage is nearly complete ahead of shipment to Stennis; hardware for Flights 2 through 4 is in build, and LC-16 now has its launch mount and deluge ring installed. Relativity still says late 2026 publicly, but Stage 1 hot fire, pad completion, and logistics still point to a 2027 debut as the realistic read.",
   "updates": [
+    {
+      "date": "2026-12-15",
+      "text": "Relativity posted its November 2026 Terran R program update: Stage 1 mate, Stage 2 mission duty cycle, and Flights 2, 3, and 4 build underway. The video description adds that the Flight 2 thrust structure began structural testing and the launch mount and deluge ring were installed at LC-16.",
+      "source_url": "https://x.com/relativityspace/status/2132918882839191877",
+      "source_label": "Relativity Space"
+    },
     {
       "date": "2026-12-10",
       "text": "Relativity announced a launch agreement with Amazon Leo: Relativity will make more than 70 Terran R launches available to Amazon Leo, 28 of which are already ordered, with launches beginning in 2028, building on a smaller 2024 agreement. Relativity also announced Florida expansion: a second launch pad at LC-16 (Space Force right of entry), a second-stage test stand at Kennedy Space Center (right of entry and NEPA approval), and a second Terran R factory at KSC alongside Long Beach (environmental review in its final stages). Buildout of the first LC-16 pad is rapidly advancing (horizontal integration facility, lightning protection, propellant tanks). Relativity said it has qualified all primary structures, acceptance-tested all flight-one engines, and completed a more than 400-second second-stage hotfire; final integration of the first stage is nearly complete ahead of shipment to NASA Stennis; flight-two engines are all built and flight-three engines are in rapid production.",
@@ -262,6 +268,14 @@
     {
       "label": "arstechnica.com",
       "url": "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/relativityspace/status/2132918882839191877"
+    },
+    {
+      "label": "www.youtube.com",
+      "url": "https://www.youtube.com/watch?v=Yr9fzuP4WL4"
     }
   ],
   "order": 2,

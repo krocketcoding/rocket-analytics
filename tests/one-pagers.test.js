@@ -196,7 +196,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.deepEqual(names, [
     'Starship', 'Neutron', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Blacklift', 'Big Iron', 'Vulcan',
   ]);
-  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
+  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
   for (const row of html.matchAll(/<a class="op-index-row"[\s\S]*?<\/a>/g)) {
     assert.doesNotMatch(row[0], /href="https:/);
@@ -263,7 +263,7 @@ test('the Updates index shows return-to-flight when next_flight is set', () => {
   assert.equal(terran.next_flight, undefined);
   const {renderIndex} = load({meta: {offline: false}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
-  assert.match(html, /Return to flight Jan 2027 \(Blue Ring-1\)/);
+  assert.match(html, /Return to flight Jan 2027 \(Raven-1\)/);
   const terranDebut = html.slice(html.indexOf('terran-r'), html.indexOf('terran-r') + 400);
   assert.doesNotMatch(terranDebut, /Return to flight|Next flight/);
 });
@@ -272,7 +272,7 @@ test('first-launch sources are plain text when the page is offline', () => {
   const pages = loadPages();
   const {renderIndex} = load({meta: {offline: true}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
-  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Blue Ring-1\)/);
+  assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
   assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
   assert.match(html, /· First launch Q1 2027, projected/);
   assert.doesNotMatch(html, /href="https?:/);

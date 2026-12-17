@@ -3,13 +3,13 @@
   "company": "Stoke Space",
   "slug": "nova",
   "ll2_id": 533,
-  "status": "in development (Pathfinder flight-1 hardware arriving at the pad)",
-  "updated": "2026-12-14",
+  "status": "in development (Pathfinder Stage 1 completed inert wet dress rehearsal at SLC-14)",
+  "updated": "2026-12-17",
   "first_launch": {
     "label": "Early 2027",
     "kind": "projected",
     "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1",
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-17",
     "expected": "2027-01"
   },
   "company_note": "Nova is built by Stoke Space, and the owner confirmed this. We found no Rocket Lab vehicle called Nova; Rocket Lab's launch vehicles are Electron, HASTE and Neutron per Rocket Lab's investor communications. LL2 config 533 also lists Nova under Stoke Space.",
@@ -79,8 +79,14 @@
     "ll2_launch_id": "260a062e-ddff-410f-a17a-cc3241a5df47",
     "source_url": "https://www.stokespace.com/news/Manifest-Update-Nova-Pathfinder-Flight-1"
   },
-  "take": "Stoke is attempting full reuse of both stages, using a regeneratively cooled metallic heat shield on the upper stage. The flight-1 booster reached SLC-14 on Nov 22, and Stage 2 has passed cryogenic proof and a wet dress rehearsal. A Stage 2 static fire and an integrated campaign in Florida remain before an early-2027 debut. Pathfinder is small (about 2.5 to 3 t reusable), so the business case rests on Block 2 (15 t, 2029).",
+  "take": "Stoke is attempting full reuse of both stages, using a regeneratively cooled metallic heat shield on the upper stage. Pathfinder Stage 1 has now completed its first integrated pad test: an inert wet dress rehearsal at SLC-14 on 15 December. Stage 1 static fire, Stage 2 static fire, and further integrated work in Florida remain before an early-2027 debut. Stage 2 has already passed cryogenic proof and its own wet dress rehearsal. Pathfinder is small (about 2.5 to 3 t reusable), so the business case rests on Block 2 (15 t, 2029).",
   "updates": [
+    {
+      "date": "2026-12-15",
+      "text": "Stoke said at 8:56 a.m. ET that the first integrated Stage 1 test at SLC-14 is complete. The company ran an inert wet dress rehearsal, loading liquid oxygen and inert liquid nitrogen (instead of liquefied natural gas fuel) into the tanks, and said a battery of tests produced nominal results. CEO Andy Lapsa said the rocket meets the pad for the first time and just works, with all objectives complete. After the rehearsal the stage returns to the horizontal integration facility for further flight preparation, as Stoke outlined on 9 December.",
+      "source_url": "https://x.com/stoke_space/status/2132837212953952527",
+      "source_label": "Stoke Space"
+    },
     {
       "date": "2026-12-09",
       "text": "Stoke raised the Nova Pathfinder Stage 1 vertical on Space Launch Complex 14 at Cape Canaveral, the first rocket on the pad since the Gemini era, for fluids, ground-systems and avionics checkouts ahead of an inert wet dress rehearsal. After the rehearsal the stage returns to the horizontal integration facility for further flight preparation.",
@@ -249,6 +255,14 @@
     {
       "label": "x.com",
       "url": "https://x.com/stoke_space/status/2130716402906550657"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/stoke_space/status/2132837212953952527"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/AndyLapsa/status/2132851241311158690"
     }
   ],
   "order": 4,

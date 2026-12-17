@@ -4,7 +4,7 @@
   "slug": "new-glenn",
   "ll2_id": 138,
   "status": "limited operations (awaiting return to flight after May 2026 pad explosion)",
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "first_launch": {
     "label": "Jan 16, 2025",
     "kind": "actual",
@@ -12,10 +12,10 @@
     "as_of": "2026-12-08"
   },
   "next_flight": {
-    "label": "Jan 2027 (Blue Ring-1)",
+    "label": "Jan 2027 (Raven-1)",
     "kind": "return_to_flight",
     "source_url": "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-17",
     "expected": "2027-01"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
@@ -66,25 +66,33 @@
     "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/138/"
   },
   "next_launch": {
-    "name": "New Glenn | Blue Ring-1 (return to flight)",
+    "name": "New Glenn | Raven-1 (return to flight)",
     "net": "2027-01-31T00:00:00Z",
     "net_precision": "Month (January 2027)",
-    "payload": "Blue Ring-1, hosting Scout Space Owl SDA sensor, OpTech Caracal and internal Blue Origin payloads",
+    "payload": "Raven-1 (formerly Blue Ring-1), hosting Scout Space Owl SDA sensor, OpTech Caracal and internal Blue Origin payloads",
     "pad": "LC-36A, Cape Canaveral SFS",
     "status": "To Be Determined",
     "ll2_launch_id": "a5e81552-ecdd-4d89-b6bd-b594e22ca891",
     "source_url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=138&mode=detailed",
-    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC. Blue Origin's own site has not posted a date. LL2 and Wikipedia identify the return-to-flight payload as Blue Ring-1. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January. An FAA air-traffic planning deck dated 3 December 2026 lists targets of 22 January 2027 for the next flight (\"New Glenn 4.1\") and 20 February 2027 for the following one (\"New Glenn 5\"). Those are airspace planning dates, not Blue Origin announcements, and the slide names no payloads. Limp told reporters on 8 December the company is targeting the second half of January (Ars Technica, 9 December); Blue Origin has still not posted a date.",
+    "note": "The January 2027 date comes from CEO Dave Limp's internal memo as reported by CNBC. Blue Origin's own site has not posted a date. Blue Origin renamed the Blue Ring spacecraft Raven on 15 December; the return-to-flight payload is Raven-1 (formerly Blue Ring-1). Aviation Week reported the mission as New Glenn's fourth flight, deploying Raven-1 to geostationary transfer orbit before it circularizes to GEO, with Raven-1 in thermal vacuum testing at NASA Marshall; GeekWire said the flight carries a Raven hosting Scout Space's Owl sensor to GEO. USA Today, on 2 December 2026, reported Limp said at a 5 November summit that the company was targeting the first or second week of January. An FAA air-traffic planning deck dated 3 December 2026 lists targets of 22 January 2027 for the next flight (\"New Glenn 4.1\") and 20 February 2027 for the following one (\"New Glenn 5\"). Those are airspace planning dates, not Blue Origin announcements, and the slide names no payloads. Limp told reporters on 8 December the company is targeting the second half of January (Ars Technica, 9 December); Blue Origin has still not posted a date.",
     "source_urls": [
       "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
       "https://www.usatoday.com/story/tech/space/2026/12/02/blue-origin-new-glenn-2027-flight-explosion/93030146007/",
       "https://behindtheblack.com/behind-the-black/points-of-information/spacex-targeting-december-16-for-16th-starship-superheavy-test-flight/",
       "https://compass.atfm.aero/public_svcdynamic/getfile?download=false&fileuuid=0b72ef19-79ff-4246-9f6d-123e559d59ec",
-      "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/"
+      "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/",
+      "https://aviationweek.com/space/launch-vehicles-propulsion/blue-origin-renamed-raven-spacecraft-testing-prior-launch",
+      "https://www.geekwire.com/2026/raven-blue-origin-blue-ring/"
     ]
   },
-  "take": "New Glenn has reached orbit and recovered and reflown a booster, but 2026 went badly: NG-3 left AST SpaceMobile's BlueBird 7 in an unusable orbit, and a May 28 hot-fire explosion wrecked LC-36. Return to flight is still targeted for January 2027. In early December the second stage passed its first acceptance hotfire at Stennis, Amazon Leo booked 120 more New Glenn flights from 2029, and Blue Origin closed a first outside funding round of more than $10 billion at a valuation above $140 billion, which the company says will accelerate high-cadence launches and constellation build-out. The near-term test is still cadence from one rebuilt pad; capital and backlog are less of a question than pad and flight rate.",
+  "take": "New Glenn has reached orbit and recovered and reflown a booster, but 2026 went badly: NG-3 left AST SpaceMobile's BlueBird 7 in an unusable orbit, and a May 28 hot-fire explosion wrecked LC-36. Return to flight is still targeted for January 2027 carrying Raven-1, Blue Origin's renamed Blue Ring logistics spacecraft, now in thermal vacuum testing at NASA Marshall. In early December the second stage passed its first acceptance hotfire at Stennis, Amazon Leo booked 120 more New Glenn flights from 2029, and Blue Origin closed a first outside funding round of more than $10 billion at a valuation above $140 billion, which the company says will accelerate high-cadence launches and constellation build-out. Pad repairs are nearing completion. The near-term test is still cadence from one rebuilt pad; capital and backlog are less of a question than pad and flight rate.",
   "updates": [
+    {
+      "date": "2026-12-15",
+      "text": "Blue Origin renamed its Blue Ring spacecraft Raven (\"Same spacecraft. New name.\"). Aviation Week reported the return-to-flight New Glenn mission, targeted for early 2027, carries Raven-1 (formerly Blue Ring-1), now in thermal vacuum testing at NASA Marshall; press identifies it as New Glenn's fourth flight, deploying Raven-1 to geostationary transfer orbit before it circularizes to GEO. Pad repairs are nearing completion. Blue Origin plans to build and fly four Raven spacecraft a year with capacity for 10. GeekWire said the return-to-flight flight, set for next month in its reporting, carries a Raven with Scout Space's Owl sensor to GEO. Blue Origin's 15 December update also described two NASA Moon Base Raven task orders, the first deploying from New Glenn's third stage.",
+      "source_url": "https://www.blueorigin.com/raven",
+      "source_label": "Blue Origin"
+    },
     {
       "date": "2026-12-09",
       "text": "After a tour of Launch Complex 36A on 8 December, CEO Dave Limp told reporters Blue Origin is targeting the second half of January for return to flight, Ars Technica reported; the same report said other credible sources suggested March is reasonable. Limp said most major construction at LC-36A should be done by the end of December, followed by pad activation and qualification, and that Blue Origin is aiming for more than 20 New Glenn launches in 2027. Ars also reported upper stages are being built about every 22 days and BE-4 engines about every four days, a New Glenn backlog above $30 billion, and that LC-36B (for the 9x4 variant) could be complete by the end of 2027.",
@@ -167,7 +175,7 @@
   "manifest": [
     {
       "customer": "Blue Origin",
-      "mission": "Blue Ring-1 (return to flight)",
+      "mission": "Raven-1 (return to flight)",
       "net": "2027-01",
       "net_precision": "Month",
       "notes": null,
@@ -231,7 +239,7 @@
     },
     {
       "customer": "NASA VADR",
-      "mission": "Blue Ring cargo flights and Firefly Elytra/MoonFall",
+      "mission": "Raven cargo flights and Firefly Elytra/MoonFall",
       "net": null,
       "net_precision": "Unknown",
       "notes": "NASA did not give a per-mission split",
@@ -322,12 +330,13 @@
       ]
     },
     {
-      "text": "The constraint is still supply, not demand. The vehicle has flown three times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Blue Ring-1, and they depend on a single rebuilt pad, LC-36. Blue Origin says it is aiming for more than 20 launches in 2027 and is producing stages and engines ahead of the pad (company statements to Ars Technica), but cadence depends on the rebuilt pad. The December second-stage hotfire at Stennis is progress on the hardware that failed in April, and the Series A funding announced on 7 December is explicitly aimed at higher launch cadence and expanded production and recovery infrastructure, but 2027 dates should still be expected to slide unless flight rate ramps quickly. Amazon's 120 new flights do not start until 2029.",
+      "text": "The constraint is still supply, not demand. The vehicle has flown three times and will not fly again until January 2027. At least six customer or NASA missions are pencilled into 2027 behind the return-to-flight Raven-1, and they depend on a single rebuilt pad, LC-36, where repairs are nearing completion. Blue Origin says it is aiming for more than 20 launches in 2027 and is producing stages and engines ahead of the pad (company statements to Ars Technica), but cadence depends on the rebuilt pad. Raven renaming and a plan to build four Raven spacecraft a year add logistics-spacecraft production to that cadence story. The December second-stage hotfire at Stennis is progress on the hardware that failed in April, and the Series A funding announced on 7 December is explicitly aimed at higher launch cadence and expanded production and recovery infrastructure, but 2027 dates should still be expected to slide unless flight rate ramps quickly. Amazon's 120 new flights do not start until 2029.",
       "source_urls": [
         "https://www.cnbc.com/2026/11/05/blue-origin-launch-new-glenn.html",
         "https://www.blueorigin.com/news/new-glenn-second-stage-completes-first-hotfire-at-stennis",
         "https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a",
-        "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/"
+        "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/",
+        "https://aviationweek.com/space/launch-vehicles-propulsion/blue-origin-renamed-raven-spacecraft-testing-prior-launch"
       ]
     }
   ],
@@ -427,6 +436,26 @@
     {
       "label": "arstechnica.com",
       "url": "https://arstechnica.com/space/2026/12/the-catastrophic-new-glenn-failure-appears-to-have-transformed-blue-origin/"
+    },
+    {
+      "label": "www.blueorigin.com",
+      "url": "https://www.blueorigin.com/raven"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/torybruno/status/2132843145754988630"
+    },
+    {
+      "label": "www.blueorigin.com",
+      "url": "https://www.blueorigin.com/news/the-road-to-deep-space-starts-with-the-moon"
+    },
+    {
+      "label": "aviationweek.com",
+      "url": "https://aviationweek.com/space/launch-vehicles-propulsion/blue-origin-renamed-raven-spacecraft-testing-prior-launch"
+    },
+    {
+      "label": "www.geekwire.com",
+      "url": "https://www.geekwire.com/2026/raven-blue-origin-blue-ring/"
     }
   ],
   "order": 1,
