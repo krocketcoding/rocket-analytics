@@ -4,13 +4,13 @@
   "slug": "neutron",
   "ll2_id": 476,
   "status": "in development (Stage 1 tank being assembled for hydrostatic testing; Stage 2 and thrust module at LC-3)",
-  "updated": "2026-12-05",
+  "updated": "2026-12-17",
   "first_launch": {
     "label": "2027 (no date yet)",
     "kind": "projected",
     "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
     "as_of": "2026-12-05",
-    "expected": "2027-01"
+    "expected": "2027"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/neutron_image_20230727171443.jpeg",
   "image_alt_urls": [
@@ -71,6 +71,12 @@
   },
   "take": "Neutron is sold out before it flies, and Stage 1 is still the critical path. The replacement forward dome has now passed post-cure inspection and is being joined to the tank's forward assembly, with mid and aft assemblies being readied for lift-and-stack and hydrostatic testing next. First launch remains 2027, with no date until those Stage 1 tests are done, which Rocket Lab expects to finish in the first quarter of 2027. Stage 2, the fairing, the engine, and LC-3 are listed as qualified or complete.",
   "updates": [
+    {
+      "date": "2026-12-17",
+      "text": "Rocket Lab completed its acquisition of Iridium on 17 December after FCC approval on 15 December. The company's release says constellation deployment and replenishment will no longer depend on third-party launch providers thanks to Rocket Lab's upcoming Neutron launch vehicle.",
+      "source_url": "https://www.prnewswire.com/news-releases/rocket-lab-completes-iridium-acquisition-creating-an-end-to-end-space-company-that-builds-launches-and-operates-satellite-constellations-302970826.html",
+      "source_label": "Rocket Lab"
+    },
     {
       "date": "2026-12-03",
       "text": "The replacement Stage 1 forward dome passed its post-cure inspection and is being joined to the forward assembly. Rocket Lab said it is finishing the mid and aft assemblies for lift-and-stack, and that all three assemblies together will complete the Stage 1 tank structure. No new first-launch date was given.",
@@ -213,6 +219,13 @@
       "source_urls": [
         "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts"
       ]
+    },
+    {
+      "text": "Rocket Lab's December acquisition of Iridium adds a captive replenishment customer: Iridium's 66-satellite network will need Neutron-class launches over time, alongside the 16-mission backlog Rocket Lab already holds and capacity reserved for its own missions. Rocket Lab has announced no Neutron Iridium launch count or date.",
+      "source_urls": [
+        "https://www.prnewswire.com/news-releases/rocket-lab-completes-iridium-acquisition-creating-an-end-to-end-space-company-that-builds-launches-and-operates-satellite-constellations-302970826.html",
+        "https://www.globenewswire.com/news-release/2026/12/15/3422149/0/en/fcc-approves-rocket-lab-s-acquisition-of-iridium-communications.html"
+      ]
     }
   ],
   "sources": [
@@ -275,6 +288,14 @@
     {
       "label": "www.satellitetoday.com",
       "url": "https://www.satellitetoday.com/launch/2026/11/10/rocket-lab-secures-half-a-billion-in-neutron-launch-orders-in-q3/"
+    },
+    {
+      "label": "www.prnewswire.com",
+      "url": "https://www.prnewswire.com/news-releases/rocket-lab-completes-iridium-acquisition-creating-an-end-to-end-space-company-that-builds-launches-and-operates-satellite-constellations-302970826.html"
+    },
+    {
+      "label": "www.globenewswire.com",
+      "url": "https://www.globenewswire.com/news-release/2026/12/15/3422149/0/en/fcc-approves-rocket-lab-s-acquisition-of-iridium-communications.html"
     }
   ],
   "order": 3,

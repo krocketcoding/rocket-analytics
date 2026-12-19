@@ -27,9 +27,11 @@ is the ``YYYY-MM-DD`` it was checked.
 
 Optional ``next_flight`` adds a second plain-text phrase on the Updates
 index for flown vehicles awaiting their next mission
-(``return_to_flight`` or ``next_flight``). ``expected`` on either object
-is ``YYYY-MM`` or ``YYYY-MM-DD`` for index sort order (not rendered).
-``load_pages`` sorts watchlist rows by soonest upcoming flight.
+(``return_to_flight`` or ``next_flight``). ``expected`` on either object is machine-readable sort metadata (not rendered):
+``YYYY-MM-DD``, ``YYYY-MM``, ``YYYY-Q1`` through ``YYYY-Q4``, or year-only ``YYYY``
+when the label has no month. ``load_pages`` sorts by soonest upcoming flight;
+within the same window, more specific ``expected`` values sort before vaguer ones
+(day, then month, then quarter, then year-only); no date last; ties by name.
 
 ``fairing`` drives the inline SVG after the lift table. Meters only; use
 ``null`` when unpublished. ``cylinder_steps`` and ``ogive_stations`` are
@@ -47,7 +49,7 @@ import re
 
 from .config import ONE_PAGERS_DIR
 
-_EXPECTED_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+_EXPECTED_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?|-Q[1-4])?$")
 _INLINE_URL_RE = re.compile(r"https?://")
 
 ORBITS = ("leo", "gto", "geo", "tli")
@@ -123,7 +125,9 @@ def _validate_date(as_of, path, where):
 
 def _validate_expected(value, path, where):
     if not isinstance(value, str) or not _EXPECTED_RE.match(value):
-        raise ValueError(f"{path.name}: {where} must be YYYY-MM or YYYY-MM-DD")
+        raise ValueError(
+            f"{path.name}: {where} must be YYYY, YYYY-MM, YYYY-MM-DD, or YYYY-Q1 through YYYY-Q4"
+        )
 
 
 def _reject_inline_urls(text, path, where):
@@ -163,22 +167,36 @@ def _validate_source_urls(urls, path, where):
         _https(url, path, f"{where}[{j}]")
 
 
-def _normalize_expected(value):
-    """Month-only dates sort at the start of that month."""
+def _expected_sort_parts(value):
+    """Map expected metadata to (sort_date, precision, name tie-breaker slot).
+
+    precision: 0=day, 1=month, 2=quarter, 3=year-only (larger sorts later at same anchor).
+    Year-only labels use end-of-year so month/quarter targets in that year sort first.
+    """
+    if re.fullmatch(r"\d{4}", value):
+        return (f"{value}-12-31", 3)
+    quarter = re.fullmatch(r"(\d{4})-Q([1-4])", value)
+    if quarter:
+        year = quarter.group(1)
+        start_month = (int(quarter.group(2)) - 1) * 3 + 1
+        return (f"{year}-{start_month:02d}-01", 2)
     if len(value) == 7:
-        return f"{value}-01"
-    return value
+        return (f"{value}-01", 1)
+    return (value, 0)
 
 
 def index_sort_key(page):
-    """Soonest upcoming flight first; no date last; ties by rocket name."""
+    """Soonest upcoming flight first; vague year-only last within the year; no date last; ties by name."""
+    name = page.get("name") or ""
     nfl = page.get("next_flight")
     if isinstance(nfl, dict) and nfl.get("expected"):
-        return (_normalize_expected(nfl["expected"]), page.get("name") or "")
+        d, p = _expected_sort_parts(nfl["expected"])
+        return (d, p, name)
     debut = page.get("first_launch") or {}
     if debut.get("kind") == "projected" and debut.get("expected"):
-        return (_normalize_expected(debut["expected"]), page.get("name") or "")
-    return ("9999-99-99", page.get("name") or "")
+        d, p = _expected_sort_parts(debut["expected"])
+        return (d, p, name)
+    return ("9999-99-99", 9, name)
 
 
 def _validate_first_launch(page, path):
