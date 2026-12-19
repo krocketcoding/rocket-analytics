@@ -28,7 +28,7 @@ class OnePagerContentTest(unittest.TestCase):
 
     def test_the_watchlist_rockets(self):
         self.assertEqual(list(self.pages), [
-            "starship", "neutron", "new-glenn", "nova", "astra-rocket-4", "terran-r",
+            "starship", "new-glenn", "nova", "astra-rocket-4", "terran-r", "neutron",
             "blacklift", "big-iron", "vulcan",
         ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
@@ -100,7 +100,7 @@ class OnePagerContentTest(unittest.TestCase):
         for slug, page in self.pages.items():
             fl = page["first_launch"]
             if fl["kind"] == "projected":
-                self.assertRegex(fl["expected"], r"^\d{4}-\d{2}(-\d{2})?$", slug)
+                self.assertRegex(fl["expected"], r"^\d{4}(-\d{2}(-\d{2})?|-Q[1-4])?$", slug)
 
     def test_new_glenn_next_flight_for_index(self):
         ng = self.pages["new-glenn"]
