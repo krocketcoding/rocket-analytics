@@ -76,16 +76,18 @@ list booked flights. `manifest` stays in the file as background and is not rende
   projected debut adds the word "projected". `source_url` is the https page the label came from; the rocket
   report links `label` to it. The Updates index shows the label as plain text. `as_of` is the `YYYY-MM-DD` the
   label was checked. The offline bundle drops `source_url` and keeps the words. Optional `expected` is machine-readable
-  sort metadata (`YYYY-MM` or `YYYY-MM-DD`): the earliest realistic date the `label` implies (for projected debuts,
-  required). It is not shown on the page.
+  sort metadata (`YYYY-MM-DD`, `YYYY-MM`, `YYYY-Q1` through `YYYY-Q4`, or year-only `YYYY` when the label names a year
+  but no month): the earliest realistic date the `label` implies (for projected debuts, required). It is not shown on the
+  page.
 - `next_flight` is optional. Use it on the Updates index only, after `first_launch`, for vehicles that have
   already flown and are grounded or recovering (omit or leave absent for unflown rockets). `label` is the phrase
   (`Jan 2027 (Blue Ring-1)`). `kind` is `return_to_flight` or `next_flight` and sets the prefix words. Same
   `source_url` and `as_of` rules as `first_launch`. Optional `expected` sorts the Updates index when ULA or another
   source has published a realistic month; omit it when the label is "no date yet" and grounded vehicles sort last. The
   index shows plain text; the rocket report does not render `next_flight` yet. The build orders watchlist rockets
-  soonest upcoming flight first (`next_flight.expected`, else projected `first_launch.expected`, else last; ties
-  alphabetically by name).
+  soonest upcoming flight first (`next_flight.expected`, else projected `first_launch.expected`, else last). At the same
+  calendar window, more specific `expected` values sort before vaguer ones (day, then month, then quarter, then
+  year-only). Ties break alphabetically by name.
 - `image_credit` is the optional photo credit under the picture. Company renders often have no open license;
   keep the credit with the URL.
 - `payloads_kg` has `leo`, `gto`, `geo`, and `tli`. `value` is the company figure in kilograms, or `null`.

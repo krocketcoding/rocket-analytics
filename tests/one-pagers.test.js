@@ -151,20 +151,42 @@ test('a rocket page is a photo, lift table, next launch, and prose', () => {
 });
 
 // Keep in sync with pipeline/one_pagers.py index_sort_key.
-function normalizeExpected(value) {
-  return value.length === 7 ? `${value}-01` : value;
+function expectedSortParts(value) {
+  if (/^\d{4}$/.test(value)) {
+    return [`${value}-12-31`, 3];
+  }
+  const q = /^(\d{4})-Q([1-4])$/.exec(value);
+  if (q) {
+    const startMonth = (Number(q[2]) - 1) * 3 + 1;
+    return [`${q[1]}-${String(startMonth).padStart(2, '0')}-01`, 2];
+  }
+  if (value.length === 7) {
+    return [`${value}-01`, 1];
+  }
+  return [value, 0];
 }
 
 function indexSortKey(page) {
+  const name = page.name || '';
   const nfl = page.next_flight;
   if (nfl && nfl.expected) {
-    return [normalizeExpected(nfl.expected), page.name || ''];
+    const [d, p] = expectedSortParts(nfl.expected);
+    return [d, p, name];
   }
   const fl = page.first_launch || {};
   if (fl.kind === 'projected' && fl.expected) {
-    return [normalizeExpected(fl.expected), page.name || ''];
+    const [d, p] = expectedSortParts(fl.expected);
+    return [d, p, name];
   }
-  return ['9999-99-99', page.name || ''];
+  return ['9999-99-99', 9, name];
+}
+
+function compareSortKeys(ka, kb) {
+  for (let i = 0; i < 3; i++) {
+    if (ka[i] < kb[i]) return -1;
+    if (ka[i] > kb[i]) return 1;
+  }
+  return 0;
 }
 
 function loadPages() {
@@ -172,18 +194,27 @@ function loadPages() {
   return fs.readdirSync(dir)
     .filter(name => name.endsWith('.json'))
     .map(name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')))
-    .sort((a, b) => {
-      const ka = indexSortKey(a);
-      const kb = indexSortKey(b);
-      return ka[0].localeCompare(kb[0]) || ka[1].localeCompare(kb[1]);
-    });
+    .sort((a, b) => compareSortKeys(indexSortKey(a), indexSortKey(b)));
 }
+
+test('year-only expected sorts after a specific month in the same year', () => {
+  const jan = {
+    name: 'New Glenn',
+    next_flight: {expected: '2027-01'},
+    first_launch: {kind: 'actual'},
+  };
+  const yearOnly = {
+    name: 'Neutron',
+    first_launch: {kind: 'projected', expected: '2027'},
+  };
+  assert.ok(compareSortKeys(indexSortKey(jan), indexSortKey(yearOnly)) < 0);
+});
 
 test('the Updates index lists rockets soonest flight first', () => {
   const pages = loadPages();
   const slugs = pages.map(p => p.slug);
   assert.deepEqual(slugs, [
-    'starship', 'neutron', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'blacklift', 'big-iron', 'vulcan',
+    'starship', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'neutron', 'blacklift', 'big-iron', 'vulcan',
   ]);
 });
 
@@ -194,7 +225,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'Starship', 'Neutron', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Blacklift', 'Big Iron', 'Vulcan',
+    'Starship', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Neutron', 'Blacklift', 'Big Iron', 'Vulcan',
   ]);
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
