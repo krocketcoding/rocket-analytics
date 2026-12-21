@@ -26,11 +26,7 @@ EXTERNAL_FIELDS = {"info_url", "wiki_url", "map_url", "links", "mission_links"}
 
 def scrub_external(value):
     """Recursively remove remote link URLs from dataset records."""
-    if isinstance(value, dict):
-        return {k: scrub_external(v) for k, v in value.items() if k not in EXTERNAL_FIELDS}
-    if isinstance(value, list):
-        return [scrub_external(v) for v in value]
-    return value
+    return drop_keys(value, EXTERNAL_FIELDS)
 
 
 def fetch_data_uri(url, max_px):
