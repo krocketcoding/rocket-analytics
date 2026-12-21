@@ -293,9 +293,10 @@ function renderTake(page) {
 }
 
 function renderDemand(page) {
-  // Strings are the research paragraphs. Objects are the older
-  // {text, source_url} shape, still accepted so a one-field edit works.
-  const paras = page.demand_analysis || page.demand || [];
+  // Paragraphs are {text, source_urls[]} objects whose citations render
+  // as source icons. The validator also accepts a bare string or the
+  // {text, source_url} one-source form, so renderDemandPara takes all three.
+  const paras = page.demand_analysis || [];
   const html = paras.map(renderDemandPara).join('');
   return `<h3>Market demand</h3><div class="op-prose">${html}</div>`;
 }
