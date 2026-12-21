@@ -139,12 +139,6 @@ function statusPill(page, titled) {
   return `<span class="status${cls}"${title}>${esc(label)}</span>`;
 }
 
-// first_launch.label is the researched phrase ("Jan 16, 2025",
-// "Late 2026 (likely 2027)"). An actual debut is just that phrase.
-// A projected one adds the word, because the index would otherwise
-// read a company target as a date that already happened. On the
-// rocket report, cite() links the label; the Updates index shows plain
-// text so the row link stays the only interactive control there.
 // Shared "First launch <phrase>[, projected]" text. `when` is the
 // already-rendered label: a cite() link on the rocket report, plain
 // escaped text on the Updates index.
@@ -153,6 +147,12 @@ function firstLaunchText(f, when) {
   return `First launch ${when}${projected}`;
 }
 
+// first_launch.label is the researched phrase ("Jan 16, 2025",
+// "Late 2026 (likely 2027)"). An actual debut is just that phrase.
+// A projected one adds the word, because the index would otherwise
+// read a company target as a date that already happened. On the
+// rocket report, cite() links the label; the Updates index shows plain
+// text so the row link stays the only interactive control there.
 function firstLaunchLine(page, withSep, plainLabel) {
   const f = page && page.first_launch;
   if (!f || !f.label) return '';
