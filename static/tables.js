@@ -392,11 +392,6 @@ if (typeof FILTER_BUILDERS !== 'undefined') {
       summary: () => ({text: sel.size ? `Columns: ±${sel.size}` : 'Columns'}),
       active: () => sel.size > 0,
       onChange: () => { refreshTable(pane); onChange(); },
-      reset: () => {
-        if (!sel.size) return false;
-        sel.clear();
-        return true;
-      },
     });
     // The 'select a row' hint rides with Columns — filters run 'q'
     // before 'cols', and as one control the pair spills into the ⋯

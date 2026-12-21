@@ -132,7 +132,8 @@ function addPopSearch(pop) {
 //   summary()  -> {text, title?} for the button
 //   active()   -> bool, whether the button shows the has-sel accent
 //   onChange   fired after any state change
-//   reset()    mutates state, returns whether anything changed — the
+//   reset      optional custom clear; defaults to clearing sel. It
+//              mutates state and returns whether anything changed — the
 //              checkboxes re-sync to sel and emit fires only then
 //   extraRows  rows inserted between the search box and the options —
 //              an array, or a function of emit() for rows that fire
@@ -146,6 +147,11 @@ function makeCheckPopover(opts) {
          onChange, reset, extraRows = [],
          isOn = v => sel.has(v),
          set = (v, on) => (on ? sel.add(v) : sel.delete(v))} = opts;
+  const resetSelection = reset === undefined ? () => {
+    if (!sel.size) return false;
+    sel.clear();
+    return true;
+  } : reset;
   const wrap = document.createElement('div');
   wrap.className = 'pick-filter';
   const btn = document.createElement('button');
@@ -204,12 +210,12 @@ function makeCheckPopover(opts) {
     pop.append(row);
     cbs.push([v, cb]);
   }
-  // Reset mutates via the caller's closure; on a real change every
-  // option checkbox re-syncs through isOn. Extra-row checkboxes (the
-  // negate toggle) sync inside their own reset closure instead — a
+  // A custom reset mutates via the caller's closure; on a real change
+  // every option checkbox re-syncs through isOn. Extra-row checkboxes
+  // (the negate toggle) sync inside their own reset closure instead — a
   // blanket .pick-row query would desync them.
   clear.addEventListener('click', () => {
-    if (!reset()) return;
+    if (!resetSelection()) return;
     cbs.forEach(([v, cb]) => { cb.checked = isOn(v); });
     emit();
   });
@@ -308,11 +314,6 @@ function makeRocketFilter(sel, onChange, def) {
     },
     active: () => sel.size > 0,
     onChange,
-    reset: () => {
-      if (!sel.size) return false;
-      sel.clear();
-      return true;
-    },
   });
 }
 
@@ -429,11 +430,6 @@ const FILTER_BUILDERS = {
       // plural ('Rockets', 'Manufacturers', 'Countries').
       title: def.plural || 'Entities', resetLabel: 'Reset',
       options: list, sel,
-      reset: () => {
-        if (!sel.size) return false;
-        sel.clear();
-        return true;
-      },
       summary: () => {
         const names = [...sel].map(v => nameOf.get(v));
         return {text: !names.length ? 'Select…'
