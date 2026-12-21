@@ -6,10 +6,10 @@
 // and letting saveState rewrite it drops the reader back on the charts.
 
 const LIFT_ROWS = [
-  ['leo', 'LEO', 'leo_capacity'],
-  ['gto', 'GTO', 'gto_capacity'],
-  ['geo', 'GEO', null],
-  ['tli', 'TLI', null],
+  ['leo', 'LEO'],
+  ['gto', 'GTO'],
+  ['geo', 'GEO'],
+  ['tli', 'TLI'],
 ];
 
 const STATUS_KIND = {development: 'development', limited: 'limited', operational: 'operational'};
@@ -145,13 +145,20 @@ function statusPill(page, titled) {
 // read a company target as a date that already happened. On the
 // rocket report, cite() links the label; the Updates index shows plain
 // text so the row link stays the only interactive control there.
+// Shared "First launch <phrase>[, projected]" text. `when` is the
+// already-rendered label: a cite() link on the rocket report, plain
+// escaped text on the Updates index.
+function firstLaunchText(f, when) {
+  const projected = f.kind === 'projected' ? ', projected' : '';
+  return `First launch ${when}${projected}`;
+}
+
 function firstLaunchLine(page, withSep, plainLabel) {
   const f = page && page.first_launch;
   if (!f || !f.label) return '';
   const when = plainLabel ? esc(f.label) : cite(f.label, f.source_url);
-  const projected = f.kind === 'projected' ? ', projected' : '';
   const sep = withSep ? '· ' : '';
-  return `<span class="op-debut">${sep}First launch ${when}${projected}</span>`;
+  return `<span class="op-debut">${sep}${firstLaunchText(f, when)}</span>`;
 }
 
 // Optional second phrase on the Updates index for vehicles that have flown
@@ -169,8 +176,7 @@ function nextFlightFragment(page) {
 function indexDebutLines(page) {
   const f = page && page.first_launch;
   if (!f || !f.label) return '';
-  const projected = f.kind === 'projected' ? ', projected' : '';
-  const parts = [`First launch ${esc(f.label)}${projected}`];
+  const parts = [firstLaunchText(f, esc(f.label))];
   const nf = nextFlightFragment(page);
   if (nf) parts.push(nf);
   return `<span class="op-debut">· ${parts.join(' · ')}</span>`;
@@ -181,13 +187,6 @@ function sourceIconLinks(urls) {
   return list.map(u => liftSource(u)).join(' ');
 }
 
-function demandSources(para) {
-  if (!para || typeof para !== 'object') return '';
-  const urls = Array.isArray(para.source_urls) ? para.source_urls
-    : (para.source_url ? [para.source_url] : []);
-  return sourceIconLinks(urls);
-}
-
 function proseWithSources(text, urls) {
   const icons = sourceIconLinks(urls);
   const tail = icons ? ` ${icons}` : '';
@@ -196,9 +195,9 @@ function proseWithSources(text, urls) {
 
 function renderDemandPara(p) {
   if (typeof p === 'string') return `<p>${esc(p)}</p>`;
-  const icons = demandSources(p);
-  const tail = icons ? ` ${icons}` : '';
-  return `<p>${esc(p.text || '')}${tail}</p>`;
+  const urls = Array.isArray(p.source_urls) ? p.source_urls
+    : (p.source_url ? [p.source_url] : []);
+  return `<p>${proseWithSources(p.text, urls)}</p>`;
 }
 
 // External-link mark for the lift table's Source column. The column
