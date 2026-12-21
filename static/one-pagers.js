@@ -5,11 +5,13 @@
 // boot and hashchange — a one-pager hash is not a two-pane layout,
 // and letting saveState rewrite it drops the reader back on the charts.
 
+// [orbit key, header, dataset live-capacity field]. GEO and TLI are
+// not Launch Library fields, so those orbits have no live row to join.
 const LIFT_ROWS = [
-  ['leo', 'LEO'],
-  ['gto', 'GTO'],
-  ['geo', 'GEO'],
-  ['tli', 'TLI'],
+  ['leo', 'LEO', 'leo_capacity'],
+  ['gto', 'GTO', 'gto_capacity'],
+  ['geo', 'GEO', null],
+  ['tli', 'TLI', null],
 ];
 
 const STATUS_KIND = {development: 'development', limited: 'limited', operational: 'operational'};
@@ -73,8 +75,7 @@ function pagePhoto(page) {
 
 // Live rocket row when the vehicle is in the dataset; otherwise the
 // snapshot on the content file (ll2_capacity, or a per-orbit ll2).
-function ll2Figure(page, key, rocket) {
-  const field = key === 'leo' ? 'leo_capacity' : key === 'gto' ? 'gto_capacity' : null;
+function ll2Figure(page, key, field, rocket) {
   if (field && rocket && rocket[field] != null) return rocket[field];
   const snap = page.ll2_capacity && page.ll2_capacity[key];
   if (snap != null) return snap;
@@ -215,8 +216,8 @@ function liftSource(url) {
 
 function renderLift(page) {
   const rocket = pageRocket(page);
-  const rows = LIFT_ROWS.map(([key, label]) => {
-    const cell = liftCell(page.payloads_kg && page.payloads_kg[key], ll2Figure(page, key, rocket));
+  const rows = LIFT_ROWS.map(([key, label, field]) => {
+    const cell = liftCell(page.payloads_kg && page.payloads_kg[key], ll2Figure(page, key, field, rocket));
     const kg = cell.value == null ? '—' : esc(num(cell.value, 'kg'));
     const note = cell.note ? `<div class="op-note">${esc(cell.note)}</div>` : '';
     const diff = cell.differs
