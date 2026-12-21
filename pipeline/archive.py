@@ -310,6 +310,18 @@ def _line(obj):
     return json.dumps(obj, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
 
 
+def _jsonl(rows):
+    return "".join(_line(o) + "\n" for o in rows)
+
+
+def _read_jsonl(path):
+    # Split on \n only: ensure_ascii=False leaves U+2028/U+2029 raw in
+    # strings, and splitlines() would cut records at those.
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        if line.strip():
+            yield json.loads(line)
+
+
 def _year(rec):
     # net is ISO ("2026-10-31T04:04:34Z"); launches without one shard together.
     return (rec.get("net") or "")[:4] or "unknown"
@@ -326,20 +338,14 @@ def load_archive(archive_dir=ARCHIVE_DIR):
         path = archive_dir / "entities" / f"{table}.jsonl"
         if not path.exists():
             continue
-        # Split on \n only: ensure_ascii=False leaves U+2028/U+2029 raw in
-        # strings, and splitlines() would cut records at those.
-        for line in path.read_text(encoding="utf-8").split("\n"):
-            if line.strip():
-                obj = json.loads(line)
-                entities[table][obj["id"]] = obj
+        for obj in _read_jsonl(path):
+            entities[table][obj["id"]] = obj
     store = {}
     launches_dir = archive_dir / "launches"
     if launches_dir.exists():
         for path in sorted(launches_dir.glob("*.jsonl")):
-            for line in path.read_text(encoding="utf-8").split("\n"):
-                if line.strip():
-                    rec = json.loads(line)
-                    store[rec["id"]] = rec
+            for rec in _read_jsonl(path):
+                store[rec["id"]] = rec
     return entities, store, meta
 
 
@@ -357,8 +363,7 @@ def save_archive(entities, store, meta, archive_dir=ARCHIVE_DIR):
 
     for table in ENTITY_TABLES:
         rows = (entities[table][k] for k in sorted(entities[table]))
-        text = "".join(_line(o) + "\n" for o in rows)
-        write_if_changed(archive_dir / "entities" / f"{table}.jsonl", text)
+        write_if_changed(archive_dir / "entities" / f"{table}.jsonl", _jsonl(rows))
 
     # Group slim records by launch year; a shard only rewrites when one
     # of its records changed, so frozen years are never touched.
@@ -370,7 +375,7 @@ def save_archive(entities, store, meta, archive_dir=ARCHIVE_DIR):
     for year, recs in by_year.items():
         recs.sort(key=lambda r: (r.get("net") or "", r["id"]))
         expected.add(f"{year}.jsonl")
-        write_if_changed(launches_dir / f"{year}.jsonl", "".join(_line(r) + "\n" for r in recs))
+        write_if_changed(launches_dir / f"{year}.jsonl", _jsonl(recs))
     if launches_dir.exists():
         for stale in launches_dir.glob("*.jsonl"):
             if stale.name not in expected:
