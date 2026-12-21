@@ -199,18 +199,28 @@ def index_sort_key(page):
     return ("9999-99-99", 9, name)
 
 
+def _validate_flight_phrase(obj, path, key, kinds, optional):
+    """Shared scaffolding for the dated flight phrases on the Updates index.
+
+    The label error on an optional phrase spells out that it only applies
+    when the object is present, so editors don't hunt for a missing key."""
+    suffix = f" when {key} is set" if optional else ""
+    label = obj.get("label")
+    if not isinstance(label, str) or not label.strip():
+        raise ValueError(f"{path.name}: {key}.label is required{suffix}")
+    if obj.get("kind") not in kinds:
+        vocab = " or ".join(f"'{k}'" for k in kinds)
+        raise ValueError(f"{path.name}: {key}.kind must be {vocab}")
+    _https(obj.get("source_url"), path, f"{key}.source_url")
+    _validate_date(obj.get("as_of"), path, f"{key}.as_of")
+
+
 def _validate_first_launch(page, path):
     """Index line: label, actual|projected, https source, YYYY-MM-DD as_of."""
     debut = page.get("first_launch")
     if not isinstance(debut, dict):
         raise ValueError(f"{path.name}: first_launch object is required")
-    label = debut.get("label")
-    if not isinstance(label, str) or not label.strip():
-        raise ValueError(f"{path.name}: first_launch.label is required")
-    if debut.get("kind") not in ("actual", "projected"):
-        raise ValueError(f"{path.name}: first_launch.kind must be 'actual' or 'projected'")
-    _https(debut.get("source_url"), path, "first_launch.source_url")
-    _validate_date(debut.get("as_of"), path, "first_launch.as_of")
+    _validate_flight_phrase(debut, path, "first_launch", ("actual", "projected"), optional=False)
     expected = debut.get("expected")
     if debut.get("kind") == "projected":
         if not expected:
@@ -227,13 +237,7 @@ def _validate_next_flight(page, path):
         return
     if not isinstance(nxt, dict):
         raise ValueError(f"{path.name}: next_flight must be an object or omitted")
-    label = nxt.get("label")
-    if not isinstance(label, str) or not label.strip():
-        raise ValueError(f"{path.name}: next_flight.label is required when next_flight is set")
-    if nxt.get("kind") not in ("return_to_flight", "next_flight"):
-        raise ValueError(f"{path.name}: next_flight.kind must be 'return_to_flight' or 'next_flight'")
-    _https(nxt.get("source_url"), path, "next_flight.source_url")
-    _validate_date(nxt.get("as_of"), path, "next_flight.as_of")
+    _validate_flight_phrase(nxt, path, "next_flight", ("return_to_flight", "next_flight"), optional=True)
     expected = nxt.get("expected")
     if expected is not None:
         _validate_expected(expected, path, "next_flight.expected")
@@ -295,12 +299,7 @@ def _validate(page, path):
             continue
         if not isinstance(para, dict) or not str(para.get("text") or "").strip():
             raise ValueError(f"{path.name}: demand_analysis[{i}] needs text")
-        urls = para.get("source_urls")
-        if urls is not None:
-            if not isinstance(urls, list):
-                raise ValueError(f"{path.name}: demand_analysis[{i}].source_urls must be a list")
-            for j, url in enumerate(urls):
-                _https(url, path, f"demand_analysis[{i}].source_urls[{j}]")
+        _validate_source_urls(para.get("source_urls"), path, f"demand_analysis[{i}].source_urls")
         if para.get("source_url"):
             _https(para.get("source_url"), path, f"demand_analysis[{i}].source_url")
 
