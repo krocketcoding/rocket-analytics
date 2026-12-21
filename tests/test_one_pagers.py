@@ -6,19 +6,75 @@ figure, sourced updates and demand paragraphs, and a photo index even
 when the rocket has no row in the launch dataset.
 """
 
+import copy
 import json
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from pipeline.offline_bundle import offline_dataset
 from pipeline.config import ONE_PAGERS_DIR
 from pipeline.one_pagers import (
     _INLINE_URL_RE,
+    _validate,
     attach_one_pagers,
     index_sort_key,
     _expected_sort_parts,
     load_pages,
 )
+
+
+class ValidatorCharacterizationTest(unittest.TestCase):
+    """Pin current invalid-input behavior before consolidating validator scaffolding."""
+
+    def setUp(self):
+        self.path = Path("starship.json")
+        self.page = json.loads((ONE_PAGERS_DIR / self.path).read_text(encoding="utf-8"))
+
+    def assert_invalid(self, edit, message):
+        page = copy.deepcopy(self.page)
+        edit(page)
+        with self.assertRaises(ValueError) as cm:
+            _validate(page, self.path)
+        self.assertEqual(str(cm.exception), f"starship.json: {message}")
+
+    def test_projected_first_launch_requires_expected(self):
+        def edit(page):
+            page["first_launch"]["kind"] = "projected"
+        self.assert_invalid(edit, "first_launch.expected is required when kind is projected")
+
+    def test_first_launch_kind_vocabulary(self):
+        def edit(page):
+            page["first_launch"]["kind"] = "next_flight"
+        self.assert_invalid(edit, "first_launch.kind must be 'actual' or 'projected'")
+
+    def test_next_flight_label_required(self):
+        def edit(page):
+            page["next_flight"]["label"] = ""
+        self.assert_invalid(edit, "next_flight.label is required when next_flight is set")
+
+    def test_next_flight_kind_vocabulary(self):
+        def edit(page):
+            page["next_flight"]["kind"] = "projected"
+        self.assert_invalid(edit, "next_flight.kind must be 'return_to_flight' or 'next_flight'")
+
+    def test_next_flight_expected_format(self):
+        def edit(page):
+            page["next_flight"]["expected"] = "soon"
+        self.assert_invalid(
+            edit,
+            "next_flight.expected must be YYYY, YYYY-MM, YYYY-MM-DD, or YYYY-Q1 through YYYY-Q4",
+        )
+
+    def test_demand_source_urls_must_be_a_list(self):
+        def edit(page):
+            page["demand_analysis"][0]["source_urls"] = "https://example.com"
+        self.assert_invalid(edit, "demand_analysis[0].source_urls must be a list")
+
+    def test_demand_source_urls_entries_are_https(self):
+        def edit(page):
+            page["demand_analysis"][0]["source_urls"] = ["http://example.com"]
+        self.assert_invalid(edit, "demand_analysis[0].source_urls[0] needs an https URL")
 
 
 class OnePagerContentTest(unittest.TestCase):
