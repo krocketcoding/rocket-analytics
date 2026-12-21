@@ -368,12 +368,6 @@ function showModal(m) {
   document.body.style.overflow = 'hidden';
 }
 
-// Esc, the × button, and a backdrop click all funnel through the
-// dialog's 'close' event, which does the cleanup (see listeners below).
-function closeModal(m) {
-  m.close();
-}
-
 function openModal(d) {
   openLaunch = d;
   $('modal-name').textContent = d.name;

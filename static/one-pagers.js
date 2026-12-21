@@ -25,12 +25,6 @@ function onePagerRoute(hash) {
   return m ? {slug: m[1]} : null;
 }
 
-// Which segment of the header toggle is selected. Anything that is not
-// an Updates hash is the Analytics workspace, including an empty hash.
-function modeFromHash(hash) {
-  return onePagerRoute(hash) ? 'updates' : 'analytics';
-}
-
 // The cell is the company figure, or an em dash when that figure was
 // not published. Launch Library is never used to fill the blank: a
 // number Stoke or Rocket Lab did not publish must not appear as the
@@ -77,10 +71,6 @@ function pagePhoto(page) {
   return page.image != null ? imgSrc(page.image) : null;
 }
 
-function ll2ConfigUrl(id) {
-  return id == null ? null : `https://ll.thespacedevs.com/2.2.0/config/launcher/${id}/`;
-}
-
 // Live rocket row when the vehicle is in the dataset; otherwise the
 // snapshot on the content file (ll2_capacity, or a per-orbit ll2).
 function ll2Figure(page, key, rocket) {
@@ -90,11 +80,6 @@ function ll2Figure(page, key, rocket) {
   if (snap != null) return snap;
   const cell = page.payloads_kg && page.payloads_kg[key];
   return cell && cell.ll2 != null ? cell.ll2 : null;
-}
-
-function ll2FootnoteUrl(page) {
-  const cited = page.ll2_capacity && page.ll2_capacity.source_url;
-  return cited || ll2ConfigUrl(page.ll2_id);
 }
 
 // Offline bundle sets meta.offline and strips source_url. Either way,

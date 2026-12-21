@@ -29,7 +29,7 @@ function load(data) {
   vm.createContext(sandbox);
   vm.runInContext(SRC + `
     this.__x = {
-      onePagerRoute, modeFromHash, liftCell, renderPage, renderIndex, pagePhoto, renderLift,
+      onePagerRoute, liftCell, renderPage, renderIndex, pagePhoto, renderLift,
       fairingDiagramKind, fairingProfilePoints, fairingSymmetricPath,
       fairingLayout, fairingSvg, renderFairing,
     };
@@ -52,16 +52,6 @@ const neutron = {
   demand_analysis: ['Sixteen missions, eight of them named.'],
   manifest: [{customer: 'DoNotRender', mission: 'hidden', source_url: 'https://example.com/m'}],
 };
-
-test('the header mode follows the hash', () => {
-  const {modeFromHash} = load({images: [], meta: {}});
-  assert.equal(modeFromHash('#/one-pagers'), 'updates');
-  assert.equal(modeFromHash('#/one-pagers/neutron'), 'updates');
-  assert.equal(modeFromHash('#/one-pagers/neutron/'), 'updates');
-  assert.equal(modeFromHash('#by-rocket|upcoming'), 'analytics');
-  assert.equal(modeFromHash(''), 'analytics');
-  assert.equal(modeFromHash('#'), 'analytics');
-});
 
 test('the Updates index does not call itself a watchlist', () => {
   const {renderIndex} = load({meta: {}, images: [], rockets: {}, one_pagers: []});
