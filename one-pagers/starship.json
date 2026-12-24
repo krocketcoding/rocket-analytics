@@ -3,8 +3,8 @@
   "company": "SpaceX",
   "slug": "starship",
   "ll2_id": 522,
-  "status": "Flight test (V3); first ship catch on Flight 15; Flight 16 targeted NET Dec 20, 2026; first Florida launch targeted Jan 2027",
-  "updated": "2026-12-17",
+  "status": "Flight test (V3); Flight 16 caught both booster and ship on Dec 21\u201322, 2026; next flight not yet dated; first Florida launch targeted Jan 2027",
+  "updated": "2026-12-24",
   "first_launch": {
     "label": "Apr 20, 2023",
     "kind": "actual",
@@ -12,25 +12,25 @@
     "as_of": "2026-12-08"
   },
   "next_flight": {
-    "label": "Dec 20, 2026 (Flight 16)",
+    "label": "Jan 2027 (Flight 17)",
     "kind": "next_flight",
-    "source_url": "https://www.spacex.com/launches/starship-flight-16",
-    "as_of": "2026-12-17",
-    "expected": "2026-12-20"
+    "source_url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+    "as_of": "2026-12-24",
+    "expected": "2027-01"
   },
   "image_url": "static/one-pagers/starship-flight-15.jpg",
   "image_credit": "SpaceX. Official mission photo; no open license stated.",
   "flight_record": {
-    "flights": 15,
-    "successes": 10,
+    "flights": 16,
+    "successes": 11,
     "failures": 4,
     "last_flight": {
-      "name": "Starship Flight 15 (Starlink Group 31-2)",
-      "date": "2026-11-13T22:47:36Z",
-      "outcome": "Launch successful. 26 Starlink V3 satellites reached orbit. Ship 42 was caught at Starbase on 14 November, 22.5 hours after liftoff \u2014 the first catch of a Starship upper stage. The Super Heavy booster aborted its catch after an early boostback (low fuel mass alarm; root cause under investigation) and was expended offshore after a landing burn."
+      "name": "Starship Flight 16 (Starlink Group 31-3)",
+      "date": "2026-12-21T21:13:56Z",
+      "outcome": "Launch successful. 24 Starlink V3 satellites deployed; SpaceX says all have been contacted. Booster 23 was caught at Pad 2, Starbase, about 6.5 minutes after liftoff \u2014 the first launch and return of a Super Heavy V3 booster. Ship 43 deorbited on 22 December and was caught at Pad 2 at about 2:46 p.m. ET, the first recovery of both stages of an orbital launch vehicle. One of Booster 23's three center engines failed to light for the landing burn; the others compensated."
     },
-    "booster_reuse": "Designed to be caught and reused. The first Super Heavy catch was Flight 5 on 13 October 2024. The Flight 15 booster was not caught. Integrated V1+V2+V3 count; IFT-2 (Nov 2023) is one LL2 partial failure.",
-    "source_url": "https://www.spacex.com/launches/starship-flight-15/"
+    "booster_reuse": "Designed to be caught and reused. The first Super Heavy catch was Flight 5 on 13 October 2024. Booster 23 on Flight 16 was the first V3 booster caught. Integrated V1+V2+V3 count; IFT-2 (Nov 2023) is one LL2 partial failure.",
+    "source_url": "https://www.spacex.com/launches/starship-flight-16"
   },
   "payloads_kg": {
     "leo": {
@@ -64,25 +64,48 @@
     "source_url": "https://ll.thespacedevs.com/2.2.0/config/launcher/522/"
   },
   "next_launch": {
-    "name": "Starship Flight 16",
-    "net": "2026-12-20T21:00:00Z",
-    "net_precision": "Day (NET 20 December 2026, SpaceX target; FAA licence revision effective 14 December)",
-    "payload": "24 Starlink V3 satellites",
-    "pad": "Pad 2, Starbase, TX",
-    "status": "To Be Confirmed",
+    "name": "Starship Flight 17",
+    "net": null,
+    "net_precision": "Unknown (no official date; SpaceX has not announced date, vehicles or site)",
+    "payload": "Not announced (earlier flights carried Starlink V3)",
+    "pad": "Not announced (press expects Booster 24 and Ship 44 on the first LC-39A launch)",
     "source_url": "https://www.spacex.com/launches/starship-flight-16",
-    "note": "The FAA issued Starship-Super Heavy launch and reentry licence VOL 23-129 Rev. 11.0, effective 14 December, which press reported as the Flight 16 licence modification; SpaceX's Flight 16 page still reads pending regulatory approval. SpaceX said on 14 December that Flight 16 is targeting launch as early as Sunday, 20 December, with a 75-minute window opening at 3:00 p.m. CT. Backup attempts are targeted for 21 and 22 December, then 4 January if needed. SpaceX lists the flight from Pad 2 at Starbase with 24 Starlink V3 satellites. Ship 43 completed its six-engine static fire on 6 December, and Booster 23 completed a full-duration, 33-engine static fire on 11 December.",
+    "note": "SpaceX has not announced the next Starship flight. Elon Musk and Kennedy Space Center leadership have pointed to a January 2027 first Florida launch, and press reports the next Starship could be the first from Florida as soon as late January, though SpaceX has not announced a date or vehicles. An FAA CADENA planning slide re-listed Starlink Group 30-1, expected to be the first LC-39A Starship launch, at NET 27 January 2027; that is an unofficial airspace planning date, not a SpaceX announcement. Booster 24 completed its first propellant loading at LC-39A on 18 December and is in the Gigabay for engine installs ahead of a planned static fire in January; Ship 44 is preparing for static fires at Starbase.",
     "source_urls": [
-      "https://www.spacex.com/launches/starship-flight-16",
-      "https://x.com/SpaceX/status/2132551060375933140",
-      "https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/",
-      "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?rocket__configuration__id=522&mode=detailed",
-      "https://x.com/NASASpaceflight/status/2132907746559164575",
-      "https://driveteslacanada.ca/news/faa-starship-licence-flight-16-double-catch/"
+      "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+      "https://aviationweek.com/space/operations-safety/spacex-nails-first-double-catch-starship-super-heavy",
+      "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/",
+      "https://space-notices.com/updates",
+      "https://x.com/SpaceNotices/status/2136124153828962762",
+      "https://x.com/SpaceX/status/2134459230656864631"
     ]
   },
-  "take": "Starship has now flown 15 integrated tests. Version 3, flying from Pad 2 since May 2026, reached orbit on Flight 14, put Starlink V3 satellites into operational orbits on Flights 14 and 15, and on 14 November caught a returning ship at Starbase for the first time. The Flight 15 booster aborted its catch after an early boostback and was expended; SpaceX says the boostback ended early because of low fuel mass and is adding fixes and reserve propellant for Flight 16. Ship 43 and Booster 23 have both completed Flight 16 static fires, and SpaceX still targets Flight 16 for as early as 20 December with attempts to catch both the booster and the ship; the FAA published licence revision 11.0 effective 14 December for Flight 16, though SpaceX's page still lists pending regulatory approval. Booster 24 is now at LC-39A for Florida checkouts, with the first propellant loading targeted for 18 December — the first tanking test of a Starship vehicle outside Texas; the engineless booster returns to Gigabay for 33 Raptor 3 engines before a static fire at 39A. The matching ship is expected in January, and Kennedy leadership has said a late-January Florida launch is possible if the next Texas flight goes well. Musk still targets January 2027 for the first Cape Starship launch. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028.",
+  "take": "Starship has now flown 16 integrated tests. On 21 December, Flight 16 from Pad 2 launched Booster 23 and Ship 43; the booster was caught about 6.5 minutes after liftoff, and on 22 December the ship was caught after roughly 22 hours in space \u2014 the first full recovery of an orbital launch vehicle. One of Booster 23's three center engines failed to light for the landing burn; Musk says both ship and booster are in good shape and will be reflown. Version 3 reached orbit on Flight 14, put Starlink V3 into operational orbits on Flights 14\u201316, and caught a ship at Starbase on Flight 15 before completing the double catch on Flight 16. Booster 24 completed the first propellant loading on LC-39A on 18 December; SpaceX says the booster returns to the Gigabay for engine installs ahead of a planned static fire in January. SpaceX has not announced the next flight's date, vehicles, or site; press points to a possible first Florida launch in late January, and Musk still targets January 2027 for the first Cape Starship launch. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028.",
   "updates": [
+    {
+      "date": "2026-12-23",
+      "text": "NASASpaceflight reported Booster 23 and Ship 43 are back in their bays undergoing refurbishment for another flight, with Ship 43 returning with only a few missing tiles, none critical. For Florida, Booster 24 is in the Roberts Road Gigabay receiving engines after its 18 December tanking test on LC-39A and is expected to roll back to the pad for a static fire sometime in mid-January; Ship 44 is at Starbase preparing for its static-fire campaign. SpaceX still needs a separate FAA launch licence for LC-39A before a launch press places in early to mid-February.",
+      "source_url": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/",
+      "source_label": "NASASpaceflight"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "After about 22 hours in space, Ship 43 deorbited and was caught by the tower at about 2:46 p.m. ET. SpaceX said this flight marks the first time an orbital launch vehicle was fully recovered back on the launch pad. Press reported one of Booster 23's three center engines failed to light for the landing burn and the others compensated; Elon Musk wrote that both ship and booster are in good shape and will be reflown.",
+      "source_url": "https://x.com/SpaceX/status/2135462210201907359",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "SpaceX stood down from a 20 December Flight 16 attempt due to a ground-side issue; during propellant load it experienced a significant leak in the ground-side propellant system and targeted the next attempt for 21 December. Flight 16 launched from Pad 2 at Starbase on Monday 21 December at 4:13 p.m. ET. The Super Heavy booster (Booster 23) was caught by the tower about 6.5 minutes after liftoff, the first launch and return of a Super Heavy V3 booster. Starship reached orbit and deployed all 24 Starlink V3 satellites; SpaceX says all have been contacted.",
+      "source_url": "https://www.spacex.com/launches/starship-flight-16",
+      "source_label": "SpaceX"
+    },
+    {
+      "date": "2026-12-19",
+      "text": "SpaceX said its Cape team conducted the first propellant loading operation with Super Heavy Booster 24 on the Starship pad at LC-39A and that the booster will now return to the Gigabay in Florida for engine installs ahead of a planned static fire in January. NASASpaceflight reported the loading on Friday 18 December appeared to be a partial tanking test, the first time a Starship vehicle was loaded on LC-39A.",
+      "source_url": "https://x.com/SpaceX/status/2134459230656864631",
+      "source_label": "SpaceX"
+    },
     {
       "date": "2026-12-17",
       "text": "SpaceX said on 16 December that Super Heavy Booster 24 was vertical in the Florida Gigabay for pre-test processing, next moving vertically to LC-39A for tests including the first propellant loading on the newly built pad. On 17 December SpaceX said it was transporting Booster 24 to LC-39A at Kennedy for initial checkouts, with the first propellant loading operation targeted for Friday, 18 December. Teslarati reported on 17 December that the booster rolled to 39A overnight; it is engineless, and after tanking it returns to the Gigabay for its 33 Raptor 3 engines before a static fire at 39A — the first propellant test of a Starship vehicle outside Texas.",
@@ -182,7 +205,7 @@
   ],
   "demand_analysis": [
     {
-      "text": "Near-term demand is SpaceX's own Starlink V3 constellation. Flight 13 first deployed 20 V3 satellites on a suborbital path. Flights 14 and 15 each placed 26 V3 satellites into orbit, with contact confirmed on both missions. SpaceX still targets Flight 16 for as early as 20 December from Pad 2 at Starbase with 24 Starlink V3 satellites; the FAA published the Flight 16 licence revision effective 14 December. The current vehicle page and a June 2026 investor deck also name Starlink Mobile V2 and AI compute satellites as Starship V3 use cases. SpaceX has talked about reaching weekly Starship flights by early 2027; that is a company goal, not a published manifest. Booster 24 is at LC-39A for the first Florida propellant test, ahead of a separate Starlink V3 flight Musk has pointed to in January 2027.",
+      "text": "Near-term demand is SpaceX's own Starlink V3 constellation. Flight 13 first deployed 20 V3 satellites on a suborbital path. Flights 14 and 15 each placed 26 V3 satellites into orbit; Flight 16 on 21 December deployed 24 V3 satellites, and SpaceX says all have been contacted. The current vehicle page and a June 2026 investor deck also name Starlink Mobile V2 and AI compute satellites as Starship V3 use cases. SpaceX has talked about reaching weekly Starship flights by early 2027; that is a company goal, not a published manifest. Booster 24 completed the first propellant loading at LC-39A on 18 December and is in the Gigabay for engines ahead of a January static fire, ahead of a separate Starlink V3 flight Musk has pointed to in January 2027.",
       "source_urls": [
         "https://www.spacex.com/launches/starship-flight-13",
         "https://www.spacex.com/launches/starship-flight-14",
@@ -193,10 +216,8 @@
         "https://www.spacex.com/updates/starship-to-florida",
         "https://www.clickorlando.com/news/local/2026/12/08/spacex-starship-will-launch-from-florida-in-january-2027-elon-musk-says/",
         "https://x.com/SpaceX/status/2132196745656356975",
-        "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/",
-        "https://x.com/NASASpaceflight/status/2132907746559164575",
-        "https://x.com/SpaceX/status/2133620207138586924",
-        "https://www.teslarati.com/spacex-starship-booster-24-florida-39a/"
+        "https://x.com/SpaceX/status/2134459230656864631",
+        "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
       ]
     },
     {
@@ -206,14 +227,14 @@
       ]
     },
     {
-      "text": "Third-party demand is still thin compared with Starlink. In January 2024, Starlab Space selected Starship to launch its commercial station on a single flight, with the company then aiming to fly before the International Space Station is decommissioned. Launch Library lists that mission no earlier than 2029 from Kennedy Space Center's Launch Complex 39A. Operational Version 3 flights have all used Pad 2 at Starbase; Booster 24 is at LC-39A for Florida tanking and checkout work that press and Launch Library treat as a follow-on flight after Flight 16, with Musk targeting January 2027 and Kennedy leadership citing late January as possible if the next Texas flight succeeds. The near-term limit is still how fast both stages can be flown and reused \u2014 only one ship has been caught, and the Flight 15 booster was lost.",
+      "text": "Third-party demand is still thin compared with Starlink. In January 2024, Starlab Space selected Starship to launch its commercial station on a single flight, with the company then aiming to fly before the International Space Station is decommissioned. Launch Library lists that mission no earlier than 2029 from Kennedy Space Center's Launch Complex 39A. Operational Version 3 flights have all used Pad 2 at Starbase until Flight 16's double catch; Booster 24 is at LC-39A for Florida tanking and checkout work press treats as the first Cape flight, with Musk targeting January 2027 and Kennedy leadership citing late January as possible if the next flight goes well. The near-term limit is still how fast both stages can be flown and reused \u2014 Flight 16 recovered both, but the cadence from that recovery to the next flight is not yet proven.",
       "source_urls": [
         "https://spacenews.com/starlab-commercial-space-station-to-launch-on-starship/",
-        "https://www.spacex.com/launches/starship-flight-15/",
+        "https://www.spacex.com/launches/starship-flight-16",
         "https://www.spacex.com/vehicles/starship",
         "https://www.spacex.com/updates/starship-to-florida",
-        "https://aviationweek.com/space/operations-safety/spacex-targets-first-starship-flight-ksc-january-musk",
-        "https://spaceflightnow.com/2026/12/14/spacexs-starship-super-heavy-booster-arrives-in-florida-for-pre-launch-testing/"
+        "https://aviationweek.com/space/operations-safety/spacex-nails-first-double-catch-starship-super-heavy",
+        "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/"
       ]
     }
   ],
@@ -223,7 +244,7 @@
       "mission": "Constellation deployment (Flights 12\u201315 and forward)",
       "net": null,
       "net_precision": "Unknown",
-      "notes": "Primary near-term demand; Flight 16 targets NET 20 December 2026 (SpaceX; FAA licence revision 11.0 effective 14 December) with 24 Starlink V3 satellites",
+      "notes": "Primary near-term demand; Flight 16 flew 21 December 2026 with 24 Starlink V3 satellites and caught both stages",
       "source_url": "https://www.spacex.com/launches/starship-flight-16"
     },
     {
@@ -405,6 +426,70 @@
     {
       "label": "www.teslarati.com",
       "url": "https://www.teslarati.com/spacex-starship-booster-24-florida-39a/"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2134459230656864631"
+    },
+    {
+      "label": "www.nasaspaceflight.com",
+      "url": "https://www.nasaspaceflight.com/2026/12/starship-flight-16-pad-2-24-completes-first-tanking-39a/"
+    },
+    {
+      "label": "www.space.com",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2134754168870969669"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2134762953823904135"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2135121847352004900"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2135123539711697034"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2135140756843069584"
+    },
+    {
+      "label": "spaceflightnow.com",
+      "url": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2135462114399494413"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceX/status/2135462210201907359"
+    },
+    {
+      "label": "spaceflightnow.com",
+      "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/"
+    },
+    {
+      "label": "aviationweek.com",
+      "url": "https://aviationweek.com/space/operations-safety/spacex-nails-first-double-catch-starship-super-heavy"
+    },
+    {
+      "label": "www.nasaspaceflight.com",
+      "url": "https://www.nasaspaceflight.com/2026/12/humanity-fully-recoverable-rocket/"
+    },
+    {
+      "label": "space-notices.com",
+      "url": "https://space-notices.com/updates"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceNotices/status/2136124153828962762"
     }
   ],
   "order": 9,

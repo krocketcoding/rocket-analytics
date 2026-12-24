@@ -84,7 +84,7 @@ class OnePagerContentTest(unittest.TestCase):
 
     def test_the_watchlist_rockets(self):
         self.assertEqual(list(self.pages), [
-            "starship", "new-glenn", "nova", "astra-rocket-4", "terran-r", "neutron",
+            "new-glenn", "starship", "terran-r", "nova", "astra-rocket-4", "neutron",
             "blacklift", "big-iron", "vulcan",
         ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
@@ -112,11 +112,11 @@ class OnePagerContentTest(unittest.TestCase):
     def test_index_sorted_by_upcoming_flight(self):
         slugs = [p["slug"] for p in load_pages()]
         self.assertEqual(slugs, [
-            "starship", "new-glenn", "nova", "astra-rocket-4", "terran-r", "neutron",
+            "new-glenn", "starship", "terran-r", "nova", "astra-rocket-4", "neutron",
             "blacklift", "big-iron", "vulcan",
         ])
         keys = {p["slug"]: index_sort_key(p) for p in load_pages()}
-        self.assertEqual(keys["starship"][:2], ("2026-12-20", 0))
+        self.assertEqual(keys["starship"][:2], ("2027-01-01", 1))
         self.assertEqual(keys["new-glenn"][:2], ("2027-01-01", 1))
         self.assertEqual(keys["neutron"][:2], ("2027-12-31", 3))
         self.assertEqual(keys["blacklift"][:2], ("2028-10-01", 1))
@@ -138,17 +138,30 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertEqual(_expected_sort_parts("2027-01"), ("2027-01-01", 1))
         self.assertEqual(_expected_sort_parts("2027-Q1"), ("2027-01-01", 2))
 
+    def test_month_expected_sorts_before_quarter_at_same_anchor(self):
+        jan = {
+            "name": "Starship",
+            "next_flight": {"expected": "2027-01"},
+            "first_launch": {"kind": "actual"},
+        }
+        q1 = {
+            "name": "Rocket 4",
+            "first_launch": {"kind": "projected", "expected": "2027-Q1"},
+        }
+        self.assertLess(index_sort_key(jan), index_sort_key(q1))
+        self.assertLess(_expected_sort_parts("2027-01")[1], _expected_sort_parts("2027-Q1")[1])
+
     def test_starship_v3_lift_and_dated_next_flight(self):
         ship = self.pages["starship"]
         self.assertEqual(ship["ll2_id"], 522)
         self.assertEqual(ship["payloads_kg"]["leo"]["value"], 100000)
         self.assertIsNone(ship["payloads_kg"]["gto"]["value"])
-        self.assertEqual(ship["flight_record"]["flights"], 15)
+        self.assertEqual(ship["flight_record"]["flights"], 16)
         nxt = ship["next_flight"]
         self.assertEqual(nxt["kind"], "next_flight")
-        self.assertEqual(nxt["label"], "Dec 20, 2026 (Flight 16)")
-        self.assertEqual(nxt["expected"], "2026-12-20")
-        self.assertEqual(nxt["as_of"], "2026-12-17")
+        self.assertEqual(nxt["label"], "Jan 2027 (Flight 17)")
+        self.assertEqual(nxt["expected"], "2027-01")
+        self.assertEqual(nxt["as_of"], "2026-12-24")
         self.assertEqual(len(ship["next_launch"]["source_urls"]), 6)
         self.assertTrue(ship["image_url"].startswith("static/one-pagers/"))
 
