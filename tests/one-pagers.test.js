@@ -220,7 +220,7 @@ test('the Updates index lists rockets soonest flight first', () => {
   const pages = loadPages();
   const slugs = pages.map(p => p.slug);
   assert.deepEqual(slugs, [
-    'new-glenn', 'starship', 'terran-r', 'nova', 'astra-rocket-4', 'neutron', 'blacklift', 'big-iron', 'vulcan',
+    'new-glenn', 'starship', 'nova', 'astra-rocket-4', 'neutron', 'terran-r', 'blacklift', 'big-iron', 'vulcan',
   ]);
 });
 
@@ -231,7 +231,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'New Glenn', 'Starship', 'Terran R', 'Nova', 'Rocket 4', 'Neutron', 'Blacklift', 'Big Iron', 'Vulcan',
+    'New Glenn', 'Starship', 'Nova', 'Rocket 4', 'Neutron', 'Terran R', 'Blacklift', 'Big Iron', 'Vulcan',
   ]);
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
@@ -240,8 +240,9 @@ test('the Updates index shows each rocket first-launch label', () => {
   }
   const debut = html.slice(html.indexOf('op-index-debut'));
   assert.doesNotMatch(debut, /op-index-debut[\s\S]*href="https?:/);
-  assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
   assert.match(html, /· First launch 2027 \(no date yet\), projected/);
+  const yearOnlyDebuts = [...html.matchAll(/· First launch 2027 \(no date yet\), projected/g)];
+  assert.equal(yearOnlyDebuts.length, 2);
   assert.match(html, /· First launch Early 2027, projected/);
   assert.match(html, /· First launch Late 2028, projected/);
   assert.match(html, /· First launch Dec 2028, projected/);
@@ -310,7 +311,6 @@ test('first-launch sources are plain text when the page is offline', () => {
   const {renderIndex} = load({meta: {offline: true}, images: [], rockets: {}, one_pagers: pages});
   const html = renderIndex();
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
-  assert.match(html, /· First launch Late 2026 \(likely 2027\), projected/);
   assert.match(html, /· First launch Q1 2027, projected/);
   assert.doesNotMatch(html, /href="https?:/);
 });

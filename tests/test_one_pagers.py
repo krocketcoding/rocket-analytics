@@ -84,7 +84,7 @@ class OnePagerContentTest(unittest.TestCase):
 
     def test_the_watchlist_rockets(self):
         self.assertEqual(list(self.pages), [
-            "new-glenn", "starship", "terran-r", "nova", "astra-rocket-4", "neutron",
+            "new-glenn", "starship", "nova", "astra-rocket-4", "neutron", "terran-r",
             "blacklift", "big-iron", "vulcan",
         ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
@@ -112,13 +112,14 @@ class OnePagerContentTest(unittest.TestCase):
     def test_index_sorted_by_upcoming_flight(self):
         slugs = [p["slug"] for p in load_pages()]
         self.assertEqual(slugs, [
-            "new-glenn", "starship", "terran-r", "nova", "astra-rocket-4", "neutron",
+            "new-glenn", "starship", "nova", "astra-rocket-4", "neutron", "terran-r",
             "blacklift", "big-iron", "vulcan",
         ])
         keys = {p["slug"]: index_sort_key(p) for p in load_pages()}
         self.assertEqual(keys["starship"][:2], ("2027-01-01", 1))
         self.assertEqual(keys["new-glenn"][:2], ("2027-01-01", 1))
         self.assertEqual(keys["neutron"][:2], ("2027-12-31", 3))
+        self.assertEqual(keys["terran-r"][:2], ("2027-12-31", 3))
         self.assertEqual(keys["blacklift"][:2], ("2028-10-01", 1))
         self.assertEqual(keys["big-iron"][:2], ("2028-12-01", 1))
         self.assertEqual(keys["vulcan"][0], "9999-99-99")
@@ -197,7 +198,7 @@ class OnePagerContentTest(unittest.TestCase):
     def test_first_launch_labels(self):
         expected = {
             "new-glenn": ("Jan 16, 2025", "actual"),
-            "terran-r": ("Late 2026 (likely 2027)", "projected"),
+            "terran-r": ("2027 (no date yet)", "projected"),
             "neutron": ("2027 (no date yet)", "projected"),
             "nova": ("Early 2027", "projected"),
             "blacklift": ("Late 2028", "projected"),
@@ -213,7 +214,7 @@ class OnePagerContentTest(unittest.TestCase):
             self.assertEqual(debut["kind"], kind)
             self.assertTrue(debut["source_url"].startswith("https://"))
             if slug == "terran-r":
-                expected_as_of = "2026-12-11"
+                expected_as_of = "2026-12-24"
             elif slug == "nova":
                 expected_as_of = "2026-12-17"
             elif slug in ("new-glenn", "starship"):
