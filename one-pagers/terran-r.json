@@ -4,13 +4,13 @@
   "slug": "terran-r",
   "ll2_id": 482,
   "status": "in development (first LC-16 pad advancing; Amazon Leo 70-plus-launch deal; KSC factory sublease approved; flight-1 Stage 1 nearly complete)",
-  "updated": "2026-12-17",
+  "updated": "2026-12-24",
   "first_launch": {
-    "label": "Late 2026 (likely 2027)",
+    "label": "2027 (no date yet)",
     "kind": "projected",
     "source_url": "https://www.relativityspace.com/terran-r",
-    "as_of": "2026-12-11",
-    "expected": "2027-01"
+    "as_of": "2026-12-24",
+    "expected": "2027"
   },
   "image_url": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/terran_r_image_20220912002151.png",
   "image_alt_urls": [],
@@ -52,16 +52,16 @@
   "next_launch": {
     "name": "Terran R maiden flight",
     "net": null,
-    "net_precision": "Unknown (company says 'late 2026'; press expects 2027)",
+    "net_precision": "Year (company targets 2027; no month or quarter announced)",
     "payload": null,
     "pad": "LC-16, Cape Canaveral SFS",
     "source_url": "https://www.relativityspace.com/terran-r",
-    "note": "No flight-1 payload has been named. LL2's earliest Terran R entry is Intelsat-1, NET 2027 (year precision), from LC-16 (LL2 id 2e37a196-f5f8-4496-96ae-63f4b6b27912), but it is not labeled as the maiden flight. Ars Technica on 10 December reported the first stage is expected to ship from Long Beach to Stennis this month for a test firing and that Relativity targets a 2027 first launch from Florida; FlightGlobal and the Orlando Sentinel also point to 2027.",
+    "note": "No flight-1 payload has been named. Relativity Space's Terran R page and its December 2026 Amazon Leo release both plan the maiden flight for 2027 from LC-16 with no month or quarter stated. LL2's earliest Terran R entry is Intelsat-1, NET 2027 (year precision), from LC-16 (LL2 id 2e37a196-f5f8-4496-96ae-63f4b6b27912), but it is not labeled as the maiden flight.",
     "source_urls": [
       "https://arstechnica.com/space/2026/12/two-years-after-a-near-death-experience-relativity-space-is-roaring-back-to-life/"
     ]
   },
-  "take": "Of the unflown vehicles, Terran R still has the most finished hardware and the freshest commercial momentum: Amazon Leo committed to 70-plus Terran R launches (28 already ordered, flights from 2028), and Relativity is doubling down on Florida with a second LC-16 pad, a second-stage test stand at Kennedy, and a second factory beside Long Beach after Space Florida approved the KSC sublease. Stage 2 has closed its first integrated campaign with a 400-plus-second hotfire, flight-one engines are acceptance-tested, and final integration of the first stage is nearly complete ahead of shipment to Stennis; hardware for Flights 2 through 4 is in build, and LC-16 now has its launch mount and deluge ring installed. Relativity still says late 2026 publicly, but Stage 1 hot fire, pad completion, and logistics still point to a 2027 debut as the realistic read.",
+  "take": "Of the unflown vehicles, Terran R still has the most finished hardware and the freshest commercial momentum: Amazon Leo committed to 70-plus Terran R launches (28 already ordered, flights from 2028), and Relativity is doubling down on Florida with a second LC-16 pad, a second-stage test stand at Kennedy, and a second factory beside Long Beach after Space Florida approved the KSC sublease. Stage 2 has closed its first integrated campaign with a 400-plus-second hotfire, flight-one engines are acceptance-tested, and final integration of the first stage is nearly complete ahead of shipment to Stennis; hardware for Flights 2 through 4 is in build, and LC-16 now has its launch mount and deluge ring installed. Relativity's public target is now 2027 from LC-16 with no month or quarter announced, matching the schedule implied by Stage 1 hot fire, pad work, and customer missions that start no earlier than 2027.",
   "updates": [
     {
       "date": "2026-12-15",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "text": "On timing, Stage 1 is now mated and headed to test, but the company still says first launch is 'late 2026'. None of its named customer missions is dated earlier than 2027 (Intelsat-1, per Launch Library) or 2028 (Aeolus, Impulse). That gives Relativity a demo-flight cushion. The exception is Aeolus, which is tied to a fixed 2028 Mars window and will be a hard schedule test.",
+      "text": "On timing, Stage 1 is now mated and headed to test, and Relativity officially targets a 2027 first launch with no month or quarter published yet. None of its named customer missions is dated earlier than 2027 (Intelsat-1, per Launch Library) or 2028 (Aeolus, Impulse). That leaves room before the first contracted flights. The exception is Aeolus, which is tied to a fixed 2028 Mars window and will be a hard schedule test.",
       "source_urls": [
         "https://www.relativityspace.com/terran-r"
       ]
