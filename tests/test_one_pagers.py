@@ -84,7 +84,7 @@ class OnePagerContentTest(unittest.TestCase):
 
     def test_the_watchlist_rockets(self):
         self.assertEqual(list(self.pages), [
-            "starship", "new-glenn", "nova", "astra-rocket-4", "terran-r", "neutron",
+            "new-glenn", "nova", "astra-rocket-4", "starship", "terran-r", "neutron",
             "blacklift", "big-iron", "vulcan",
         ])
         self.assertEqual(self.pages["nova"]["company"], "Stoke Space")
@@ -112,11 +112,11 @@ class OnePagerContentTest(unittest.TestCase):
     def test_index_sorted_by_upcoming_flight(self):
         slugs = [p["slug"] for p in load_pages()]
         self.assertEqual(slugs, [
-            "starship", "new-glenn", "nova", "astra-rocket-4", "terran-r", "neutron",
+            "new-glenn", "nova", "astra-rocket-4", "starship", "terran-r", "neutron",
             "blacklift", "big-iron", "vulcan",
         ])
         keys = {p["slug"]: index_sort_key(p) for p in load_pages()}
-        self.assertEqual(keys["starship"][:2], ("2026-12-20", 0))
+        self.assertEqual(keys["starship"][:2], ("2027-01-01", 1))
         self.assertEqual(keys["new-glenn"][:2], ("2027-01-01", 1))
         self.assertEqual(keys["neutron"][:2], ("2027-12-31", 3))
         self.assertEqual(keys["blacklift"][:2], ("2028-10-01", 1))
@@ -143,12 +143,12 @@ class OnePagerContentTest(unittest.TestCase):
         self.assertEqual(ship["ll2_id"], 522)
         self.assertEqual(ship["payloads_kg"]["leo"]["value"], 100000)
         self.assertIsNone(ship["payloads_kg"]["gto"]["value"])
-        self.assertEqual(ship["flight_record"]["flights"], 15)
+        self.assertEqual(ship["flight_record"]["flights"], 16)
         nxt = ship["next_flight"]
         self.assertEqual(nxt["kind"], "next_flight")
-        self.assertEqual(nxt["label"], "Dec 20, 2026 (Flight 16)")
-        self.assertEqual(nxt["expected"], "2026-12-20")
-        self.assertEqual(nxt["as_of"], "2026-12-17")
+        self.assertEqual(nxt["label"], "Jan 2027 (Flight 17)")
+        self.assertEqual(nxt["expected"], "2027-01")
+        self.assertEqual(nxt["as_of"], "2026-12-24")
         self.assertEqual(len(ship["next_launch"]["source_urls"]), 6)
         self.assertTrue(ship["image_url"].startswith("static/one-pagers/"))
 

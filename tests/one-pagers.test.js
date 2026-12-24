@@ -204,7 +204,7 @@ test('the Updates index lists rockets soonest flight first', () => {
   const pages = loadPages();
   const slugs = pages.map(p => p.slug);
   assert.deepEqual(slugs, [
-    'starship', 'new-glenn', 'nova', 'astra-rocket-4', 'terran-r', 'neutron', 'blacklift', 'big-iron', 'vulcan',
+    'new-glenn', 'nova', 'astra-rocket-4', 'starship', 'terran-r', 'neutron', 'blacklift', 'big-iron', 'vulcan',
   ]);
 });
 
@@ -215,7 +215,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'Starship', 'New Glenn', 'Nova', 'Rocket 4', 'Terran R', 'Neutron', 'Blacklift', 'Big Iron', 'Vulcan',
+    'New Glenn', 'Nova', 'Rocket 4', 'Starship', 'Terran R', 'Neutron', 'Blacklift', 'Big Iron', 'Vulcan',
   ]);
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
@@ -259,7 +259,7 @@ test('starship renders V3 lift and index next-flight line', () => {
   assert.match(html, /src="static\/one-pagers\/starship-flight-15\.jpg"/);
   assert.match(html, /SpaceX\. Official mission photo/);
   const index = renderIndex();
-  assert.match(index, /· First launch Apr 20, 2023 · Next flight Dec 20, 2026 \(Flight 16\)/);
+  assert.match(index, /· First launch Apr 20, 2023 · Next flight Jan 2027 \(Flight 17\)/);
 });
 
 test('vulcan renders VC6 lift table and Launch Library GTO footnote', () => {

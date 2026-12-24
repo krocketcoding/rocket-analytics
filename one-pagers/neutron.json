@@ -3,8 +3,8 @@
   "company": "Rocket Lab",
   "slug": "neutron",
   "ll2_id": 476,
-  "status": "in development (Stage 1 tank being assembled for hydrostatic testing; Stage 2 and thrust module at LC-3)",
-  "updated": "2026-12-17",
+  "status": "in development (thrust module integrated testing complete at LC-3; Stage 1 tank being assembled for hydrostatic testing)",
+  "updated": "2026-12-24",
   "first_launch": {
     "label": "2027 (no date yet)",
     "kind": "projected",
@@ -69,8 +69,14 @@
     "source_url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts",
     "note": "No payload has been named for flight 1. Rocket Lab will set a date only after Stage 1 hydrostatic and cryogenic tests, which it expects to finish in Q1 2027."
   },
-  "take": "Neutron is sold out before it flies, and Stage 1 is still the critical path. The replacement forward dome has now passed post-cure inspection and is being joined to the tank's forward assembly, with mid and aft assemblies being readied for lift-and-stack and hydrostatic testing next. First launch remains 2027, with no date until those Stage 1 tests are done, which Rocket Lab expects to finish in the first quarter of 2027. Stage 2, the fairing, the engine, and LC-3 are listed as qualified or complete.",
+  "take": "Neutron is sold out before it flies, and Stage 1 is still the critical path. The Stage 1 thrust module has finished integrated fluids testing at LC-3 and moves next to Archimedes engine integration, then mating with the tank to form the Stage 1 core ahead of the first integrated static fire. The replacement forward dome has passed post-cure inspection and is being joined to the forward assembly, with mid and aft assemblies readied for lift-and-stack and hydrostatic testing. First launch remains 2027, with no date until those Stage 1 tests are done, which Rocket Lab expects to finish in the first quarter of 2027. Stage 2, the fairing, the engine, and LC-3 are listed as qualified or complete.",
   "updates": [
+    {
+      "date": "2026-12-23",
+      "text": "Rocket Lab said integrated testing with Neutron's Thrust Module is complete, after functional, high-pressure, and cryogenic tests that validated ground-side and thrust module systems, and that the next phase is integration with Archimedes engines. In an accompanying video Rocket Lab said the Stage 1 thrust module integrated fluids test campaign at LC-3 used liquid nitrogen as a simulant, went completely nominally with no issues observed, and that the thrust module is off the pad for post-test checkouts and engine integration; after engine integration the thrust module will be mated with the tank to make the Stage 1 core, ahead of the first integrated static fire of the main modules and then launch.",
+      "source_url": "https://x.com/RocketLab/status/2135830768090075570",
+      "source_label": "Rocket Lab"
+    },
     {
       "date": "2026-12-17",
       "text": "Rocket Lab completed its acquisition of Iridium on 17 December after FCC approval on 15 December. The company's release says constellation deployment and replenishment will no longer depend on third-party launch providers thanks to Rocket Lab's upcoming Neutron launch vehicle.",
@@ -296,6 +302,14 @@
     {
       "label": "www.globenewswire.com",
       "url": "https://www.globenewswire.com/news-release/2026/12/15/3422149/0/en/fcc-approves-rocket-lab-s-acquisition-of-iridium-communications.html"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/RocketLab/status/2135830768090075570"
+    },
+    {
+      "label": "www.youtube.com",
+      "url": "https://www.youtube.com/watch?v=TnHjxFqdowU"
     }
   ],
   "order": 3,
