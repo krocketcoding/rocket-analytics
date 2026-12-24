@@ -171,6 +171,7 @@ def _expected_sort_parts(value):
     """Map expected metadata to (sort_date, precision, name tie-breaker slot).
 
     precision: 0=day, 1=month, 2=quarter, 3=year-only (larger sorts later at same anchor).
+    At the same calendar anchor (e.g. January within Q1), month beats quarter in index_sort_key.
     Year-only labels use end-of-year so month/quarter targets in that year sort first.
     """
     if re.fullmatch(r"\d{4}", value):

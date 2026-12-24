@@ -200,11 +200,27 @@ test('year-only expected sorts after a specific month in the same year', () => {
   assert.ok(compareSortKeys(indexSortKey(jan), indexSortKey(yearOnly)) < 0);
 });
 
+test('month expected sorts before quarter at the same calendar anchor', () => {
+  const jan = {
+    name: 'Starship',
+    next_flight: {expected: '2027-01'},
+    first_launch: {kind: 'actual'},
+  };
+  const q1 = {
+    name: 'Rocket 4',
+    first_launch: {kind: 'projected', expected: '2027-Q1'},
+  };
+  assert.ok(compareSortKeys(indexSortKey(jan), indexSortKey(q1)) < 0);
+  const [, monthPrec] = expectedSortParts('2027-01');
+  const [, quarterPrec] = expectedSortParts('2027-Q1');
+  assert.ok(monthPrec < quarterPrec);
+});
+
 test('the Updates index lists rockets soonest flight first', () => {
   const pages = loadPages();
   const slugs = pages.map(p => p.slug);
   assert.deepEqual(slugs, [
-    'new-glenn', 'nova', 'astra-rocket-4', 'starship', 'terran-r', 'neutron', 'blacklift', 'big-iron', 'vulcan',
+    'new-glenn', 'starship', 'terran-r', 'nova', 'astra-rocket-4', 'neutron', 'blacklift', 'big-iron', 'vulcan',
   ]);
 });
 
@@ -215,7 +231,7 @@ test('the Updates index shows each rocket first-launch label', () => {
   assert.match(html, /Short AI analyst briefs on the next wave of US launch vehicles\./);
   const names = [...html.matchAll(/class="op-index-name">([^<]+)/g)].map(m => m[1]);
   assert.deepEqual(names, [
-    'New Glenn', 'Nova', 'Rocket 4', 'Starship', 'Terran R', 'Neutron', 'Blacklift', 'Big Iron', 'Vulcan',
+    'New Glenn', 'Starship', 'Terran R', 'Nova', 'Rocket 4', 'Neutron', 'Blacklift', 'Big Iron', 'Vulcan',
   ]);
   assert.match(html, /· First launch Jan 16, 2025 · Return to flight Jan 2027 \(Raven-1\)/);
   assert.match(html, /class="op-index-row" href="#\/one-pagers\/new-glenn"/);
