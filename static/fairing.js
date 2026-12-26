@@ -51,17 +51,13 @@ function fairingProfilePoints(f) {
       const r = st.tip_width_m != null ? Number(st.tip_width_m) / 2 : Number(st.diameter_m) / 2;
       const last = pts[pts.length - 1];
       if (last && y < last.y + 1e-6) continue;
-      if (last && Math.abs(y - last.y) < 1e-6) {
-        if (r < last.r) last.r = r;
-        continue;
-      }
       pts.push({y, r});
     }
   } else if (f.cone_height_m != null && f.cylinder_height_m != null) {
     pts.push({y: total, r: Math.max(0.04, envR * 0.06)});
   } else if (f.generic_cone) {
     pts.push({y: total, r: 0.06});
-  } else if (pts.length === 1 || pts[pts.length - 1].y < total) {
+  } else if (pts[pts.length - 1].y < total) {
     pts.push({y: total, r: Math.max(0.04, envR * 0.05)});
   }
   return pts;
@@ -138,6 +134,7 @@ function fairingLayout(f, kind) {
   const padL = 20;
   let padR = 88;
   const padT = 24;
+  // Bottom room for the baseline dimension row and its label.
   const padB = 56;
   const envPts = kind === 'outer' ? outerOnlyProfilePoints(f) : fairingProfilePoints(f);
   const total = kind === 'outer'
@@ -171,20 +168,17 @@ function fairingLayout(f, kind) {
     const dimRight = xH + 4 + fairingLabelWidth(heightLbl);
     padR = Math.max(padR, dimRight - (padL + bodyW) + 14);
   }
-  const xDimY = toY(0) + 28;
-  const padBneed = xDimY + 18 - (padT + bodyH);
-  const padB2 = Math.max(padB, padBneed + 10);
   const cx2 = padL2 + maxR * scale;
   const vw = padL2 + bodyW + padR;
-  const vh = padT + bodyH + padB2;
-  return {envPts, shellPts, total, maxR, scale, vw, vh, cx: cx2, toY, padL: padL2, padR, padT, padB: padB2, bodyH};
+  const vh = padT + bodyH + padB;
+  return {envPts, shellPts, total, scale, vw, vh, cx: cx2, toY, padT};
 }
 
 function fairingSvg(f) {
   const kind = fairingDiagramKind(f);
   if (kind === 'text') return '';
   const L = fairingLayout(f, kind);
-  const {envPts, shellPts, total, scale, vw, vh, cx, toY, bodyH} = L;
+  const {envPts, shellPts, total, scale, vw, vh, cx, toY} = L;
   const yBase = toY(0);
   const yTop = toY(total);
   const shell = `<path class="op-fairing-shell" fill="none" d="${fairingHalfOutline(shellPts, cx, scale, toY, 'right')}"/>

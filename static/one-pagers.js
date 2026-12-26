@@ -60,7 +60,7 @@ function pageBySlug(slug) {
 // with no launches yet is simply absent; the page still renders.
 function pageRocket(page) {
   if (!page || page.ll2_id == null || !DATA.rockets) return null;
-  return DATA.rockets[page.ll2_id] || DATA.rockets[String(page.ll2_id)] || null;
+  return DATA.rockets[page.ll2_id] || null;
 }
 
 // Prefer the rocket row's photo once the vehicle is in the dataset, so
@@ -149,17 +149,15 @@ function firstLaunchText(f, when) {
 }
 
 // first_launch.label is the researched phrase ("Jan 16, 2025",
-// "Late 2026 (likely 2027)"). An actual debut is just that phrase.
-// A projected one adds the word, because the index would otherwise
-// read a company target as a date that already happened. On the
-// rocket report, cite() links the label; the Updates index shows plain
-// text so the row link stays the only interactive control there.
-function firstLaunchLine(page, withSep, plainLabel) {
+// "Late 2026 (likely 2027)"). An actual debut is just that phrase;
+// a projected one adds the word so a company target doesn't read as
+// a date that already happened. cite() links the label when online.
+// The Updates index builds its own plain-text debut line instead so
+// the row link stays the only interactive control there.
+function firstLaunchLine(page) {
   const f = page && page.first_launch;
   if (!f || !f.label) return '';
-  const when = plainLabel ? esc(f.label) : cite(f.label, f.source_url);
-  const sep = withSep ? '· ' : '';
-  return `<span class="op-debut">${sep}${firstLaunchText(f, when)}</span>`;
+  return `<span class="op-debut">${firstLaunchText(f, cite(f.label, f.source_url))}</span>`;
 }
 
 // Optional second phrase on the Updates index for vehicles that have flown
