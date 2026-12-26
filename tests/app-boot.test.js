@@ -9,13 +9,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const {makeData, launch} = require('./fixtures');
-
-const DIR = path.join(__dirname, '..', 'static');
-const read = f => fs.readFileSync(path.join(DIR, f), 'utf8');
+const {loadScripts, norm, stubChart} = require('./load');
 
 // Generic DOM element stub — enough surface for every load-time touch:
 // property bags (dataset/style/classList), child lists, listeners, and
@@ -60,19 +55,9 @@ function makeEl() {
 }
 
 function loadApp(data) {
-  function Chart(canvas, config) {
-    this.canvas = canvas;
-    this.data = config.data;
-    this.options = config.options;
-  }
-  Chart.defaults = {};
-  Chart.prototype.update = function () {};
-  Chart.prototype.resize = function () {};
-  Chart.prototype.destroy = function () {};
-
   const els = {};
   const sandbox = {
-    Chart,
+    Chart: stubChart(),
     DATA_RAW: JSON.stringify(data),
     console, setTimeout,
     document: {
@@ -93,24 +78,17 @@ function loadApp(data) {
     addEventListener() {},
     window: {},
   };
-  vm.createContext(sandbox);
-  const src = ['app.js', 'stats.js', 'chart-factories.js',
-               'chart-defs.js', 'charts.js', 'tables.js', 'fairing.js',
-               'one-pagers.js', 'workspace.js']
-    .map(read).join('\n');
-  vm.runInContext(src + `
-this.__x = {
+  return loadScripts(['app.js', 'stats.js', 'chart-factories.js',
+                      'chart-defs.js', 'charts.js', 'tables.js', 'fairing.js',
+                      'one-pagers.js', 'workspace.js'], sandbox, `
   get panes() { return panes; },
   parseState, serialize, applyState, setFocus, loadState, defaultState,
   makeScopeSelect, onePagerRoute, liftCell,
   esc, fmtDuration, isWebUrl, imgSrc, num, yesNo,
   DATA, STATS, CHART_DEFS, VIEW_DEFS, LAUNCH_SCOPES, freshFilters, FILTER_BUILDERS,
   openModal, $,
-};`, sandbox);
-  return sandbox.__x;
+`);
 }
-
-const norm = v => JSON.parse(JSON.stringify(v));
 
 // --- helpers -----------------------------------------------------------
 

@@ -5,23 +5,13 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const {makeData, launch} = require('./fixtures');
-
-const SRC = path.join(__dirname, '..', 'static', 'stats.js');
+const {loadScripts, norm} = require('./load');
 
 function loadStats(data) {
-  const sandbox = {DATA: data};
-  vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(SRC, 'utf8') +
-    '\nthis.__x = {STATS, topCat, byName, countryName};', sandbox);
-  return sandbox.__x;
+  return loadScripts(['stats.js'], {DATA: data},
+    'STATS, topCat, byName, countryName');
 }
-
-// Values from the sandbox carry sandbox-realm prototypes — normalize.
-const norm = v => JSON.parse(JSON.stringify(v));
 
 const {STATS, topCat, countryName} = loadStats(makeData());
 

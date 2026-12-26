@@ -8,11 +8,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-
-const SRC = path.join(__dirname, '..', 'static', 'chart-factories.js');
+const {loadScripts, norm, stubChart} = require('./load');
 
 // Minimal element stub — lineChart appends a .chart-hint div to the
 // canvas's parent and toggles its hidden flag.
@@ -24,30 +20,15 @@ function makeEl() {
 // Load chart-factories.js in a fresh sandbox with stubs for its globals
 // (Chart, document, esc). Returns {lineChart, trendDomain}.
 function loadFactory() {
-  function Chart(canvas, config) {
-    this.canvas = canvas;
-    this.data = config.data;
-    this.options = config.options;
-  }
-  Chart.defaults = {};
-  Chart.prototype.update = function () {};
-  const sandbox = {
-    Chart,
+  return loadScripts(['chart-factories.js'], {
+    Chart: stubChart(),
     esc: s => s,
     document: {createElement: () => makeEl()},
-  };
-  vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(SRC, 'utf8') +
-    '\nthis.__x = {lineChart, trendDomain};', sandbox);
-  return sandbox.__x;
+  }, 'lineChart, trendDomain');
 }
 
 const {lineChart, trendDomain} = loadFactory();
 const E = Object.entries;   // shorthand for building entries lists
-
-// Values returned by the vm sandbox carry sandbox-realm prototypes that
-// assert/strict's deepEqual rejects — normalize via JSON round-trip.
-const norm = v => JSON.parse(JSON.stringify(v));
 
 test('trims leading zero years and keeps one zero pad', () => {
   assert.deepEqual(

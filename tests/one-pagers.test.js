@@ -8,11 +8,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
-
-const DIR = path.join(__dirname, '..', 'static');
-const SRC = ['fairing.js', 'one-pagers.js']
-  .map(name => fs.readFileSync(path.join(DIR, name), 'utf8')).join('\n');
+const {loadScripts} = require('./load');
 
 function load(data) {
   const sandbox = {
@@ -26,15 +22,11 @@ function load(data) {
     document: {title: ''},
     localStorage: {getItem: () => null},
   };
-  vm.createContext(sandbox);
-  vm.runInContext(SRC + `
-    this.__x = {
-      onePagerRoute, liftCell, renderPage, renderIndex, pagePhoto, renderLift,
-      fairingDiagramKind, fairingProfilePoints, fairingSymmetricPath,
-      fairingLayout, fairingSvg, renderFairing,
-    };
-  `, sandbox);
-  return sandbox.__x;
+  return loadScripts(['fairing.js', 'one-pagers.js'], sandbox, `
+    onePagerRoute, liftCell, renderPage, renderIndex, pagePhoto, renderLift,
+    fairingDiagramKind, fairingProfilePoints, fairingSymmetricPath,
+    fairingLayout, fairingSvg, renderFairing,
+  `);
 }
 
 const neutron = {
@@ -536,9 +528,8 @@ test('goUpdates always opens the list from analytics or a report', () => {
     STORAGE_KEY: 'x',
     DEFAULT_VIEWS: ['a', 'b'],
   };
-  vm.createContext(sandbox);
-  vm.runInContext(SRC + '; this.__go = goUpdates;', sandbox);
-  sandbox.__go();
+  loadScripts(['fairing.js', 'one-pagers.js'], sandbox,
+    'goUpdates').goUpdates();
   assert.equal(sandbox.location.hash, '#/one-pagers');
 });
 

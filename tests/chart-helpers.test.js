@@ -6,13 +6,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const {makeData} = require('./fixtures');
-
-const DIR = path.join(__dirname, '..', 'static');
-const read = f => fs.readFileSync(path.join(DIR, f), 'utf8');
+const {loadScripts, norm, stubChart} = require('./load');
 
 function makeEl() {
   return {className: '', textContent: '', hidden: false,
@@ -20,29 +15,16 @@ function makeEl() {
 }
 
 function loadSrcs(files, data) {
-  function Chart(canvas, config) {
-    this.canvas = canvas;
-    this.data = config.data;
-    this.options = config.options;
-  }
-  Chart.defaults = {};
-  Chart.prototype.update = function () {};
   const sandbox = {
-    Chart, DATA: data, esc: s => s,
+    Chart: stubChart(), DATA: data, esc: s => s,
     document: {createElement: () => makeEl()},
   };
-  vm.createContext(sandbox);
-  const src = files.map(read).join('\n');
-  vm.runInContext(src + `
-this.__x = {
+  return loadScripts(files, sandbox, `
   CHART_DEFS, GROUPS, applyCountryFilter, applyOrbitFilter, donutSlices,
   siteNested, siteRows, familyRows, rocketsByMfr, windowedNames,
   yearRows, rocketEntities, trendData, rowTotal, stackedBarChart,
-};`, sandbox);
-  return sandbox.__x;
+`);
 }
-
-const norm = v => JSON.parse(JSON.stringify(v));
 const x = loadSrcs(['chart-factories.js', 'stats.js', 'chart-defs.js'],
                    makeData());
 

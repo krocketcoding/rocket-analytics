@@ -9,7 +9,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
+const {loadScripts} = require('./load');
 
 const ROOT = path.join(__dirname, '..');
 const HTML = path.join(ROOT, 'site', 'index.html');
@@ -22,8 +22,7 @@ function loadStats() {
     .match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);
   assert.ok(m, 'id="data" block not found in site/index.html');
   const DATA = JSON.parse(m[1]);
-  const src = fs.readFileSync(path.join(ROOT, 'static', 'stats.js'), 'utf8');
-  const STATS = vm.runInContext(`${src}\n;STATS`, vm.createContext({DATA}));
+  const {STATS} = loadScripts(['stats.js'], {DATA}, 'STATS');
   return {DATA, STATS};
 }
 

@@ -71,7 +71,7 @@ dataset; it does not emit separate HTML. The header's Updates control opens `#/o
   fairing diagrams), `one-pagers.js` (watchlist routes), `workspace.js` (two-pane layout + persistence),
   `chart-library.min.js` (vendored Chart.js).
 - `tests/`: Python unit tests (`test_*.py`: helpers, archive store, dataset invariants) and Node tests
-  (`*.test.js`: stats, charts, UI helpers, plus `fixtures.js`).
+  (`*.test.js`: stats, charts, UI helpers, plus `fixtures.js` and `load.js`).
 
 **Reading the code:** follow the data — `main.py` → `api.py` → `archive.py`/`launch_cache.py` → `dataset.py` →
 `build.py`; on the front end, `app.js` → `stats.js` → the chart and table files.

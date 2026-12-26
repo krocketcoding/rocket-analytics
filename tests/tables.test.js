@@ -5,13 +5,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const {makeData, launch} = require('./fixtures');
-
-const DIR = path.join(__dirname, '..', 'static');
-const read = f => fs.readFileSync(path.join(DIR, f), 'utf8');
+const {loadScripts} = require('./load');
 
 function loadTables(data) {
   const sandbox = {
@@ -31,11 +26,8 @@ function loadTables(data) {
     document: {createElement: () => ({})},
     saveState() {},
   };
-  vm.createContext(sandbox);
-  vm.runInContext(['stats.js', 'tables.js'].map(read).join('\n') +
-    '\nthis.__x = {TABLE_SPECS, tableCsv, rocketRows, scopedLaunches};',
-    sandbox);
-  return sandbox.__x;
+  return loadScripts(['stats.js', 'tables.js'], sandbox,
+    'TABLE_SPECS, tableCsv, rocketRows, scopedLaunches');
 }
 
 const pane = (defId, filters = {}) => ({defId, filters});
@@ -202,10 +194,9 @@ test('renderTable includes data-country on table rows', () => {
     },
     saveState() {},
   };
-  vm.createContext(sandbox);
-  vm.runInContext(['stats.js', 'tables.js'].map(read).join('\n') +
-    '\nthis.__x = {renderTable};', sandbox);
-  const wrap = sandbox.__x.renderTable(pane('past', {year: 'all'}));
+  const {renderTable} = loadScripts(['stats.js', 'tables.js'], sandbox,
+    'renderTable');
+  const wrap = renderTable(pane('past', {year: 'all'}));
   assert.match(wrap.innerHTML, /data-country="USA"/);
   assert.match(wrap.innerHTML, /data-country="FRA,RUS"/);
 });
