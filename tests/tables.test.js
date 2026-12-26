@@ -27,7 +27,7 @@ function loadTables(data) {
     saveState() {},
   };
   return loadScripts(['stats.js', 'tables.js'], sandbox,
-    'TABLE_SPECS, tableCsv, rocketRows, scopedLaunches');
+    'TABLE_SPECS, tableCsv, rocketRows, scopedLaunches, csvCell');
 }
 
 const pane = (defId, filters = {}) => ({defId, filters});
@@ -115,6 +115,27 @@ test('tableCsv quotes every cell and doubles inner quotes', () => {
   const lines = csv.split('\r\n');
   assert.equal(lines.length, 2);                  // header + 1 launch
   assert.ok(lines[0].startsWith('"Date","Mission"'));
+});
+
+test('csvCell prefixes formula triggers with a text marker', () => {
+  const x = loadTables(makeData());
+  // Anything a spreadsheet would evaluate gets a ' inside the quotes.
+  for (const bad of ['=CMD("x")', '+1+1', '@SUM(A1)', '\t=x', '\r=2', '-abc'])
+    assert.ok(x.csvCell(bad).startsWith(`"'`), x.csvCell(bad));
+  // Plain text, quotes, em-dashes, and negative numbers export untouched.
+  assert.equal(x.csvCell('Falcon 9'), '"Falcon 9"');
+  assert.equal(x.csvCell('say "hi"'), '"say ""hi"""');
+  assert.equal(x.csvCell('—'), '"—"');
+  assert.equal(x.csvCell(-42), '"-42"');
+  assert.equal(x.csvCell('-3.5'), '"-3.5"');
+});
+
+test('tableCsv neutralizes a hostile mission name', () => {
+  const data = makeData();
+  data.upcoming = [launch({name: '=1+1'})];
+  const x = loadTables(data);
+  const row = x.tableCsv(pane('upcoming')).split('\r\n')[1];
+  assert.match(row, /"'=1\+1"/);
 });
 
 test('tableCsv follows the pane sort for the rockets table', () => {

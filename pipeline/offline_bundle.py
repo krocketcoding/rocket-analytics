@@ -29,16 +29,49 @@ def scrub_external(value):
     return drop_keys(value, EXTERNAL_FIELDS)
 
 
+# Hard bound on a remote image response: Content-Length is checked up
+# front and the streamed body is capped, so a huge or endless download
+# can't exhaust runner memory.
+MAX_IMAGE_BYTES = 20 * 1024 * 1024
+
+
+def _local_image_bytes(url):
+    """Bytes for a repo-relative image path. Traversal outside ROOT —
+    "../x" or an absolute path — is refused rather than read."""
+    local = (ROOT / url).resolve()
+    if not local.is_relative_to(ROOT.resolve()):
+        raise ValueError(f"local image path escapes root: {url}")
+    return local.read_bytes()
+
+
+def _remote_image_bytes(url):
+    """Streamed image download honoring MAX_IMAGE_BYTES. Redirects stay
+    inside http(s) (requests already refuses schemes it can't speak and
+    caps follow count) and Pillow's default decompression-bomb limit
+    stays armed on the result."""
+    with requests.get(url, timeout=30, stream=True) as resp:
+        resp.raise_for_status()
+        if not str(resp.url).startswith(("http://", "https://")):
+            raise ValueError(f"redirect left http(s): {resp.url}")
+        length = resp.headers.get("Content-Length")
+        if length and int(length) > MAX_IMAGE_BYTES:
+            raise ValueError(f"image exceeds {MAX_IMAGE_BYTES}-byte cap")
+        chunks, total = [], 0
+        for chunk in resp.iter_content(65536):
+            total += len(chunk)
+            if total > MAX_IMAGE_BYTES:
+                raise ValueError(f"image exceeds {MAX_IMAGE_BYTES}-byte cap")
+            chunks.append(chunk)
+        return b"".join(chunks)
+
+
 def fetch_data_uri(url, max_px):
     """Download an image, downscale it, and return a data URI — or None."""
     try:
-        if not str(url).startswith(("http://", "https://")):
-            local = ROOT / url
-            raw = local.read_bytes()
+        if str(url).startswith(("http://", "https://")):
+            raw = _remote_image_bytes(url)
         else:
-            resp = requests.get(url, timeout=30)
-            resp.raise_for_status()
-            raw = resp.content
+            raw = _local_image_bytes(url)
         img = Image.open(BytesIO(raw))
         img.thumbnail((max_px, max_px), Image.LANCZOS)
         buf = BytesIO()

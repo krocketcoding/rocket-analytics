@@ -239,7 +239,15 @@ function sortPaneTable(pane, key) {
   saveState();
 }
 
-const csvCell = v => `"${String(v).replaceAll('"', '""')}"`;
+// A leading formula trigger (=, +, -, @, tab, CR) makes Excel/Sheets
+// evaluate an imported cell, so those values get a ' text-marker
+// prefix inside the quotes. Plain negative numbers stay untouched —
+// a spreadsheet should keep reading them as numbers.
+const csvCell = v => {
+  const s = String(v);
+  const safe = /^[=+\-@\t\r]/.test(s) && !/^-\d+(\.\d+)?$/.test(s) ? `'${s}` : s;
+  return `"${safe.replaceAll('"', '""')}"`;
+};
 
 // CSV mirrors the table exactly: same column spec, same row order the
 // pane currently displays (the rockets export follows its sort).

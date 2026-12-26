@@ -162,6 +162,30 @@ class SaveLoadTest(unittest.TestCase):
         self.assertFalse((self.dir / "launches" / "2020.jsonl").exists())
 
 
+class YearShardTest(unittest.TestCase):
+    """_year output lands in a shard filename — only a real year may pass."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+
+    def _shard_names(self, nets):
+        store = {f"id-{i}": {"id": f"id-{i}", "net": n} for i, n in enumerate(nets)}
+        save_archive(new_entities(), store, new_meta(), self.dir)
+        return {p.name for p in (self.dir / "launches").glob("*.jsonl")}
+
+    def test_iso_and_missing_net(self):
+        names = self._shard_names(["2020-01-01T00:00:00Z", None, ""])
+        self.assertEqual(names, {"2020.jsonl", "unknown.jsonl"})
+
+    def test_malformed_nets_shard_as_unknown(self):
+        # "/tmp" and "../" must not escape launches/ via the shard name;
+        # a bare "2026" is a valid year prefix and shards normally.
+        names = self._shard_names(["/tmp/evil", "../../etc/passwd", "2026", "x-01-01T00:00:00Z"])
+        self.assertEqual(names, {"unknown.jsonl", "2026.jsonl"})
+
+
 class PruneTest(unittest.TestCase):
     def test_sweep_prune(self):
         entities, store = archive_of([

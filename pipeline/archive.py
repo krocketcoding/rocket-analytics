@@ -20,6 +20,7 @@ format exists.
 """
 
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
@@ -329,7 +330,10 @@ def _read_jsonl(path):
 
 def _year(rec):
     # net is ISO ("2026-10-31T04:04:34Z"); launches without one shard together.
-    return (rec.get("net") or "")[:4] or "unknown"
+    # The year lands in a shard filename, so only a real 4-digit prefix may
+    # pass — garbage like "/tmp" or "../" would otherwise leave launches_dir.
+    year = str(rec.get("net") or "")[:4]
+    return year if re.fullmatch(r"\d{4}", year) else "unknown"
 
 
 def load_archive(archive_dir=ARCHIVE_DIR):
