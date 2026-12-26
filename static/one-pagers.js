@@ -97,8 +97,6 @@ function cite(label, url) {
 function fmtDay(iso) {
   const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (day) {
-    // Date-only strings are UTC midnight if handed to new Date(), which
-    // moves the calendar day west of Greenwich.
     const t = new Date(Date.UTC(+day[1], +day[2] - 1, +day[3]));
     return esc(new Intl.DateTimeFormat(undefined,
       {dateStyle: 'medium', timeZone: 'UTC'}).format(t));

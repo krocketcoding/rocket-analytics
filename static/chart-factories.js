@@ -305,8 +305,6 @@ function lineChart(canvas, fullNames) {
   // The last dataset is kept so setXLabels can re-fill the series over
   // a shared year domain (two side-by-side trends sync to the superset
   // of their trimmed domains) without re-running the def's data().
-  // a shared year domain (two side-by-side trends sync to the superset
-  // of their trimmed domains) without re-running the def's data().
   // `own` is the chart's own trimmed domain — syncAxes reads it rather
   // than the displayed labels, which may carry stale shared padding
   // from a previous sync.
