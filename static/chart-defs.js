@@ -117,17 +117,20 @@ const entityOptions = pairs =>
 const rocketEntities = () =>
   entityOptions(windowedNames('rockets').map(k => [k, k]));
 
+// Shared shape of the nested {group: {rocket: cats}} filters: keep
+// inner rockets by predicate and drop groups left empty so they don't
+// draw zero-height bars.
+const filterNestedRockets = (rows, keep) => Object.fromEntries(
+  Object.entries(rows).map(([group, perRocket]) => [group, Object.fromEntries(
+    Object.entries(perRocket).filter(([name]) => keep(name)))])
+    .filter(([, perRocket]) => Object.keys(perRocket).length));
+
 // Site rows are nested {site: {rocket: cats}} so a rocket selection can
 // subset which rockets feed each site; an empty selection keeps every
-// rocket. Sites left with no launches drop out so they don't draw
-// zero-height bars — inner keys only exist for rockets with ≥1 launch,
-// so non-empty inner means a positive total.
-const siteNested = (rows, sel) => Object.fromEntries(
-  Object.entries(rows).map(([site, perRocket]) => [site, sel.size
-    ? Object.fromEntries(Object.entries(perRocket)
-        .filter(([name]) => sel.has(name)))
-    : perRocket])
-    .filter(([, perRocket]) => Object.keys(perRocket).length));
+// rocket. Inner keys only exist for rockets with ≥1 launch, so a
+// non-empty inner row means a positive total.
+const siteNested = (rows, sel) => filterNestedRockets(rows,
+  name => !sel.size || sel.has(name));
 
 // Flat site rows are the nested ones summed through familyRows' flat
 // mode — the variantStack=false branch does exactly this aggregation.
@@ -136,12 +139,9 @@ const siteRows = (rows, sel) => familyRows(siteNested(rows, sel), false);
 // Country-filter a nested {group: {rocket: cats}} bucket by the
 // INNER rocket's country — families group rockets, so the pick
 // applies per rocket before aggregation (the same unit the flat
-// country filter uses). Groups left empty drop out like siteNested.
-const countryNested = (rows, sel) => Object.fromEntries(
-  Object.entries(rows).map(([g, perRocket]) => [g, Object.fromEntries(
-    Object.entries(perRocket).filter(([name]) =>
-      countryMatches(sel, ROCKET_COUNTRIES[name])))])
-    .filter(([, perRocket]) => Object.keys(perRocket).length));
+// country filter uses).
+const countryNested = (rows, sel) => filterNestedRockets(rows,
+  name => countryMatches(sel, ROCKET_COUNTRIES[name]));
 
 // {mfr: {rocket: cats}} — re-slices the flat rockets rows through the
 // rocket->manufacturer map into the nested shape familyRows reads, so
