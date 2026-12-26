@@ -105,6 +105,7 @@ this.__x = {
   makeScopeSelect, onePagerRoute, liftCell,
   esc, fmtDuration, isWebUrl, imgSrc, num, yesNo,
   DATA, STATS, CHART_DEFS, VIEW_DEFS, LAUNCH_SCOPES, freshFilters, FILTER_BUILDERS,
+  openModal, $,
 };`, sandbox);
   return sandbox.__x;
 }
@@ -158,6 +159,16 @@ test('imgSrc resolves indices against the interned image table', () => {
   assert.equal(imgSrc(0), 'https://img/0.png');  // index 0 is real
   assert.equal(imgSrc(1), null);                // null slot
   assert.equal(imgSrc(5), null);                // out of range
+});
+
+test('openModal fills the Updates tab from the launch record', () => {
+  const data = makeData();
+  data.authors = {};
+  data.previous[0].updates = [
+    {comment: 'HELLO-UPDATE', created_on: '2026-01-01T00:00:00Z'}];
+  const {openModal, $} = loadApp(data);
+  openModal(data.previous[0]);
+  assert.match($('mtab-updates').innerHTML, /HELLO-UPDATE/);
 });
 
 // --- year pagination control -------------------------------------------

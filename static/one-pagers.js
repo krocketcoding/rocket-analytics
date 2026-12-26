@@ -279,7 +279,7 @@ function renderNext(page) {
   </div>`;
 }
 
-function renderUpdates(page) {
+function renderPageUpdates(page) {
   const items = (page.updates || []).map(u => `<div class="update">
     <p class="update-meta">${fmtDay(u.date)} · ${cite(u.source_label || 'Source', u.source_url)}</p>
     <p>${esc(u.text || '')}</p>
@@ -326,7 +326,7 @@ function renderPage(page) {
     ${renderLift(page)}
     ${renderFairing(page)}
     ${renderTake(page)}
-    ${renderUpdates(page)}
+    ${renderPageUpdates(page)}
     ${renderDemand(page)}
   </article>`;
 }
