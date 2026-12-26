@@ -528,3 +528,23 @@ test('maximizing a pane disables both axis syncs', () => {
                    ['2023', '2024', '2025', '2026']);
   assert.ok(y0.suggestedMax > 0);
 });
+
+// --- filter builders ----------------------------------------------------
+
+test('the entity pick prunes stale names from filters.entities', () => {
+  const x = loadApp(makeData());
+  const p = x.panes[0];
+  p.defId = 'by-rocket-trend';
+  p.filters.entities = new Set(['Falcon 9', 'Stale Name']);
+  x.FILTER_BUILDERS.entity(p, () => {});
+  assert.deepEqual(norm([...p.filters.entities]), ['Falcon 9']);
+});
+
+test('the rocket pick prunes stale names from filters.rockets', () => {
+  const x = loadApp(makeData());
+  const p = x.panes[0];
+  p.defId = 'by-site';
+  p.filters.rockets = new Set(['Falcon 9', 'Stale Name']);
+  x.FILTER_BUILDERS.rocket(p, () => {});
+  assert.deepEqual(norm([...p.filters.rockets]), ['Falcon 9']);
+});

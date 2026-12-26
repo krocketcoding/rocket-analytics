@@ -13,11 +13,11 @@ from unittest import mock
 
 import requests
 
-from pipeline.api import get_json
-from pipeline.config import API_KEY_ENV, MAX_ATTEMPTS, RETRY_DELAY
+from pipeline.api import fetch_launches, get_json
+from pipeline.config import API_KEY_ENV, MAX_ATTEMPTS, PAGE_SIZE, RETRY_DELAY
 from pipeline.dataset import drop_empty
 from pipeline.details import link_details, pick, pull
-from pipeline.launch_cache import load_cache, save_cache
+from pipeline.launch_cache import load_cache, merge_delta, save_cache
 
 
 class DropEmptyTest(unittest.TestCase):
@@ -119,6 +119,45 @@ class CacheTest(unittest.TestCase):
         last = save_cache([{"a": 1}], [{"b": 2}])
         self.assertEqual(load_cache(), ([{"a": 1}], [{"b": 2}], last))
         self.assertNotIn("\n", self.cache_file.read_text(encoding="utf-8"))
+
+
+class FetchLaunchesTest(unittest.TestCase):
+    def test_upcoming_params_and_stops_at_last_page(self):
+        pages = [{"results": [{"id": 1}], "next": "https://x/p2"},
+                 {"results": [{"id": 2}], "next": None}]
+        with mock.patch("pipeline.api.get_json", side_effect=pages) as get:
+            self.assertEqual(fetch_launches("upcoming", 5),
+                             [{"id": 1}, {"id": 2}])
+        self.assertEqual(get.call_count, 2)
+        for i, call in enumerate(get.call_args_list):
+            self.assertEqual(call.args, ("upcoming", {
+                "limit": PAGE_SIZE, "mode": "detailed", "ordering": "net",
+                "hide_recent_previous": "true", "offset": i * PAGE_SIZE}))
+
+
+class MergeDeltaTest(unittest.TestCase):
+    OLD = "2020-01-01T00:00:00Z"
+    NEW = "2020-01-02T00:00:00Z"
+
+    def test_newer_stamp_wins(self):
+        out = merge_delta([{"id": 1, "last_updated": self.OLD, "v": "old"}],
+                          [{"id": 1, "last_updated": self.NEW, "v": "new"}])
+        self.assertEqual(out[0]["v"], "new")
+
+    def test_equal_stamp_keeps_old(self):
+        out = merge_delta([{"id": 1, "last_updated": self.OLD, "v": "old"}],
+                          [{"id": 1, "last_updated": self.OLD, "v": "new"}])
+        self.assertEqual(out[0]["v"], "old")
+
+    def test_missing_stamp_loses_to_a_stamped_one(self):
+        out = merge_delta([{"id": 1, "last_updated": self.OLD, "v": "old"}],
+                          [{"id": 1, "v": "new"}])
+        self.assertEqual(out[0]["v"], "old")
+
+    def test_id_less_records_drop(self):
+        out = merge_delta([{"id": 1, "v": "a"}, {"v": "noid"}],
+                          [{"v": "noid2"}, {"id": 2, "v": "b"}])
+        self.assertEqual(sorted(r["id"] for r in out), [1, 2])
 
 
 class GetJsonTest(unittest.TestCase):
