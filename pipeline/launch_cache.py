@@ -9,6 +9,7 @@ few MB instead of duplicating the archive's whole history."""
 import json
 from datetime import datetime, timezone
 
+from .archive import is_newer
 from .config import LAUNCH_CACHE_FILE
 
 
@@ -35,7 +36,7 @@ def merge_delta(old, new):
     by_id = {r["id"]: r for r in old if r.get("id") is not None}
     for r in new:
         lid = r.get("id")
-        if lid is not None and (lid not in by_id or (r.get("last_updated") or "") > (by_id[lid].get("last_updated") or "")):
+        if lid is not None and (lid not in by_id or is_newer(r, by_id[lid])):
             by_id[lid] = r
     return list(by_id.values())
 

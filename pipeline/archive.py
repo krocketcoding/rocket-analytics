@@ -186,6 +186,11 @@ def new_meta():
     }
 
 
+def is_newer(rec, than):
+    """Strict last_updated ordering — a missing stamp sorts before any real one."""
+    return (rec.get("last_updated") or "") > (than.get("last_updated") or "")
+
+
 def merge_launches(store, entities, fresh):
     """Merge raw launches into the slim store; newer last_updated wins per id."""
     for raw in fresh:
@@ -193,7 +198,7 @@ def merge_launches(store, entities, fresh):
         if lid is None:
             continue
         cur = store.get(lid)
-        if cur is None or (raw.get("last_updated") or "") > (cur.get("last_updated") or ""):
+        if cur is None or is_newer(raw, cur):
             store[lid] = slim(raw, entities)
 
 
@@ -207,7 +212,7 @@ def merged_previous(store, delta, entities):
     result = []
     for lid, rec in store.items():
         fresh = delta_by_id.pop(lid, None)
-        if fresh is not None and (fresh.get("last_updated") or "") > (rec.get("last_updated") or ""):
+        if fresh is not None and is_newer(fresh, rec):
             result.append(fresh)
         else:
             result.append(rehydrate(rec, entities))
