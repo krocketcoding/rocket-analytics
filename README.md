@@ -1,8 +1,10 @@
 # Rocket Analytics
 
-A vibe coded rocket launch analytics dashboard. The Python build pipeline fetches launch data from the
-[Launch Library 2](https://thespacedevs.com/llapi) API and normalizes it into one dataset; everything you see —
-charts, tables, modals — is rendered in JavaScript from that data. Hosted on GitHub Pages, rebuilt every 4 hours.
+An interactive launch analytics dashboard with regularly updated AI reports on upcoming rockets.
+
+The Python build pipeline fetches launch data from the [Launch Library 2](https://thespacedevs.com/llapi) API and 
+normalizes it into one dataset; everything you see — charts, tables, modals — is rendered in JavaScript from that data. 
+Hosted on GitHub Pages, rebuilt every 4 hours.
 
 [See it here](https://rocketanalytics.fyi/)
 
@@ -99,3 +101,7 @@ This project's code is MIT licensed. Launch data — including the committed `la
 [The Space Devs' Launch Library 2](https://thespacedevs.com/llapi) and is used under
 [their terms of use](https://github.com/TheSpaceDevs/Tutorials/blob/main/faqs/faq_TSD.md); it is not covered by the
 MIT license.
+
+---
+
+Created using AI coding agents.
