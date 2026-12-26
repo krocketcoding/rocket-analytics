@@ -231,12 +231,6 @@ function renderLift(page) {
 }
 
 
-function fairingSourceIcons(f) {
-  const srcs = (f && f.sources) || [];
-  return srcs.map(s => liftSource(s.url)).join(' ');
-}
-
-
 function renderFairing(page) {
   const f = page.fairing;
   if (!f) return '';
@@ -246,7 +240,7 @@ function renderFairing(page) {
     ? ''
     : `<div class="op-fairing-fig">${fairingSvg(f)}</div>`;
   const caption = f.caption
-    ? `<p class="op-fairing-caption">${esc(f.caption)} ${fairingSourceIcons(f)}</p>`
+    ? `<p class="op-fairing-caption">${esc(f.caption)} ${sourceIconLinks((f.sources || []).map(s => s.url))}</p>`
     : '';
   return `<h3>Fairing</h3><div class="op-fairing">${title}${diagram}${caption}</div>`;
 }
