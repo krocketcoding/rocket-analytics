@@ -16,7 +16,7 @@ import itertools
 import sys
 from datetime import datetime, timedelta, timezone
 
-from pipeline.api import fetch_launches, iter_previous_before, iter_previous_since, paced_pages, probe_count
+from pipeline.api import fetch_upcoming, iter_previous_before, iter_previous_since, paced_pages, probe_count
 from pipeline.archive import (clear_sweep, load_archive, load_sweep, max_last_updated,
                               merge_launches, merged_previous, new_entities, new_meta, oldest_net, prune,
                               save_archive, save_sweep, verify_archive)
@@ -67,7 +67,7 @@ def cmd_build(args):
     if args.fetch and not _cache_fresh(cached, max_age):
         try:
             print(f"Fetching upcoming launches ({args.upcoming_pages} pages)...")
-            upcoming = fetch_launches("upcoming", args.upcoming_pages)
+            upcoming = fetch_upcoming(args.upcoming_pages)
             watermark = _watermark(store.values(), delta)
             since = (datetime.fromisoformat(watermark) - WATERMARK_OVERLAP).isoformat() if watermark else None
             print(f"Fetching previous launches changed since {since or 'the beginning'}...")
@@ -110,16 +110,15 @@ def _fetch_incremental(store, entities, meta, stats, persist):
         print(f"{len(store)} launches; watermark {meta['max_last_updated']}")
 
 
-def _sweep_deletions(store, entities, api_count):
+def _sweep_deletions(store, entities):
     """Diff full id lists when the API count is below ours.
 
     LL2 never reports removals. A checkpointed sweep (sweep.json) resumes
     without a new probe. Returns the count the final meta should record —
     None when this run resumed a sweep or the probe failed."""
+    api_count = None
     sweep = load_sweep()
-    if sweep is not None:
-        api_count = None
-    else:
+    if sweep is None:
         try:
             api_count = probe_count()
         except Exception as e:
@@ -181,7 +180,7 @@ def cmd_update_archive(_args):
             _crawl_history(store, entities, meta, stats, persist)
         if store:
             _fetch_incremental(store, entities, meta, stats, persist)
-        api_count = _sweep_deletions(store, entities, api_count)
+        api_count = _sweep_deletions(store, entities)
     except RuntimeError as e:
         # get_json gave up — a 429 racing the quota probe, or retries
         # exhausted. Pages checkpoint into the archive as they land (and
@@ -191,9 +190,7 @@ def cmd_update_archive(_args):
     meta.update(**stats(), generated_at=datetime.now(timezone.utc).isoformat(), complete=True)
     persist()
     print(f"Archive updated ({len(store)} launches, {len(written)} files written)")
-    if meta.get("complete"):
-        # A truncated archive can't reconcile — only worth checking whole.
-        _report_mismatches(verify_archive(entities, store))
+    _report_mismatches(verify_archive(entities, store))
 
 
 def cmd_verify(_args):

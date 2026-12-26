@@ -7,13 +7,12 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import timedelta
 from pathlib import Path
 from unittest import mock
 
 import requests
 
-from pipeline.api import fetch_launches, get_json
+from pipeline.api import fetch_upcoming, get_json
 from pipeline.config import API_KEY_ENV, MAX_ATTEMPTS, PAGE_SIZE, RETRY_DELAY
 from pipeline.dataset import drop_empty
 from pipeline.details import link_details, pick, pull
@@ -93,24 +92,9 @@ class CacheTest(unittest.TestCase):
                      "last_updated": "2026-01-01T00:00:00+00:00"})
         self.assertEqual(load_cache(), ([1], [2], "2026-01-01T00:00:00+00:00"))
 
-    def test_malformed_timestamp_with_max_age(self):
-        self._write({"upcoming": [{}], "previous_delta": [{}],
-                     "last_updated": "not-a-date"})
-        self.assertIsNone(load_cache(timedelta(hours=1)))
-
-    def test_fresh_timestamp_within_max_age(self):
-        self._write({"upcoming": [1], "previous_delta": [2],
-                     "last_updated": "9999-01-01T00:00:00+00:00"})
-        self.assertEqual(load_cache(timedelta(hours=1)),
-                         ([1], [2], "9999-01-01T00:00:00+00:00"))
-
-    def test_old_timestamp_is_stale(self):
-        self._write({"upcoming": [1], "previous_delta": [2],
-                     "last_updated": "2000-01-01T00:00:00+00:00"})
-        self.assertIsNone(load_cache(timedelta(hours=1)))
-
-    def test_malformed_timestamp_without_max_age(self):
-        # Age only matters when a max_age is given.
+    def test_malformed_timestamp_passes_through(self):
+        # last_updated is returned verbatim — freshness is the caller's
+        # decision (main._cache_fresh).
         self._write({"upcoming": [1], "previous_delta": [2],
                      "last_updated": "not-a-date"})
         self.assertEqual(load_cache(), ([1], [2], "not-a-date"))
@@ -121,13 +105,12 @@ class CacheTest(unittest.TestCase):
         self.assertNotIn("\n", self.cache_file.read_text(encoding="utf-8"))
 
 
-class FetchLaunchesTest(unittest.TestCase):
+class FetchUpcomingTest(unittest.TestCase):
     def test_upcoming_params_and_stops_at_last_page(self):
         pages = [{"results": [{"id": 1}], "next": "https://x/p2"},
                  {"results": [{"id": 2}], "next": None}]
         with mock.patch("pipeline.api.get_json", side_effect=pages) as get:
-            self.assertEqual(fetch_launches("upcoming", 5),
-                             [{"id": 1}, {"id": 2}])
+            self.assertEqual(fetch_upcoming(5), [{"id": 1}, {"id": 2}])
         self.assertEqual(get.call_count, 2)
         for i, call in enumerate(get.call_args_list):
             self.assertEqual(call.args, ("upcoming", {

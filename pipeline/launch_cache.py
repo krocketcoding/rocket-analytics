@@ -12,9 +12,8 @@ from datetime import datetime, timezone
 from .config import LAUNCH_CACHE_FILE
 
 
-def load_cache(max_age=None):
-    """Return cached (upcoming, previous_delta, last_updated), or None. If `max_age` (a timedelta) is given,
-    reject caches older than that."""
+def load_cache():
+    """Return cached (upcoming, previous_delta, last_updated), or None."""
     try:
         data = json.loads(LAUNCH_CACHE_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -28,15 +27,6 @@ def load_cache(max_age=None):
         return None
 
     last_updated = data.get("last_updated")
-    if max_age is not None:
-        try:
-            age = datetime.now(timezone.utc) - datetime.fromisoformat(last_updated)
-        except (TypeError, ValueError):
-            # A missing or malformed timestamp counts as stale.
-            age = None
-        if age is None or age > max_age:
-            print(f"Cache is stale ({last_updated}); refreshing.")
-            return None
     return upcoming, delta, last_updated
 
 

@@ -37,19 +37,14 @@ def get_json(endpoint, params):
     raise RuntimeError(f"Failed to fetch {endpoint} launches") from error
 
 
-def fetch_launches(endpoint, pages):
-    """Fetch up to `pages` pages of launches from an endpoint."""
-    params = {"limit": PAGE_SIZE, "mode": "detailed"}
-    if endpoint == "upcoming":
-        # Soonest first, and skip anything that has already launched.
-        params.update(ordering="net", hide_recent_previous="true")
-    else:
-        # Newest first so the most recent launches are fetched first.
-        params["ordering"] = "-net"
-
+def fetch_upcoming(pages):
+    """Fetch up to `pages` pages of upcoming launches."""
+    # Soonest first, and skip anything that has already launched.
+    params = {"limit": PAGE_SIZE, "mode": "detailed",
+              "ordering": "net", "hide_recent_previous": "true"}
     results = []
     for i in range(pages):
-        data = get_json(endpoint, {**params, "offset": i * PAGE_SIZE})
+        data = get_json("upcoming", {**params, "offset": i * PAGE_SIZE})
         print(f"Got page {i + 1}")
         results.extend(data["results"])
         # The API links to the next page (or null at the end of the list).
