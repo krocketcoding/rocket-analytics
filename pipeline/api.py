@@ -8,16 +8,20 @@ import requests
 from .config import (API_BASE, API_KEY_ENV, CRAWL_PAGE_DELAY, MAX_ATTEMPTS, PAGE_SIZE, RETRY_DELAY)
 
 
+def _auth_headers():
+    # LL2 authenticates with a "Token"-scheme header; without a key the
+    # request counts against the anonymous per-IP rate limit.
+    api_key = os.environ.get(API_KEY_ENV)
+    return {"Authorization": f"Token {api_key}"} if api_key else {}
+
+
 def get_json(endpoint, params):
     """GET an LL2 launch endpoint with retries; return the decoded JSON.
 
     Only transient failures are retried — connection errors, timeouts,
     and 5xx. A 4xx (notably 429 rate limiting) raises immediately:
     retrying just burns more of LL2's small hourly quota."""
-    # LL2 authenticates with a "Token"-scheme header; without a key the
-    # request counts against the anonymous per-IP rate limit.
-    api_key = os.environ.get(API_KEY_ENV)
-    headers = {"Authorization": f"Token {api_key}"} if api_key else {}
+    headers = _auth_headers()
     error = None
     for attempt in range(MAX_ATTEMPTS):
         try:
@@ -106,9 +110,7 @@ def throttle_status():
     LL2 documents this endpoint as free — it reports the quota without
     counting a request against it. Shape: {"your_request_limit": N,
     "limit_frequency_secs": S, "current_use": N, "next_use_secs": N}."""
-    api_key = os.environ.get(API_KEY_ENV)
-    headers = {"Authorization": f"Token {api_key}"} if api_key else {}
-    return requests.get(f"{API_BASE}/api-throttle/", headers=headers, timeout=60).json()
+    return requests.get(f"{API_BASE}/api-throttle/", headers=_auth_headers(), timeout=60).json()
 
 
 # Requests to keep in reserve so a crawl doesn't brick other API users
