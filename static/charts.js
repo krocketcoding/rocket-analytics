@@ -292,16 +292,23 @@ function makeCountryFilter(sel, onChange, map) {
   });
 }
 
+// Deletes every sel value not in a def's [value, label] list — picks
+// left over from another def in the pane or a build with different
+// data. Mutates the Set in place; returns the value->label lookup.
+function pruneStalePicks(sel, list) {
+  const valid = new Set(list.map(([v]) => v));
+  [...sel].forEach(v => { if (!valid.has(v)) sel.delete(v); });
+  return new Map(list);
+}
+
 // Checkbox popover of the def's `entities` used as a row filter — e.g.
 // restrict a launch-site chart to selected rockets. Unlike the entity
 // picker an empty selection is legal and filters nothing ("Rocket:
 // all"). Mutates sel (a Set) in place, then fires onChange.
 function makeRocketFilter(sel, onChange, def) {
   const list = def.entities();
-  const nameOf = new Map(list);
   // Prune picks that aren't in this def's list (stale from another def).
-  const valid = new Set(list.map(([v]) => v));
-  [...sel].forEach(v => { if (!valid.has(v)) sel.delete(v); });
+  const nameOf = pruneStalePicks(sel, list);
   return makeCheckPopover({
     title: 'Rockets',
     options: list,
@@ -421,10 +428,8 @@ const FILTER_BUILDERS = {
   entity: (slot, reload) => {
     const def = CHART_DEFS[slot.defId];
     const list = def.entities();
-    const valid = new Set(list.map(([v]) => v));
-    const nameOf = new Map(list);
-    const sel = slot.filters.entities = new Set(
-      [...slot.filters.entities].filter(v => valid.has(v)));
+    const sel = slot.filters.entities;
+    const nameOf = pruneStalePicks(sel, list);
     return makeCheckPopover({
       // The popover heading names what is being picked — the grouping's
       // plural ('Rockets', 'Manufacturers', 'Countries').

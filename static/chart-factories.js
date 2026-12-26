@@ -37,6 +37,8 @@ function pagedView(chart, fill) {
     setPageSize, setData};
 }
 
+const ONE_PAGE = {page: 0, pageCount: () => 1, setPage() {}, setPageSize() {}};
+
 // Non-paged charts share the same one-page contract so slot code treats
 // every instance alike (pager hides when pageCount() is 1); fill loads
 // the rows into the chart's datasets.
@@ -47,8 +49,7 @@ function singleView(chart, fill) {
     fill(entries);
     chart.update();
   };
-  return {chart, setData, get page() { return 0; },
-    pageCount: () => 1, setPage() {}, setPageSize() {}};
+  return {chart, setData, ...ONE_PAGE};
 }
 
 // Chart labels are abbreviations; tooltips show the full name.
@@ -336,6 +337,5 @@ function lineChart(canvas, fullNames) {
     setData: d => { rows = d; fill(); chart.update(); },
     setXLabels: domain => fill(domain),
     get ownLabels() { return own; },
-    get page() { return 0; },
-    pageCount: () => 1, setPage() {}, setPageSize() {}};
+    ...ONE_PAGE};
 }
