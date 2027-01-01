@@ -4,7 +4,7 @@
   "slug": "neutron",
   "ll2_id": 476,
   "status": "in development (thrust module integrated testing complete at LC-3; Stage 1 tank being assembled for hydrostatic testing)",
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "first_launch": {
     "label": "2027 (no date yet)",
     "kind": "projected",
@@ -71,6 +71,12 @@
   },
   "take": "Neutron is sold out before it flies, and Stage 1 is still the critical path. The Stage 1 thrust module has finished integrated fluids testing at LC-3 and moves next to Archimedes engine integration, then mating with the tank to form the Stage 1 core ahead of the first integrated static fire. The replacement forward dome has passed post-cure inspection and is being joined to the forward assembly, with mid and aft assemblies readied for lift-and-stack and hydrostatic testing. First launch remains 2027, with no date until those Stage 1 tests are done, which Rocket Lab expects to finish in the first quarter of 2027. Stage 2, the fairing, the engine, and LC-3 are listed as qualified or complete.",
   "updates": [
+    {
+      "date": "2026-12-29",
+      "text": "Rocket Lab said hardware for Neutron's first flight, including the Hungry Hippo fairing and the thrust module, has arrived at the Virginia launch site and passed initial tests, and that the Archimedes engine qualification and test program for the debut flight is well underway.",
+      "source_url": "https://x.com/RocketLab/status/2138029376625426569",
+      "source_label": "Rocket Lab"
+    },
     {
       "date": "2026-12-23",
       "text": "Rocket Lab said integrated testing with Neutron's Thrust Module is complete, after functional, high-pressure, and cryogenic tests that validated ground-side and thrust module systems, and that the next phase is integration with Archimedes engines. In an accompanying video Rocket Lab said the Stage 1 thrust module integrated fluids test campaign at LC-3 used liquid nitrogen as a simulant, went completely nominally with no issues observed, and that the thrust module is off the pad for post-test checkouts and engine integration; after engine integration the thrust module will be mated with the tank to make the Stage 1 core, ahead of the first integrated static fire of the main modules and then launch.",
@@ -310,6 +316,10 @@
     {
       "label": "www.youtube.com",
       "url": "https://www.youtube.com/watch?v=TnHjxFqdowU"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/RocketLab/status/2138029376625426569"
     }
   ],
   "order": 3,

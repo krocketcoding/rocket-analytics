@@ -4,7 +4,7 @@
   "slug": "starship",
   "ll2_id": 522,
   "status": "Flight test (V3); Flight 16 caught both booster and ship on Dec 21\u201322, 2026; next flight not yet dated; first Florida launch targeted Jan 2027",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "first_launch": {
     "label": "Apr 20, 2023",
     "kind": "actual",
@@ -82,6 +82,18 @@
   },
   "take": "Starship has now flown 16 integrated tests. On 21 December, Flight 16 from Pad 2 launched Booster 23 and Ship 43; the booster was caught about 6.5 minutes after liftoff, and on 22 December the ship was caught after roughly 22 hours in space \u2014 the first full recovery of an orbital launch vehicle. One of Booster 23's three center engines failed to light for the landing burn; Musk says both ship and booster are in good shape and will be reflown. Version 3 reached orbit on Flight 14, put Starlink V3 into operational orbits on Flights 14\u201316, and caught a ship at Starbase on Flight 15 before completing the double catch on Flight 16. Booster 24 completed the first propellant loading on LC-39A on 18 December; SpaceX says the booster returns to the Gigabay for engine installs ahead of a planned static fire in January. SpaceX has not announced the next flight's date, vehicles, or site; press points to a possible first Florida launch in late January, and Musk still targets January 2027 for the first Cape Starship launch. A ship-to-ship propellant transfer has not flown, and NASA now has Starship in a 2027 low Earth orbit docking demonstration, with a crewed lunar landing no earlier than 2028.",
   "updates": [
+    {
+      "date": "2026-12-30",
+      "text": "NASASpaceflight reported Booster 25 undergoing cryogenic proof testing at SpaceX's Massey's site; which flight it will fly is unclear.",
+      "source_url": "https://x.com/NASASpaceflight/status/2138414605839835504",
+      "source_label": "NASASpaceflight"
+    },
+    {
+      "date": "2026-12-28",
+      "text": "NASA Administrator Jared Isaacman said he saw two Starships being readied at Starbase for the ship-to-ship propellant transfer demonstration and hopes to see the demo as early in 2027 as possible.",
+      "source_url": "https://x.com/SpaceflightNow/status/2137613751159550448",
+      "source_label": "Spaceflight Now"
+    },
     {
       "date": "2026-12-23",
       "text": "NASASpaceflight reported Booster 23 and Ship 43 are back in their bays undergoing refurbishment for another flight, with Ship 43 returning with only a few missing tiles, none critical. For Florida, Booster 24 is in the Roberts Road Gigabay receiving engines after its 18 December tanking test on LC-39A and is expected to roll back to the pad for a static fire sometime in mid-January; Ship 44 is at Starbase preparing for its static-fire campaign. SpaceX still needs a separate FAA launch licence for LC-39A before a launch press places in early to mid-February.",
@@ -490,6 +502,18 @@
     {
       "label": "x.com",
       "url": "https://x.com/SpaceNotices/status/2136124153828962762"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/SpaceflightNow/status/2137613751159550448"
+    },
+    {
+      "label": "starlust.org",
+      "url": "https://starlust.org/nasa-administrator-hopes-to-see-spacexs-starship-fuel-transfer-test-as-early-in-2027-as-possible/"
+    },
+    {
+      "label": "x.com",
+      "url": "https://x.com/NASASpaceflight/status/2138414605839835504"
     }
   ],
   "order": 9,
